@@ -6,9 +6,9 @@ Its purpose is to bring agency identity, client navigation, login presentation a
 
 ## Development status
 
-There is currently no executable plugin or published release in this repository. Installation instructions, supported versions and release-specific features will be documented when a tested release is available.
+The repository contains an executable development foundation. Its complete customer workflows and release validation are still in progress. Activation has been verified on PHP 8.3.35 and WordPress 7.1.5; this does not establish final feature acceptance.
 
-This repository is not an installable WordPress package.
+There is no published stable release or final installable package yet. Release-specific features and installation guidance will follow the tested product.
 
 ## Author and support
 

@@ -1,0 +1,7 @@
+StudioCrest licensing
+
+Original PHP and integrated HTML are licensed under GNU GPL version 2 or any later version. See LICENSE-GPL-2.0.txt for the complete GPL version 2 text.
+
+Original non-GPL assets and any bundled third-party components retain their applicable terms and notices. These terms do not restrict the rights granted for GPL-covered material. A purchase license does not replace a third-party component's own license.
+
+Copyright Eduardo Silveira Rios (webdesigntrade).

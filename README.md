@@ -8,6 +8,8 @@ Its purpose is to bring agency identity, client navigation, login presentation a
 
 The repository contains an executable development build with native configuration storage, protected agency management and the selected branding, navigation, login, dashboard, mail, public-page and portability modules. Their remaining integrated workflows and release validation are still in progress. Activation, native settings persistence and lifecycle behavior have focused evidence on PHP 8.3.35 and WordPress 7.1.5; this does not establish final feature acceptance.
 
+Focused core checks cover protected and delegated native saves, stale-revision rejection, two competing writers, explicit blank and inherited role/user values, authority locking, deactivation retention, idempotent activation and owned-lock release through the native fatal handler. The current development build passes the full WordPress coding standard and complete Plugin Check with reviewed custom-helper metadata. These checks do not establish every module workflow or final package acceptance.
+
 There is no published stable release or final installable package yet. Release-specific features and installation guidance will follow the tested product.
 
 ## Author and support

@@ -1,0 +1,114 @@
+/* StudioCrest management shell. Customer appearance is scoped separately. */
+.scst-admin { margin: 20px 20px 20px 0; color: #253247; font-size: 14px; line-height: 1.5; }
+.scst-admin *, .scst-admin *::before, .scst-admin *::after { box-sizing: border-box; }
+.scst-admin [hidden] { display: none !important; }
+.scst-admin .scst-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 24px 32px; background: #1047dc; color: #fff; }
+.scst-admin .scst-identity { display: flex; align-items: center; margin: 0 24px 0 0; }
+.scst-admin .scst-identity > img { width: 44px; height: 44px; margin-right: 16px; object-fit: contain; }
+.scst-admin .scst-topbar h1 { margin: 0; padding: 0; color: #fff; font-size: 28px; line-height: 1.25; font-weight: 600; }
+.scst-admin .scst-topbar p { margin: 6px 0 0; color: #fff; font-size: 14px; }
+.scst-admin .scst-header-actions { display: flex; flex-wrap: wrap; }
+.scst-admin .scst-header-actions a { margin: 4px 0 4px 12px; padding: 8px 16px; border: 1px solid #fff; border-radius: 4px; color: #fff; text-decoration: none; font-weight: 600; }
+.scst-admin .scst-header-actions a:hover { background: #fff; color: #1047dc; }
+.scst-admin .scst-navigation { display: flex; flex-wrap: wrap; margin: 0; padding: 0 16px; border: 1px solid #d9dfea; background: #fff; }
+.scst-admin .scst-navigation a { display: block; padding: 15px 12px 12px; border-bottom: 3px solid transparent; color: #253247; text-decoration: none; font-weight: 600; }
+.scst-admin .scst-navigation a:hover, .scst-admin .scst-navigation a[aria-current="page"] { border-color: #1047dc; color: #1047dc; }
+.scst-admin .scst-content { padding: 24px; background: #f6f7fa; border: 1px solid #d9dfea; border-top: 0; }
+.scst-admin h2 { margin: 0 0 20px; color: #17233b; font-size: 22px; line-height: 1.35; }
+.scst-admin h3 { margin: 0 0 16px; color: #17233b; font-size: 18px; }
+.scst-admin .scst-panel { margin: 0 0 24px; padding: 24px; border: 1px solid #d9dfea; border-radius: 4px; background: #fff; }
+.scst-admin .scst-panel > p:first-child { margin-top: 0; }
+.scst-admin .scst-field { display: flex; flex-wrap: wrap; align-items: flex-start; margin: 0; padding: 18px 0; border-bottom: 1px solid #e7ebf1; }
+.scst-admin .scst-field:last-child { border-bottom: 0; }
+.scst-admin .scst-field-label { flex: 0 0 210px; padding: 6px 24px 0 0; }
+.scst-admin .scst-field-label > label { color: #17233b; font-weight: 600; }
+.scst-admin .description { margin: 6px 0 0; color: #526079; font-size: 13px; line-height: 1.5; }
+.scst-admin .scst-field-control { flex: 1 1 240px; min-width: 0; }
+.scst-admin input[type="text"], .scst-admin input[type="email"], .scst-admin input[type="url"], .scst-admin input[type="number"], .scst-admin input[type="time"], .scst-admin input[type="datetime-local"], .scst-admin select, .scst-admin textarea { max-width: 100%; min-height: 36px; border-color: #a9b3c4; border-radius: 4px; }
+.scst-admin input[type="text"], .scst-admin input[type="email"], .scst-admin input[type="url"], .scst-admin textarea { width: 100%; max-width: 640px; }
+.scst-admin input[type="number"] { width: 110px; }
+.scst-admin textarea { min-height: 100px; }
+.scst-admin textarea.code { max-width: none; font-family: Consolas, monospace; }
+.scst-admin select[multiple] { min-height: 120px; min-width: 180px; }
+.scst-admin .scst-compound, .scst-admin .scst-variant { min-width: 0; margin: 0; padding: 0; border: 0; }
+.scst-admin .scst-compound .scst-field-label { flex-basis: 180px; }
+.scst-admin .scst-inherit { display: block; padding-top: 12px; color: #526079; }
+.scst-admin .scst-is-inherited > .scst-leaf-values { opacity: 0.65; }
+.scst-admin .scst-switch { display: inline-flex; align-items: center; min-height: 36px; }
+.scst-admin .scst-switch input { margin-right: 10px; }
+.scst-admin .scst-switch-off { display: none; }
+.scst-admin .scst-switch input:not(:checked) ~ span:first-of-type { display: none; }
+.scst-admin .scst-switch input:not(:checked) ~ .scst-switch-off { display: inline; }
+.scst-admin .scst-scope { display: flex; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+.scst-admin .scst-scope > * { margin: 0 12px 8px 0; }
+.scst-admin .scst-category-tabs { display: flex; flex-wrap: wrap; margin: 0 0 16px; }
+.scst-admin .scst-category-tabs button { padding: 10px 14px; margin: 0 8px 8px 0; border: 1px solid #d9dfea; border-radius: 4px; background: #fff; color: #253247; font: inherit; cursor: pointer; }
+.scst-admin .scst-category-tabs button[aria-selected="true"] { border-color: #1047dc; background: #1047dc; color: #fff; }
+.scst-admin .scst-save-row { display: flex; align-items: center; flex-wrap: wrap; margin: 16px 0 24px; }
+.scst-admin .scst-save-row > * { margin-right: 12px; }
+.scst-admin .button-primary { border-color: #1047dc; background: #1047dc; border-radius: 4px; }
+.scst-admin .scst-feedback { margin: 0 0 20px; }
+.scst-admin .scst-repeater-row { margin: 0 0 16px; padding: 16px; border: 1px solid #d9dfea; border-radius: 4px; background: #fafbfc; }
+.scst-admin .scst-row-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+.scst-admin .scst-row-actions button { margin: 0 0 4px 12px; }
+.scst-admin .scst-media-preview { display: block; width: auto; height: auto; max-width: 200px; max-height: 120px; margin-bottom: 12px; }
+.scst-admin .scst-module { display: flex; align-items: center; padding: 16px 0; border-bottom: 1px solid #e7ebf1; }
+.scst-admin .scst-module > span:first-child { flex: 1; font-weight: 600; }
+.scst-admin .scst-module input { margin: 0 12px; }
+.scst-admin .scst-module-state { min-width: 36px; }
+.scst-admin .scst-module-feedback { color: #146b45; }
+.scst-admin .scst-module-feedback.scst-error { color: #b42318; }
+.scst-admin .scst-credit { margin: 12px 0; color: #526079; font-size: 12px; }
+.scst-admin .scst-modal { width: 520px; max-width: calc(100% - 32px); max-height: calc(100% - 32px); padding: 0; border: 0; border-radius: 4px; color: #253247; opacity: 0; transform: scale(0.97); transition: opacity 120ms ease, transform 120ms ease; }
+.scst-admin .scst-modal.scst-open { opacity: 1; transform: scale(1); }
+.scst-admin .scst-modal::backdrop { background: rgba(17, 29, 53, 0.55); }
+.scst-admin .scst-modal header { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; background: #1047dc; color: #fff; }
+.scst-admin .scst-modal h2 { margin: 0; color: #fff; font-size: 18px; }
+.scst-admin .scst-modal header button { border: 0; background: transparent; color: #fff; font-size: 26px; cursor: pointer; }
+.scst-admin .scst-modal-body { padding: 16px 24px; }
+.scst-admin .scst-modal footer { display: flex; justify-content: flex-end; padding: 16px 24px; border-top: 1px solid #d9dfea; }
+.scst-admin .scst-modal footer button { margin-left: 12px; }
+.scst-admin a:focus-visible, .scst-admin button:focus-visible, .scst-admin input:focus-visible, .scst-admin select:focus-visible, .scst-admin textarea:focus-visible { outline: 2px solid #1047dc; outline-offset: 2px; }
+.scst-admin .scst-topbar a:focus-visible, .scst-admin .scst-modal header button:focus-visible { outline-color: #fff; }
+@media (max-width: 1100px) {
+ .scst-admin .scst-content { padding: 20px; }
+ .scst-admin .scst-field-label { flex-basis: 180px; }
+ .scst-admin .scst-compound .scst-field { display: block; }
+ .scst-admin .scst-compound .scst-field-label { padding: 0 0 8px; }
+}
+@media (max-width: 782px) {
+ .scst-admin { margin: 12px 10px 12px 0; }
+ .scst-admin .scst-topbar { padding: 20px; }
+ .scst-admin .scst-header-actions { margin: 16px 0 0 -12px; }
+ .scst-admin .scst-content, .scst-admin .scst-panel { padding: 16px; }
+ .scst-admin .scst-navigation { padding: 0 4px; }
+ .scst-admin .scst-navigation a { padding: 12px 8px 9px; }
+ .scst-admin .scst-field { display: block; }
+ .scst-admin .scst-field-label { padding: 0 0 10px; }
+ .scst-admin .scst-repeater-row { padding: 12px; }
+ .scst-admin .scst-scope select { width: 100%; }
+ .scst-admin .scst-modal header, .scst-admin .scst-modal-body, .scst-admin .scst-modal footer { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .scst-admin .scst-modal { transition: none; transform: none; }
+}
+.scst-admin .scst-temporary-logo { filter: invert(1); }
+.scst-admin .scst-leaf-values, .scst-admin .scst-repeater, .scst-admin .scst-media, .scst-admin .scst-radio-options { min-width: 0; padding: 0; margin: 0; border: 0; }
+.scst-admin .scst-control-label { color: #17233b; font-weight: 600; }
+.scst-admin .scst-radio-options > label { display: inline-flex; align-items: center; min-height: 36px; margin: 0 16px 4px 0; }
+.scst-admin .scst-radio-options input { margin-right: 6px; }
+.scst-admin .scst-map-name { display: block; margin-bottom: 6px; font-weight: 600; }
+.scst-admin .scst-repeater > .description { margin-bottom: 12px; }
+.scst-admin .scst-repeater-rows { min-width: 0; }
+.scst-admin .scst-row-actions button:disabled { color: #69758a; cursor: default; text-decoration: none; }
+.scst-admin .scst-scope select { max-width: 360px; }
+.scst-admin .scst-modules { margin-top: 20px; }
+.scst-admin .scst-modules[aria-busy="true"] { cursor: progress; }
+.scst-admin .scst-field-control .wp-editor-wrap { max-width: 100%; }
+
+/* Object headings span the panel instead of nesting label columns. */
+.scst-admin .scst-field-object { display: block; padding: 0; border-bottom: 0; }
+.scst-admin .scst-field-object > .scst-field-label { padding: 0; margin: 0 0 16px; }
+.scst-admin .scst-field-object > .scst-field-label .scst-control-label { color: #17233b; font-size: 18px; font-weight: 600; }
+.scst-admin .scst-field-object > .scst-field-control { width: 100%; }
+.scst-admin .scst-compound > .scst-field-object { margin: 0 0 24px; padding: 20px; border: 1px solid #e7ebf1; border-radius: 4px; }

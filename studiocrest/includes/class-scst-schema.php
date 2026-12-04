@@ -625,7 +625,7 @@ final class SCST_Schema {
 	 * @param string $path Error location.
 	 * @return mixed|WP_Error Typed value or rejection.
 	 */
-	private function scst_decode_value( $value, array $definition, $path ) {
+	public function scst_decode_value( $value, array $definition, $path ) {
 		$type = $definition['type'] ?? '';
 		if ( 'boolean' === $type ) {
 			if ( is_bool( $value ) ) {
@@ -635,6 +635,17 @@ final class SCST_Schema {
 				return '1' === (string) $value;
 			}
 			return $this->scst_invalid( $path );
+		}
+		if ( 'integer' === $type && isset( $definition['display_scale'] ) ) {
+			$scale = $definition['display_scale'];
+			if ( ! is_int( $scale ) || 1 > $scale || ( ! is_string( $value ) && ! is_int( $value ) && ! is_float( $value ) ) || ! preg_match( '/^-?(?:0|[1-9][0-9]*)(?:[.][0-9]+)?$/D', (string) $value ) ) {
+				return $this->scst_invalid( $path );
+			}
+			$scaled = (float) $value * $scale;
+			if ( ! is_finite( $scaled ) || $scaled > PHP_INT_MAX || $scaled < PHP_INT_MIN || floor( $scaled ) !== $scaled ) {
+				return $this->scst_invalid( $path );
+			}
+			return (int) $scaled;
 		}
 		if ( 'integer' === $type ) {
 			if ( is_int( $value ) ) {
@@ -731,8 +742,13 @@ final class SCST_Schema {
 				return $this->scst_invalid( $path );
 			}
 			if ( isset( $definition['step'] ) && 0 < $definition['step'] ) {
-				$steps = ( $value - ( $definition['min'] ?? 0 ) ) / $definition['step'];
-				if ( 0.0000001 < abs( $steps - round( $steps ) ) ) {
+				$base    = $definition['min'] ?? 0;
+				$step    = $definition['step'];
+				$steps   = ( $value - $base ) / $step;
+				$aligned = $base + round( $steps ) * $step;
+				// Bound floating-point cancellation to a tiny fraction of one allowed step.
+				$tolerance = min( $step * 0.00001, PHP_FLOAT_EPSILON * 8 * max( 1.0, abs( $value ), abs( $base ), abs( $aligned ) ) );
+				if ( ! is_finite( $steps ) || abs( $value - $aligned ) > $tolerance ) {
 					return $this->scst_invalid( $path );
 				}
 			}
@@ -1066,7 +1082,7 @@ final class SCST_Schema {
 			}
 			$preset_slugs[ $preset['slug'] ] = true;
 			foreach ( $preset['sections'] as $section ) {
-				$known = is_string( $section ) && in_array( $section, array( 'global', 'modules', 'role_profiles', 'role_priority', 'redirects', 'entities' ), true );
+				$known = is_string( $section ) && in_array( $section, array( 'global', 'modules', 'role_profiles', 'role_priority', 'redirects', 'entities', 'entities.dashboard_widget', 'entities.admin_page', 'entities.admin_message', 'entities.admin_tip', 'entities.help_item' ), true );
 				if ( is_string( $section ) ) {
 					foreach ( array_keys( $this->scst_get_field_definitions() ) as $path ) {
 						if ( $path === $section || str_starts_with( $path, $section . '.' ) ) {
@@ -1098,6 +1114,42 @@ final class SCST_Schema {
 		}
 
 		return $candidate;
+	}
+
+	/**
+	 * Decodes native entity controls against the registered trusted schema.
+	 *
+	 * @since 1.0.0
+	 * @param array $entity Already unslashed native entity controls.
+	 * @return array|WP_Error Validated entity or field-specific rejection.
+	 */
+	public function scst_decode_entity( array $entity ) {
+		$type    = $entity['type'] ?? '';
+		$schemas = apply_filters( 'scst_entity_definitions', array() );
+		if ( ! is_string( $type ) || ! isset( $schemas[ $type ] ) ) {
+			return $this->scst_invalid( 'entities.type' );
+		}
+		$definition = array(
+			'type'       => 'object',
+			'properties' => array(
+				'id'       => array( 'type' => 'string' ),
+				'type'     => array( 'type' => 'string' ),
+				'slug'     => array( 'type' => 'string' ),
+				'title'    => array( 'type' => 'string' ),
+				'enabled'  => array( 'type' => 'boolean' ),
+				'audience' => array(
+					'type'       => 'object',
+					'properties' => array(
+						'roles'                => array( 'type' => 'roles' ),
+						'users'                => array( 'type' => 'users' ),
+						'requires_local_users' => array( 'type' => 'boolean' ),
+					),
+				),
+				'data'     => $schemas[ $type ],
+			),
+		);
+		$decoded    = $this->scst_decode_value( $entity, $definition, 'entities' );
+		return is_wp_error( $decoded ) ? $decoded : $this->scst_validate_entity( $decoded );
 	}
 
 	/**

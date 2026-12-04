@@ -81,3 +81,14 @@ function scst_validate_field( $path, $value, $context = 'save' ) {
 function scst_decode_form_values( array $values, $section = 'global' ) {
 	return SCST_Plugin::scst_instance()->scst_repository->scst_get_schema()->scst_decode_form_values( $values, $section );
 }
+
+/**
+ * Decodes native entity controls using registered type definitions.
+ *
+ * @since 1.0.0
+ * @param array $entity Already unslashed native entity controls.
+ * @return array|WP_Error Validated owned entity or field-specific rejection.
+ */
+function scst_decode_entity( array $entity ) {
+	return SCST_Plugin::scst_instance()->scst_repository->scst_get_schema()->scst_decode_entity( $entity );
+}

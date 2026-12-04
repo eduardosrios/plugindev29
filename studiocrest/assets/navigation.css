@@ -1,0 +1,49 @@
+/* Navigation editor and explicitly selected navigation surfaces. */
+.scst-navigation-editor { color: #17233b; }
+.scst-navigation-editor .scst-navigation-section { margin: 24px 0; padding: 24px; background: #fff; border: 1px solid #d7dce5; border-radius: 4px; }
+.scst-navigation-editor h2 { margin-top: 0; }
+.scst-navigation-editor .scst-navigation-tree { margin: 16px 0; padding: 0; list-style: none; }
+.scst-navigation-editor .scst-navigation-row { margin: 8px 0; border: 1px solid #d7dce5; border-radius: 4px; background: #fff; }
+.scst-navigation-editor .scst-navigation-child { margin-left: 24px; }
+.scst-navigation-editor summary { padding: 12px 16px; cursor: pointer; color: #17233b; background: #f6f7fa; }
+.scst-navigation-editor summary .dashicons { vertical-align: middle; margin-right: 8px; }
+.scst-navigation-editor details > fieldset { margin: 0; padding: 16px; border: 0; }
+.scst-navigation-editor .scst-navigation-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.scst-navigation-editor .scst-navigation-field { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: flex-start; margin: 16px 0; }
+.scst-navigation-editor .scst-navigation-field > label,
+.scst-navigation-editor .scst-navigation-group-label { width: 200px; padding-top: 6px; font-weight: 600; }
+.scst-navigation-editor .scst-navigation-value { flex: 1; min-width: 160px; max-width: 640px; margin: 0; padding: 0; border: 0; }
+.scst-navigation-editor .scst-navigation-value input[type="text"],
+.scst-navigation-editor .scst-navigation-value select { width: 100%; max-width: 640px; }
+.scst-navigation-editor .scst-navigation-value select[multiple] { min-height: 100px; }
+.scst-navigation-editor .scst-navigation-inheritance { width: 110px; }
+.scst-navigation-editor .description { width: 100%; margin: 4px 0 0; color: #526078; }
+.scst-navigation-editor .scst-navigation-icon { display: flex; flex-wrap: wrap; gap: 8px; }
+.scst-navigation-editor .scst-navigation-icon label { width: 100%; }
+.scst-navigation-editor .scst-navigation-icon label input { display: block; margin-top: 4px; }
+.scst-navigation-editor .scst-navigation-protected { margin-left: 12px; color: #526078; font-size: 12px; }
+.scst-navigation-editor .scst-navigation-deleted { padding: 12px 16px; background: #fff6e5; }
+.scst-navigation-editor .scst-navigation-status { min-height: 20px; color: #1047dc; }
+.scst-navigation-editor button:focus-visible,
+.scst-navigation-editor summary:focus-visible { outline: 2px solid #1047dc; outline-offset: 2px; }
+.scst-navigation-editor [hidden] { display: none; }
+#adminmenu .scst-navigation-menu-search { padding: 8px; box-sizing: border-box; }
+#adminmenu .scst-navigation-menu-search input { width: 100%; margin: 0; min-width: 0; box-sizing: border-box; font-size: 12px; }
+#adminmenu .scst-navigation-search-match > .wp-submenu { display: block; position: static; box-shadow: none; left: auto; top: auto; }
+#adminmenu li[hidden] { display: none; }
+#wpadminbar .scst-navigation-bar-icon { display: inline-block; width: 20px; height: 20px; margin: 6px 4px 0 0; vertical-align: top; }
+body.folded #adminmenu .scst-navigation-menu-search input:focus { position: relative; width: 200px; z-index: 100; }
+@media screen and (max-width: 782px) {
+	#wpadminbar .scst-navigation-desktop { display: none; }
+	.scst-navigation-editor .scst-navigation-section { padding: 16px; }
+	.scst-navigation-editor .scst-navigation-field { display: block; }
+	.scst-navigation-editor .scst-navigation-field > label,
+.scst-navigation-editor .scst-navigation-group-label { display: block; width: auto; padding: 0; margin-bottom: 8px; }
+	.scst-navigation-editor .scst-navigation-inheritance { margin-bottom: 8px; }
+	.scst-navigation-editor .scst-navigation-child { margin-left: 16px; }
+}
+
+#adminmenu li[id^="toplevel_page_separator-scst-"] { height: 12px; border-top: 1px solid #526078; }
+#adminmenu li[id^="toplevel_page_separator-scst-"] > a { display: none; }
+
+#adminmenu .scst-navigation-submenu-icon { width: 18px; height: 18px; margin-right: 4px; font-size: 16px; vertical-align: middle; }

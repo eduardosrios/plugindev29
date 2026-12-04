@@ -6,7 +6,7 @@ Its purpose is to bring agency identity, client navigation, login presentation a
 
 ## Development status
 
-The repository contains an executable development foundation. Its complete customer workflows and release validation are still in progress. Activation has been verified on PHP 8.3.35 and WordPress 7.1.5; this does not establish final feature acceptance.
+The repository contains an executable development build with native configuration storage, protected agency management and the selected branding, navigation, login, dashboard, mail, public-page and portability modules. Their remaining integrated workflows and release validation are still in progress. Activation, native settings persistence and lifecycle behavior have focused evidence on PHP 8.3.35 and WordPress 7.1.5; this does not establish final feature acceptance.
 
 There is no published stable release or final installable package yet. Release-specific features and installation guidance will follow the tested product.
 

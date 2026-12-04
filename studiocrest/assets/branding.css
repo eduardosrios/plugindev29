@@ -1,0 +1,55 @@
+/* StudioCrest-owned client chrome and isolated appearance sample. */
+#adminmenu .scst-admin-brand { margin: 0 0 8px; padding: 12px 10px; }
+#adminmenu .scst-admin-brand > a { display: block; min-height: 24px; padding: 4px; text-align: center; }
+#adminmenu .scst-admin-brand .scst-brand-logo { display: none; max-width: 100%; object-fit: contain; vertical-align: middle; }
+#adminmenu .scst-admin-brand .scst-brand-logo-light { display: inline-block; }
+.scst-appearance-dark #adminmenu .scst-admin-brand .scst-brand-logo-light { display: none; }
+.scst-appearance-dark #adminmenu .scst-admin-brand .scst-brand-logo-dark { display: inline-block; }
+.folded #adminmenu .scst-admin-brand { padding: 8px 2px; }
+.folded #adminmenu .scst-admin-brand .scst-brand-logo-light,
+.folded #adminmenu .scst-admin-brand .scst-brand-logo-dark { display: none; }
+.folded #adminmenu .scst-admin-brand .scst-brand-logo-collapsed { display: inline-block; max-width: 28px; height: auto; }
+.scst-branded-admin .postbox,
+.scst-branded-admin .stuffbox,
+.scst-branded-admin input,
+.scst-branded-admin select,
+.scst-branded-admin textarea,
+.scst-branded-admin .button { border-radius: 4px; }
+.scst-branded-admin.scst-template-compact #adminmenu .wp-menu-name { padding-top: 6px; padding-bottom: 6px; }
+.scst-branded-admin.scst-template-compact .form-table th,
+.scst-branded-admin.scst-template-compact .form-table td { padding-top: 10px; padding-bottom: 10px; }
+.scst-branded-admin.scst-template-compact .postbox .inside { margin-top: 8px; }
+.scst-branded-admin.scst-hide-profile-avatar #wpadminbar #wp-admin-bar-my-account > .ab-item > .avatar { display: none; }
+.scst-branded-admin.scst-hide-profile-name #wpadminbar #wp-admin-bar-my-account > .ab-item > .display-name { display: none; }
+.scst-branded-admin #adminmenu li.scst-has-submenu-toggle { position: relative; }
+.scst-branded-admin #adminmenu .scst-submenu-toggle { position: absolute; top: 3px; right: 4px; z-index: 3; width: 30px; height: 30px; padding: 0; border: 1px solid transparent; border-radius: 4px; background: transparent; color: inherit; cursor: pointer; font-size: 20px; line-height: 28px; }
+.scst-branded-admin #adminmenu .scst-submenu-toggle:focus { border-color: currentColor; outline: 2px solid currentColor; outline-offset: 1px; }
+.scst-branded-admin.scst-submenu-click #adminmenu .scst-has-submenu-toggle > .wp-submenu { display: none; }
+.scst-branded-admin.scst-submenu-click #adminmenu .scst-submenu-open > .wp-submenu { display: block; }
+.scst-branded-admin.scst-submenu-click #adminmenu .scst-has-submenu-toggle > a { padding-right: 36px; }
+.scst-branding-preview { display: flex; max-width: 760px; min-height: 220px; margin: 16px 0; border: 1px solid #a9b5c9; border-radius: 4px; overflow: hidden; }
+.scst-branding-preview .scst-preview-menu { width: 160px; min-width: 100px; padding: 20px; line-height: 2.5; }
+.scst-branding-preview .scst-preview-content { flex: 1; padding: 24px; }
+.scst-branding-preview .scst-preview-button { display: inline-block; padding: 8px 14px; border-radius: 4px; }
+.scst-branding-template-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+@media screen and (min-width: 961px) {
+ .scst-branded-admin.scst-menu-horizontal #adminmenuback { display: none; }
+ .scst-branded-admin.scst-menu-horizontal #adminmenuwrap { position: relative; width: 100%; }
+ .scst-branded-admin.scst-menu-horizontal #adminmenu { display: flex; flex-wrap: wrap; width: 100%; margin: 0; }
+ .scst-branded-admin.scst-menu-horizontal #adminmenu > li { flex: 0 0 auto; width: auto; }
+ .scst-branded-admin.scst-menu-horizontal #adminmenu .wp-menu-name { padding-right: 20px; }
+ .scst-branded-admin.scst-menu-horizontal #adminmenu > li > .wp-submenu { position: absolute; top: 100%; left: 0; display: none; min-width: 180px; }
+ .scst-branded-admin.scst-menu-horizontal #adminmenu > li:hover > .wp-submenu,
+ .scst-branded-admin.scst-menu-horizontal #adminmenu > li:focus-within > .wp-submenu { display: block; }
+ .scst-branded-admin.scst-menu-horizontal.scst-submenu-click #adminmenu > li > .wp-submenu { display: none; }
+ .scst-branded-admin.scst-menu-horizontal.scst-submenu-click #adminmenu > li.scst-submenu-open > .wp-submenu { display: block; }
+ .scst-branded-admin.scst-menu-horizontal #adminmenu .scst-admin-brand { margin: 0 8px 0 0; padding: 4px 8px; }
+ .scst-branded-admin.scst-menu-horizontal #adminmenu .scst-admin-brand img { max-height: 36px; width: auto; }
+ .scst-branded-admin.scst-menu-horizontal #wpcontent,
+ .scst-branded-admin.scst-menu-horizontal #wpfooter { margin-left: 0; }
+ .scst-branded-admin.scst-menu-horizontal #collapse-menu { display: none; }
+}
+@media screen and (max-width: 600px) {
+ .scst-branding-preview { flex-direction: column; }
+ .scst-branding-preview .scst-preview-menu { box-sizing: border-box; width: 100%; line-height: 1.7; }
+}

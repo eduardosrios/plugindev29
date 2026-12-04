@@ -1,0 +1,28 @@
+/* StudioCrest native transfer and snapshot operations. */
+.scst-portability-form { margin: 16px 0 24px; }
+.scst-portability-form > label { display: block; margin: 12px 0 4px; font-weight: 600; }
+.scst-portability-form > input:not([type="hidden"]),
+.scst-portability-form > select { width: 100%; max-width: 640px; margin-bottom: 12px; }
+.scst-portability-form button { margin-top: 8px; }
+.scst-transfer-groups { display: grid; grid-template-columns: repeat(2, minmax(180px, 1fr)); max-width: 800px; gap: 12px 24px; margin: 16px 0; padding: 16px; border: 1px solid #d9dfea; border-radius: 4px; }
+.scst-transfer-groups legend { padding: 0 4px; font-weight: 600; }
+.scst-transfer-groups label { display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+.scst-transfer-groups input { margin-top: 3px; flex: 0 0 auto; }
+.scst-role-priority { max-width: 960px; margin: 16px 0; padding: 0; list-style: none; }
+.scst-role-priority li { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; padding: 16px; margin: 0 0 8px; border: 1px solid #d9dfea; border-radius: 4px; background: #ffffff; }
+.scst-role-priority strong { min-width: 160px; }
+.scst-role-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-left: auto; }
+.scst-role-actions button { margin: 0; }
+.scst-role-dragging { opacity: 0.65; }
+.scst-preset { margin-top: 24px; padding-top: 16px; border-top: 1px solid #d9dfea; }
+.scst-import-review { margin-top: 24px; padding: 16px; border: 1px solid #1047dc; border-radius: 4px; background: #f6f7fa; }
+.scst-import-review ul { list-style: disc; padding-left: 24px; }
+.scst-transfer-warnings { color: #526079; }
+.scst-portability button:focus,
+.scst-portability input:focus,
+.scst-portability select:focus { outline: 2px solid #1047dc; outline-offset: 2px; }
+@media screen and (max-width: 700px) {
+ .scst-transfer-groups { grid-template-columns: minmax(0, 1fr); }
+ .scst-role-priority li { align-items: flex-start; flex-direction: column; }
+ .scst-role-actions { margin-left: 0; }
+}

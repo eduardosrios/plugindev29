@@ -231,6 +231,78 @@ final class SCST_Repository {
 	}
 
 	/**
+	 * Saves authorized setting changes in one revisioned document commit.
+	 *
+	 * @since 1.0.0
+	 * @param array $settings Complete proposed global settings.
+	 * @param array $redirects Complete proposed redirect rules.
+	 * @param int   $expected_revision Revision displayed by the editor.
+	 * @return array|WP_Error Committed document or rejection.
+	 */
+	public function scst_save_settings( array $settings, array $redirects, $expected_revision ) {
+		if ( ! $this->scst_allowed( 'settings' ) ) {
+			return $this->scst_forbidden();
+		}
+		$config     = $this->scst_get_config();
+		$permission = $this->scst_check_changes( 'global', $config['global'], $settings );
+		if ( is_wp_error( $permission ) ) {
+			return $permission;
+		}
+		if ( $config['redirects'] !== $redirects && ! $this->scst_allowed( 'protected' ) ) {
+			return $this->scst_forbidden();
+		}
+		$config['global']    = $settings;
+		$config['redirects'] = $redirects;
+		$checked             = $this->scst_schema->scst_validate_config( $config );
+		return is_wp_error( $checked ) ? $checked : $this->scst_commit( $checked, $expected_revision, array( 'global', 'redirects' ) );
+	}
+
+	/**
+	 * Checks every changed child while retaining its parent authority.
+	 *
+	 * @since 1.0.0
+	 * @param string     $path Current canonical setting path.
+	 * @param mixed      $old Previous value.
+	 * @param mixed      $next Proposed value.
+	 * @param array|null $definition Optional trusted child definition.
+	 * @return true|WP_Error Authority result.
+	 */
+	private function scst_check_changes( $path, $old, $next, $definition = null ) {
+		if ( $old === $next ) {
+			return true;
+		}
+		$fields     = $this->scst_get_field_definitions();
+		$definition = $fields[ $path ] ?? $definition;
+		$permission = $this->scst_check_fields( $path, array(), $definition );
+		if ( is_wp_error( $permission ) ) {
+			return $permission;
+		}
+		if ( ! is_array( $old ) || ! is_array( $next ) ) {
+			return $this->scst_check_fields( $path, null === $next ? $old : $next, $definition );
+		}
+		$properties = $definition['properties'] ?? array();
+		if ( isset( $definition['discriminator'], $definition['variants'] ) ) {
+			foreach ( array( $old, $next ) as $value ) {
+				$variant    = $value[ $definition['discriminator'] ] ?? '';
+				$properties = array_merge( $properties, $definition['variants'][ $variant ] ?? array() );
+			}
+		}
+		foreach ( array_unique( array_merge( array_keys( $old ), array_keys( $next ) ) ) as $key ) {
+			$child  = $properties[ $key ] ?? ( $definition['items'] ?? ( $definition['values'] ?? null ) );
+			$before = $old[ $key ] ?? null;
+			$after  = $next[ $key ] ?? null;
+			if ( 'visibility' === $key && str_starts_with( $path, 'global.navigation' ) && $before !== $after && ( 'deny' === $before || 'deny' === $after ) && ! $this->scst_allowed( 'deny' ) ) {
+				return $this->scst_forbidden();
+			}
+			$permission = $this->scst_check_changes( $path . '.' . $key, $before, $after, $child );
+			if ( is_wp_error( $permission ) ) {
+				return $permission;
+			}
+		}
+		return true;
+	}
+
+	/**
 	 * Applies a fully revalidated protected configuration replacement.
 	 *
 	 * @since 1.0.0
@@ -500,8 +572,62 @@ final class SCST_Repository {
 	 * @return array Verified-state records; not portable settings.
 	 */
 	public function scst_get_install_state() {
-		$state = get_option( 'scst_install_state', array() );
+		$state = self::scst_fresh_operational_option( 'scst_install_state', array() );
 		return is_array( $state ) ? $state : array();
+	}
+
+	/**
+	 * Reads the exact native publication token without a request-local stale hit.
+	 *
+	 * @since 1.0.0
+	 * @return mixed Current guard value, or null when absent.
+	 */
+	public static function scst_get_publication_guard() {
+		return self::scst_fresh_operational_option( 'scst_public_modes_file_guard', null );
+	}
+
+	/**
+	 * Tests current native activation before a previously loaded request writes.
+	 *
+	 * @since 1.0.0
+	 * @return bool Whether the verified plugin basename is currently active.
+	 */
+	public function scst_is_plugin_active() {
+		if ( ! defined( 'SCST_FILE' ) || ! is_string( SCST_FILE ) ) {
+			return false;
+		}
+		$plugins = self::scst_fresh_operational_option( 'active_plugins', array() );
+		return is_array( $plugins ) && in_array( plugin_basename( SCST_FILE ), $plugins, true );
+	}
+
+	/**
+	 * Refreshes one finite native operational key without flushing cache groups.
+	 *
+	 * @since 1.0.0
+	 * @param string $option Exact allowlisted operational option.
+	 * @param mixed  $default_value Absent-option result.
+	 * @return mixed Fresh native value or the supplied default.
+	 */
+	private static function scst_fresh_operational_option( $option, $default_value ) {
+		if ( ! in_array( $option, array( 'scst_install_state', 'scst_public_modes_file_guard', 'active_plugins' ), true ) ) {
+			return $default_value;
+		}
+		wp_cache_delete( $option, 'options' );
+		$notoptions = wp_cache_get( 'notoptions', 'options', true );
+		if ( is_array( $notoptions ) && array_key_exists( $option, $notoptions ) ) {
+			unset( $notoptions[ $option ] );
+			wp_cache_set( 'notoptions', $notoptions, 'options' );
+		}
+		// Only this synchronous native read bypasses stale autoloaded values.
+		$without_alloptions = static function () {
+			return array();
+		};
+		add_filter( 'pre_wp_load_alloptions', $without_alloptions, PHP_INT_MAX );
+		try {
+			return get_option( $option, $default_value );
+		} finally {
+			remove_filter( 'pre_wp_load_alloptions', $without_alloptions, PHP_INT_MAX );
+		}
 	}
 
 	/**
@@ -515,8 +641,12 @@ final class SCST_Repository {
 		if ( ! $this->scst_allowed( 'protected' ) ) {
 			return $this->scst_forbidden();
 		}
+		if ( ! $this->scst_is_plugin_active() ) {
+			return new WP_Error( 'scst_plugin_inactive', __( 'Recovery files cannot be committed after StudioCrest has been deactivated.', 'studiocrest' ) );
+		}
+		$this->scst_get_install_state();
 		update_option( 'scst_install_state', $state, false );
-		return get_option( 'scst_install_state' ) === $state;
+		return $this->scst_get_install_state() === $state;
 	}
 
 	/**

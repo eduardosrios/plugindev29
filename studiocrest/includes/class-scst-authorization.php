@@ -90,33 +90,51 @@ final class SCST_Authorization {
 	 * Updates designation without removing the last eligible manager.
 	 *
 	 * @since 1.0.0
-	 * @param array $manager_ids Existing eligible administrator IDs.
-	 * @param array $delegation Optional. Existing role/user settings delegates.
+	 * @param array      $manager_ids Existing eligible administrator IDs.
+	 * @param array      $delegation Optional. Existing role/user settings delegates.
+	 * @param array|null $expected_state Optional. Exact captured authority state for stale protection.
 	 * @return bool|WP_Error Saved designation or rejection.
 	 */
-	public function scst_save_managers( array $manager_ids, array $delegation = array() ) {
-		if ( ! $this->scst_can_manage( 'protected' ) || array() === $manager_ids ) {
-			return new WP_Error( 'scst_manager_required', __( 'Keep at least one authorized agency manager.', 'studiocrest' ) );
+	public function scst_save_managers( array $manager_ids, array $delegation = array(), ?array $expected_state = null ) {
+		if ( ! $this->scst_can_manage( 'protected' ) ) {
+			return new WP_Error( 'scst_access_forbidden', __( 'Only an agency manager can change agency access.', 'studiocrest' ) );
 		}
-		foreach ( $manager_ids as $id ) {
-			if ( ! is_int( $id ) || 1 > $id || ! user_can( $id, 'manage_options' ) ) {
-				return new WP_Error( 'scst_invalid_manager', __( 'Choose an existing administrator with settings authority.', 'studiocrest' ) );
+		$guard = wp_generate_uuid4();
+		if ( ! add_option( 'scst_authority_guard', $guard, '', false ) ) {
+			return new WP_Error( 'scst_access_busy', __( 'An agency access change is already running. Try again after it finishes.', 'studiocrest' ) );
+		}
+		try {
+			$current = get_option( 'scst_protection', array() );
+			if ( null !== $expected_state && $current !== $expected_state ) {
+				return new WP_Error( 'scst_access_stale', __( 'Agency access changed in another request. Reload before saving.', 'studiocrest' ) );
+			}
+			if ( ! $this->scst_can_manage( 'protected' ) || array() === $manager_ids ) {
+				return new WP_Error( 'scst_manager_required', __( 'Keep at least one authorized agency manager.', 'studiocrest' ) );
+			}
+			foreach ( $manager_ids as $id ) {
+				if ( ! is_int( $id ) || 1 > $id || ! user_can( $id, 'manage_options' ) ) {
+					return new WP_Error( 'scst_invalid_manager', __( 'Choose an existing administrator with settings authority.', 'studiocrest' ) );
+				}
+			}
+			$schema = new SCST_Schema();
+			foreach ( array( 'roles', 'users' ) as $kind ) {
+				$checked = $schema->scst_validate_value( $delegation[ $kind ] ?? array(), array( 'type' => $kind ), 'delegation.' . $kind );
+				if ( is_wp_error( $checked ) ) {
+					return $checked;
+				}
+				$delegation[ $kind ] = $checked;
+			}
+			$next = array(
+				'managers'   => array_values( array_unique( $manager_ids ) ),
+				'delegation' => $delegation,
+			);
+			update_option( 'scst_protection', $next, false );
+			return get_option( 'scst_protection' ) === $next;
+		} finally {
+			if ( get_option( 'scst_authority_guard' ) === $guard ) {
+				delete_option( 'scst_authority_guard' );
 			}
 		}
-		$schema = new SCST_Schema();
-		foreach ( array( 'roles', 'users' ) as $kind ) {
-			$checked = $schema->scst_validate_value( $delegation[ $kind ] ?? array(), array( 'type' => $kind ), 'delegation.' . $kind );
-			if ( is_wp_error( $checked ) ) {
-				return $checked;
-			}
-			$delegation[ $kind ] = $checked;
-		}
-		$next = array(
-			'managers'   => array_values( array_unique( $manager_ids ) ),
-			'delegation' => $delegation,
-		);
-		update_option( 'scst_protection', $next, false );
-		return get_option( 'scst_protection' ) === $next;
 	}
 
 	/**

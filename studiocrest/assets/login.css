@@ -1,0 +1,114 @@
+/* StudioCrest login structure. Colors and dimensions use validated saved values. */
+body.scst-login-appearance {
+    min-height: 100vh;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    position: relative;
+    z-index: 0;
+    font-family: system-ui, sans-serif;
+}
+body.scst-login-appearance::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+}
+.scst-login-appearance #login {
+    position: relative;
+    box-sizing: border-box;
+    max-width: calc(100% - 32px);
+    padding-top: 48px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.scst-login-appearance #login form {
+    margin-top: 20px;
+}
+.scst-login-appearance #login label {
+    display: inline-block;
+    margin-bottom: 6px;
+    font-size: inherit;
+}
+.scst-login-appearance #login input.input {
+    min-height: 44px;
+    font-size: inherit;
+}
+.scst-login-appearance #login .button-primary {
+    min-height: 44px;
+    padding: 7px 20px;
+    box-shadow: none;
+    text-shadow: none;
+}
+.scst-login-appearance #login input:focus,
+.scst-login-appearance #login button:focus,
+.scst-login-appearance #login a:focus {
+    outline-width: 2px;
+    outline-style: solid;
+    outline-offset: 3px;
+}
+.scst-login-appearance #login .button.wp-hide-pw {
+    min-height: 44px;
+}
+.scst-login-appearance #login #nav,
+.scst-login-appearance #login #backtoblog,
+.scst-login-appearance .privacy-policy-page-link {
+    position: relative;
+    padding-left: 0;
+    padding-right: 0;
+}
+.scst-login-appearance #login form .submit {
+    margin-bottom: 0;
+}
+.scst-login-split #login {
+    margin-right: 8%;
+    margin-left: auto;
+}
+.scst-login-position-left #login {
+    margin-left: 8%;
+    margin-right: auto;
+}
+.scst-login-position-right #login {
+    margin-right: 8%;
+    margin-left: auto;
+}
+.scst-login-position-center.scst-login-centered #login {
+    margin-right: auto;
+    margin-left: auto;
+}
+.scst-login-brand .wp-login-logo a {
+    background-repeat: no-repeat;
+    background-position: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+.scst-login-slideshow-control {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 2;
+    border: 1px solid #1047dc;
+    border-radius: 4px;
+    padding: 8px 12px;
+    background: #fff;
+    color: #1047dc;
+    font: inherit;
+    cursor: pointer;
+}
+.scst-login-slideshow-control:focus {
+    outline: 2px solid #1047dc;
+    outline-offset: 3px;
+}
+.scst-login-preview #login {
+    padding-bottom: 40px;
+}
+@media screen and (max-width: 700px) {
+    .scst-login-appearance #login {
+        width: auto;
+        margin-left: auto;
+        margin-right: auto;
+        padding-top: 24px;
+    }
+}

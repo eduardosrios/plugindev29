@@ -47,12 +47,13 @@ final class SCST_Resolver {
 	 * @param int    $user_id Actual account; zero means anonymous.
 	 * @param string $surface Optional. Rendering context. Default admin.
 	 * @param bool   $apply_user_override Optional. Include individual patch and preference. Default true.
-	 * @return array Effective settings, module flags, protection and source map.
+	 * @return array Effective settings, module flags, protection, source map and resolution errors.
 	 */
 	public function scst_resolve( $user_id, $surface = 'admin', $apply_user_override = true ) {
 		$config    = $this->scst_repository->scst_get_config();
 		$settings  = $config['global'];
 		$sources   = array( 'global' => 'global' );
+		$errors    = array();
 		$protected = $this->scst_authorization->scst_is_protected_manager( $user_id );
 		$user      = 0 < $user_id ? get_userdata( $user_id ) : false;
 		if ( $user ) {
@@ -74,8 +75,25 @@ final class SCST_Resolver {
 				$override = $this->scst_repository->scst_get_user_override( $user_id );
 				$patch    = $this->scst_repository->scst_get_schema()->scst_validate_section( 'global', $override['patch'], 'user' );
 				if ( ! is_wp_error( $patch ) && array() !== $patch ) {
-					$settings        = SCST_Schema::scst_merge( $settings, $patch );
-					$sources['user'] = $user_id;
+					$inherited_appearance = $settings['appearance'] ?? array();
+					$settings             = SCST_Schema::scst_merge( $settings, $patch );
+					$sources['user']      = $user_id;
+					if ( isset( $patch['appearance'] ) ) {
+						$appearance = $this->scst_repository->scst_get_schema()->scst_validate_section( 'global.appearance', $settings['appearance'], 'save' );
+						if ( is_wp_error( $appearance ) ) {
+							$data                           = $appearance->get_error_data();
+							$settings['appearance']         = $inherited_appearance;
+							$errors[]                       = array(
+								'code'    => $appearance->get_error_code(),
+								'path'    => is_array( $data ) ? ( $data['path'] ?? 'global.appearance' ) : 'global.appearance',
+								'section' => 'global.appearance',
+								'layer'   => 'user',
+								'user_id' => $user_id,
+								'message' => __( 'Your saved appearance overrides conflict with the current inherited settings. Inherited appearance is temporarily active. Review the indicated appearance setting to restore your overrides.', 'studiocrest' ),
+							);
+							$sources['appearance_fallback'] = 'inherited';
+						}
+					}
 				}
 				$preference = get_user_meta( $user_id, 'scst_appearance_preference', true );
 				if ( in_array( $preference, array( 'light', 'dark', 'system' ), true ) && true === ( $settings['appearance']['allow_user_preference'] ?? false ) && true !== ( $settings['appearance']['enforce'] ?? false ) ) {
@@ -98,11 +116,12 @@ final class SCST_Resolver {
 			$settings = $defaults['global'];
 		}
 		return array(
-			'settings'       => $settings,
-			'module_enabled' => $recovery ? array_fill_keys( array_keys( $config['modules'] ), false ) : $config['modules'],
-			'protected'      => $protected,
-			'recovery'       => $recovery,
-			'source_map'     => $sources,
+			'settings'          => $settings,
+			'module_enabled'    => $recovery ? array_fill_keys( array_keys( $config['modules'] ), false ) : $config['modules'],
+			'protected'         => $protected,
+			'recovery'          => $recovery,
+			'source_map'        => $sources,
+			'resolution_errors' => $errors,
 		);
 	}
 }

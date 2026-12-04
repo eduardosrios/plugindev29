@@ -388,6 +388,10 @@
     }());
     each(root.querySelectorAll('.scst-settings-form'), function (form) { form.scstInitialSnapshot = snapshot(form); });
     each(root.querySelectorAll('[data-scst-scroll]'), function (region) {
-        if (window.SimpleBar && !region.getAttribute('data-scst-scroll-ready')) { region.scstScrollbar = new window.SimpleBar(region); region.setAttribute('data-scst-scroll-ready', '1'); }
+        if (window.SimpleBar && !region.getAttribute('data-scst-scroll-ready')) {
+            region.scstScrollbar = new window.SimpleBar(region, { ariaLabel: region.getAttribute('aria-label') || wp.i18n.__('Navigation items', 'studiocrest') });
+            region.removeAttribute('tabindex'); region.removeAttribute('role'); region.removeAttribute('aria-label');
+            region.setAttribute('data-scst-scroll-ready', '1');
+        }
     });
 }());

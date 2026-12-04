@@ -2,6 +2,10 @@
 .scst-navigation-editor { color: #17233b; }
 .scst-navigation-editor .scst-navigation-section { margin: 24px 0; padding: 24px; background: #fff; border: 1px solid #d7dce5; border-radius: 4px; }
 .scst-navigation-editor h2 { margin-top: 0; }
+/* Bounded collections retain native scrolling until the local enhancement is ready. */
+.scst-navigation-editor .scst-navigation-scroll { max-height: 480px; overflow-x: hidden; overflow-y: auto; }
+.scst-navigation-editor .scst-navigation-scroll[data-scst-scroll-ready="1"] { overflow: hidden; }
+.scst-navigation-editor .scst-navigation-scroll:focus-visible { outline: 2px solid #1047dc; outline-offset: 2px; }
 .scst-navigation-editor .scst-navigation-tree { margin: 16px 0; padding: 0; list-style: none; }
 .scst-navigation-editor .scst-navigation-row { margin: 8px 0; border: 1px solid #d7dce5; border-radius: 4px; background: #fff; }
 .scst-navigation-editor .scst-navigation-child { margin-left: 24px; }
@@ -34,6 +38,7 @@
 #wpadminbar .scst-navigation-bar-icon { display: inline-block; width: 20px; height: 20px; margin: 6px 4px 0 0; vertical-align: top; }
 body.folded #adminmenu .scst-navigation-menu-search input:focus { position: relative; width: 200px; z-index: 100; }
 @media screen and (max-width: 782px) {
+	.scst-navigation-editor .scst-navigation-scroll { max-height: 50vh; }
 	#wpadminbar .scst-navigation-desktop { display: none; }
 	.scst-navigation-editor .scst-navigation-section { padding: 16px; }
 	.scst-navigation-editor .scst-navigation-field { display: block; }

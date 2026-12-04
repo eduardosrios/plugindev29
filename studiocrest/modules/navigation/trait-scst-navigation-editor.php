@@ -41,34 +41,36 @@ trait SCST_Navigation_Editor {
 				<h2><?php esc_html_e( 'Sidebar menus', 'studiocrest' ); ?></h2>
 				<p><?php esc_html_e( 'Drag a row or use Move up and Move down. Choose a top-level parent to move a child. Reset order restores registered positions in this scope.', 'studiocrest' ); ?></p>
 				<button type="button" class="button" data-scst-reset-order><?php esc_html_e( 'Reset order', 'studiocrest' ); ?></button>
-				<ul class="scst-navigation-tree" data-scst-tree="sidebar">
-				<?php
-				$rows = $this->scst_inventory;
-				uasort( $rows, array( $this, 'scst_compare_position' ) );
-				foreach ( $rows as $id => $row ) {
-					if ( ! $this->scst_has_capability( get_current_user_id(), $row['capability'] ) ) {
-						continue;
+				<div class="scst-navigation-scroll" data-scst-scroll tabindex="0" role="region" aria-label="<?php esc_attr_e( 'Sidebar menu items', 'studiocrest' ); ?>">
+					<ul class="scst-navigation-tree" data-scst-tree="sidebar">
+					<?php
+					$rows = $this->scst_inventory;
+					uasort( $rows, array( $this, 'scst_compare_position' ) );
+					foreach ( $rows as $id => $row ) {
+						if ( ! $this->scst_has_capability( get_current_user_id(), $row['capability'] ) ) {
+							continue;
+						}
+						$defaults                    = $fields['menu']['values']['default'];
+						$defaults['position']        = $row['position'];
+						$defaults['destination']     = $row['slug'];
+						$defaults['original_parent'] = $row['original_parent'];
+						$defaults['registration']    = array(
+							'hook'       => $row['screen']['hook'],
+							'capability' => $row['capability'],
+							'signature'  => $this->scst_registration_signature( $id, $row['slug'], $row['original_parent'], $row['capability'], $row['screen']['hook'] ),
+						);
+						$item                        = SCST_Schema::scst_merge( $defaults, $navigation['menu'][ $id ] ?? array() );
+						$item['registration']        = $defaults['registration'];
+						$item['destination']         = $defaults['destination'];
+						$item['original_parent']     = $defaults['original_parent'];
+						$this->scst_editor_row( 'menu', $id, $item, $fields['menu']['values'], $row['label'], $row );
 					}
-					$defaults                    = $fields['menu']['values']['default'];
-					$defaults['position']        = $row['position'];
-					$defaults['destination']     = $row['slug'];
-					$defaults['original_parent'] = $row['original_parent'];
-					$defaults['registration']    = array(
-						'hook'       => $row['screen']['hook'],
-						'capability' => $row['capability'],
-						'signature'  => $this->scst_registration_signature( $id, $row['slug'], $row['original_parent'], $row['capability'], $row['screen']['hook'] ),
-					);
-					$item                        = SCST_Schema::scst_merge( $defaults, $navigation['menu'][ $id ] ?? array() );
-					$item['registration']        = $defaults['registration'];
-					$item['destination']         = $defaults['destination'];
-					$item['original_parent']     = $defaults['original_parent'];
-					$this->scst_editor_row( 'menu', $id, $item, $fields['menu']['values'], $row['label'], $row );
-				}
-				foreach ( $navigation['custom_items'] ?? array() as $id => $item ) {
-					$this->scst_editor_row( 'custom_items', $id, $item, $fields['custom_items']['values'], $item['label'] );
-				}
-				?>
-				</ul>
+					foreach ( $navigation['custom_items'] ?? array() as $id => $item ) {
+						$this->scst_editor_row( 'custom_items', $id, $item, $fields['custom_items']['values'], $item['label'] );
+					}
+					?>
+					</ul>
+				</div>
 				<button type="button" class="button" data-scst-add="sidebar"><?php esc_html_e( 'Add custom sidebar item', 'studiocrest' ); ?></button>
 			</section>
 			<section class="scst-navigation-section">
@@ -83,34 +85,36 @@ trait SCST_Navigation_Editor {
 				}
 				?>
 				<p><?php esc_html_e( 'Existing items are discovered after their original permission checks. Missing plugin or editor items remain unchanged until that item is registered.', 'studiocrest' ); ?></p>
-				<ul class="scst-navigation-tree" data-scst-tree="toolbar">
-				<?php
-				$toolbar_position = 0;
-				foreach ( $this->scst_toolbar as $node_id => $node ) {
-					$id                                   = $this->scst_toolbar_id( $node_id );
-					$definition                           = $fields['toolbar']['properties']['nodes']['values'];
-					$definition['default']['position']    = $toolbar_position++;
-					$definition['default']['destination'] = $node_id;
-					$item                                 = SCST_Schema::scst_merge( $definition['default'], $navigation['toolbar']['nodes'][ $id ] ?? array() );
-					$this->scst_editor_row(
-						'toolbar.nodes',
-						$id,
-						$item,
-						$definition,
-						wp_strip_all_tags( $node->title ),
-						array(
-							'position'  => $definition['default']['position'],
-							'parent'    => $node->parent ? $node->parent : '',
-							'protected' => false,
-							'node_id'   => $node_id,
-						)
-					);
-				}
-				foreach ( $navigation['toolbar']['custom'] ?? array() as $id => $item ) {
-					$this->scst_editor_row( 'toolbar.custom', $id, $item, $fields['toolbar']['properties']['custom']['values'], $item['label'] );
-				}
-				?>
-				</ul>
+				<div class="scst-navigation-scroll" data-scst-scroll tabindex="0" role="region" aria-label="<?php esc_attr_e( 'Admin bar items', 'studiocrest' ); ?>">
+					<ul class="scst-navigation-tree" data-scst-tree="toolbar">
+					<?php
+					$toolbar_position = 0;
+					foreach ( $this->scst_toolbar as $node_id => $node ) {
+						$id                                   = $this->scst_toolbar_id( $node_id );
+						$definition                           = $fields['toolbar']['properties']['nodes']['values'];
+						$definition['default']['position']    = $toolbar_position++;
+						$definition['default']['destination'] = $node_id;
+						$item                                 = SCST_Schema::scst_merge( $definition['default'], $navigation['toolbar']['nodes'][ $id ] ?? array() );
+						$this->scst_editor_row(
+							'toolbar.nodes',
+							$id,
+							$item,
+							$definition,
+							wp_strip_all_tags( $node->title ),
+							array(
+								'position'  => $definition['default']['position'],
+								'parent'    => $node->parent ? $node->parent : '',
+								'protected' => false,
+								'node_id'   => $node_id,
+							)
+						);
+					}
+					foreach ( $navigation['toolbar']['custom'] ?? array() as $id => $item ) {
+						$this->scst_editor_row( 'toolbar.custom', $id, $item, $fields['toolbar']['properties']['custom']['values'], $item['label'] );
+					}
+					?>
+					</ul>
+				</div>
 				<button type="button" class="button" data-scst-add="toolbar"><?php esc_html_e( 'Add custom admin bar link', 'studiocrest' ); ?></button>
 			</section>
 			<template data-scst-template="sidebar"><?php $this->scst_editor_row( 'custom_items', '__SCST_ID__', $fields['custom_items']['values']['default'], $fields['custom_items']['values'], __( 'New sidebar item', 'studiocrest' ) ); ?></template>

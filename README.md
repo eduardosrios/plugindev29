@@ -10,6 +10,8 @@ The repository contains an executable development build with native configuratio
 
 Focused core checks cover protected and delegated native saves, stale-revision rejection, two competing writers, explicit blank and inherited role/user values, authority locking, deactivation retention, idempotent activation and owned-lock release through the native fatal handler. The current development build passes the full WordPress coding standard and complete Plugin Check with reviewed custom-helper metadata. These checks do not establish every module workflow or final package acceptance.
 
+Navigation editing now has bounded Sidebar menu and Admin bar collections with progressive scrollbar enhancement and native overflow fallback. Integrated interaction and responsive acceptance are still in progress.
+
 There is no published stable release or final installable package yet. Release-specific features and installation guidance will follow the tested product.
 
 ## Author and support

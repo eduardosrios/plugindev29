@@ -1,0 +1,56 @@
+StudioCrest — Licensing Notice
+Copyright (C) 2026 Eduardo Silveira Rios (webdesigntrade)
+
+StudioCrest follows split licensing. The applicable license depends on the
+component. Public access to a repository does not place every file under one
+license or remove third-party terms.
+
+1. ORIGINAL PHP AND INTEGRATED HTML
+
+Original StudioCrest PHP code and integrated HTML, to the extent present, are
+licensed under the GNU General Public License, version 2 or, at your option,
+any later version (GPL-2.0-or-later).
+
+See GPL-NOTICE.txt for the application notice and LICENSE-GPL-2.0.txt for the
+complete, unmodified GNU GPL version 2 text. No condition in this notice
+restricts rights granted by the GPL.
+
+2. ORIGINAL NON-GPL ASSETS
+
+Original components not governed by the GPL, such as independently
+copyrightable design, styles, images and graphics, are subject to the
+applicable Envato Market license accompanying an authorized distribution,
+unless an explicit file or component notice grants different terms.
+
+An authorized marketplace license is not granted merely by access to this
+repository. No permission to use or redistribute these original non-GPL
+assets is granted beyond the applicable license or a separate written
+permission from the copyright holder.
+
+This provision applies only where legally compatible with the component's
+actual licensing obligations. It does not reclassify GPL-governed code or
+integrated HTML as proprietary, or limit any existing open-source grant.
+
+3. THIRD-PARTY COMPONENTS
+
+Third-party libraries, fonts, icons, images and other components retain
+their own licenses, copyright notices and attribution requirements.
+Their component-specific terms control; this notice does not relicense
+them. No particular third-party component is asserted to be bundled by
+this notice.
+
+4. REPOSITORY DOCUMENTATION AND GOVERNANCE
+
+Unless a file carries another explicit license, copyright in the original
+repository documentation and governance belongs to Eduardo Silveira Rios.
+No separate reuse license is granted for those documents by this notice.
+This does not restrict any GPL rights in program code.
+
+5. DEVELOPMENT STATUS AND CONTACT
+
+StudioCrest is in development. This notice does not assert that a released
+plugin, marketplace listing, purchase or customer license currently exists.
+It does not certify rights for an asset that has not yet been selected.
+
+Licensing questions:
+https://codecanyon.net/user/webdesigntrade

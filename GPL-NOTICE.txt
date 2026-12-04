@@ -1,0 +1,22 @@
+StudioCrest
+Copyright (C) 2026 Eduardo Silveira Rios (webdesigntrade)
+
+The following notice applies to original StudioCrest PHP code and
+integrated HTML governed by the GNU General Public License:
+
+This program is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; either version 2 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, see https://www.gnu.org/licenses/.
+
+The full GNU General Public License version 2 is in LICENSE-GPL-2.0.txt.
+Other original assets and third-party components are governed by the
+applicable terms described in LICENSE.txt and their own notices.

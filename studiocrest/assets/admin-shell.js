@@ -1,7 +1,7 @@
 /* global wp: false, scstAdmin: false */
 (function () {
     'use strict';
-    var root = document.querySelector('.scst-admin'), sequence = 0, dialog, pending = null, returnFocus = null, confirmedForm = null, pendingSave = null, saveChoice = null, discardForm = null;
+    var root = document.querySelector('.scst-admin'), sequence = 0, dialog, pending = null, returnFocus = null, confirmedForm = null, pendingSave = null, saveChoice = null, discardForm = null, closing = false;
     if (!root || root.getAttribute('data-scst-initialized')) { return; }
     root.setAttribute('data-scst-initialized', '1');
     dialog = root.querySelector('.scst-modal');
@@ -180,16 +180,20 @@
         });
     }
     function selectCategory(category, focus) {
-        each(root.querySelectorAll('[data-scst-category]'), function (tab) {
+        var tabs = root.querySelectorAll('[data-scst-category]');
+        if (!Array.prototype.some.call(tabs, function (tab) { return tab.getAttribute('data-scst-category') === category; })) { return; }
+        each(tabs, function (tab) {
             var selected = tab.getAttribute('data-scst-category') === category, panel = document.getElementById(tab.getAttribute('aria-controls'));
             tab.setAttribute('aria-selected', selected ? 'true' : 'false'); tab.tabIndex = selected ? 0 : -1;
             if (panel) { panel.hidden = !selected; }
             if (selected && focus) { tab.focus(); }
         });
+        each(root.querySelectorAll('[data-scst-category-section]'), function (section) { section.hidden = section.getAttribute('data-scst-category-section') !== category; });
     }
     function reveal(control) {
-        var panel = control.closest('.scst-category[role="tabpanel"]');
+        var panel = control.closest('.scst-category[role="tabpanel"]'), section = control.closest('[data-scst-category-section]');
         if (panel) { selectCategory(panel.id.slice('scst-category-'.length), false); }
+        else if (section) { selectCategory(section.getAttribute('data-scst-category-section'), false); }
     }
     function scope() {
         var control = root.querySelector('#scst-edit-scope'), subject = root.querySelector('#scst-scope-subject');
@@ -242,22 +246,43 @@
         dialog.querySelector('footer [data-scst-modal-cancel]').textContent = wp.i18n.__('Stay', 'studiocrest');
     }
     function closeDialog(accept, save) {
-        var action = save ? pendingSave : pending;
-        pending = null; pendingSave = null;
-        if (!dialog) { return; }
-        dialog.classList.remove('scst-open'); dialog.close();
-        if (returnFocus && document.contains(returnFocus)) { returnFocus.focus(); }
-        if (accept && action) { action(); }
+        var action, style, duration, timer = null, finished = false;
+        if (!dialog || !dialog.open || closing) { return; }
+        action = save ? pendingSave : pending;
+        pending = null; pendingSave = null; closing = true;
+        function finishClose() {
+            if (finished) { return; }
+            finished = true; dialog.removeEventListener('transitionend', onCloseTransition);
+            if (timer !== null) { window.clearTimeout(timer); }
+            dialog.close(); closing = false;
+            if (returnFocus && document.contains(returnFocus)) { returnFocus.focus(); }
+            if (accept && action) { action(); }
+        }
+        function onCloseTransition(event) {
+            if (event.target === dialog && (event.propertyName === 'opacity' || event.propertyName === 'transform')) { finishClose(); }
+        }
+        style = window.getComputedStyle(dialog);
+        duration = style.transitionDuration.split(',').reduce(function (longest, value) {
+            var amount = parseFloat(value) || 0;
+            return Math.max(longest, value.indexOf('ms') !== -1 ? amount : amount * 1000);
+        }, 0);
+        dialog.addEventListener('transitionend', onCloseTransition);
+        dialog.classList.remove('scst-open');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !duration) { finishClose(); }
+        else { timer = window.setTimeout(finishClose, duration + 50); }
     }
     function confirmAction(message, action, trigger) {
-        if (!dialog || typeof dialog.showModal !== 'function' || pending) { return; }
+        if (!dialog || typeof dialog.showModal !== 'function' || pending || closing) { return; }
         returnFocus = trigger || document.activeElement; pending = action;
         if (saveChoice) { saveChoice.hidden = true; }
         dialog.querySelector('[data-scst-modal-confirm]').textContent = wp.i18n.__('Confirm', 'studiocrest');
         dialog.querySelector('footer [data-scst-modal-cancel]').textContent = wp.i18n.__('Cancel', 'studiocrest');
         dialog.querySelector('[data-scst-modal-message]').textContent = message;
         dialog.showModal();
-        window.requestAnimationFrame(function () { dialog.classList.add('scst-open'); dialog.querySelector('[data-scst-modal-cancel]').focus(); });
+        window.requestAnimationFrame(function () {
+            if (!dialog.open || closing || !pending) { return; }
+            dialog.classList.add('scst-open'); dialog.querySelector('[data-scst-modal-cancel]').focus();
+        });
     }
     function media(button) {
         var group = button.closest('.scst-media'), frame, types;

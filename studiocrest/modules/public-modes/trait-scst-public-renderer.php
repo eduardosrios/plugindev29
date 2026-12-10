@@ -124,13 +124,15 @@ trait SCST_Public_Renderer {
 		if ( $countdown ) {
 			wp_enqueue_script( 'scst-public-modes', $this->scst_asset_url( 'public-modes.js' ), array( 'wp-i18n' ), '1.0.0', true );
 			wp_set_script_translations( 'scst-public-modes', 'studiocrest' );
-			wp_localize_script(
+			wp_add_inline_script(
 				'scst-public-modes',
-				'scstPublicMode',
-				array(
-					'expires' => $settings['expires_at'] * 1000,
-					'preview' => $preview,
-				)
+				'var scstPublicMode = ' . wp_json_encode(
+					array(
+						'expires' => $settings['expires_at'] * 1000,
+						'preview' => $preview,
+					)
+				) . ';',
+				'before'
 			);
 		}
 		echo '<!doctype html><html lang="' . esc_attr( get_bloginfo( 'language' ) ) . '"><head><meta charset="' . esc_attr( get_bloginfo( 'charset' ) ) . '"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' . esc_html( $settings['title'] ) . '</title>';
@@ -176,11 +178,11 @@ trait SCST_Public_Renderer {
 		$config = $this->scst_repository->scst_get_config();
 		$mode   = $config['global']['public_mode'] ?? array();
 		if ( $this->scst_is_active( $mode, time() ) && ! $this->scst_authorization->scst_is_recovery() && true === ( $config['modules']['public_modes'] ?? false ) ) {
-			echo '<div class="notice notice-warning"><p>' . esc_html( 'maintenance' === $mode['mode'] ? __( 'StudioCrest Maintenance is active for ordinary visitors (HTTP 503). Agency managers bypass it.', 'studiocrest' ) : __( 'StudioCrest Coming Soon is active for ordinary visitors (HTTP 200). Agency managers bypass it.', 'studiocrest' ) ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=studiocrest-advanced#public-pages' ) ) . '">' . esc_html__( 'Public page settings', 'studiocrest' ) . '</a></p></div>';
+			echo '<div class="notice notice-warning"><p>' . esc_html( 'maintenance' === $mode['mode'] ? __( 'StudioCrest Maintenance is active for ordinary visitors (HTTP 503). Agency managers bypass it.', 'studiocrest' ) : __( 'StudioCrest Coming Soon is active for ordinary visitors (HTTP 200). Agency managers bypass it.', 'studiocrest' ) ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=studiocrest-advanced&tab=public-pages' ) ) . '">' . esc_html__( 'Public page settings', 'studiocrest' ) . '</a></p></div>';
 		}
 		$status = $this->scst_artifact_status();
 		if ( ! in_array( $status['status'], array( 'installed', 'disabled' ), true ) ) {
-			echo '<div class="notice notice-warning"><p>' . esc_html( $status['message'] ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=studiocrest-advanced#public-pages' ) ) . '">' . esc_html__( 'Review database-error fallback', 'studiocrest' ) . '</a></p></div>';
+			echo '<div class="notice notice-warning"><p>' . esc_html( $status['message'] ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=studiocrest-advanced&tab=public-pages' ) ) . '">' . esc_html__( 'Review database-error fallback', 'studiocrest' ) . '</a></p></div>';
 		}
 	}
 
@@ -196,7 +198,7 @@ trait SCST_Public_Renderer {
 		}
 		wp_enqueue_script( 'scst-public-modes-editor', $this->scst_asset_url( 'public-modes.js' ), array( 'wp-i18n' ), '1.0.0', true );
 		$status = $this->scst_artifact_status();
-		echo '<section class="scst-public-controls"><h2>' . esc_html__( 'Public page previews and status', 'studiocrest' ) . '</h2><p>' . esc_html( $status['message'] ) . '</p><p>' . esc_html__( 'Saving configuration and publishing operational files are separate effects. Full-page caches can respond before WordPress; review or purge your existing cache after changing the visitor mode.', 'studiocrest' ) . '</p>';
+		echo '<section class="scst-public-controls" data-scst-category-section="public-pages"><h2>' . esc_html__( 'Public page previews and status', 'studiocrest' ) . '</h2><p>' . esc_html( $status['message'] ) . '</p><p>' . esc_html__( 'Saving configuration and publishing operational files are separate effects. Full-page caches can respond before WordPress; review or purge your existing cache after changing the visitor mode.', 'studiocrest' ) . '</p>';
 		foreach ( array(
 			'public_mode' => __( 'Preview temporary visitor page', 'studiocrest' ),
 			'db_error'    => __( 'Preview database-error design', 'studiocrest' ),

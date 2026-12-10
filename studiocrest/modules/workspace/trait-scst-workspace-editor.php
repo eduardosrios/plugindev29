@@ -34,7 +34,7 @@ trait SCST_Workspace_Editor {
 	 */
 	private function scst_editor_url( $type ) {
 		$page = 'dashboard_widget' === $type ? 'dashboard' : ( 'admin_page' === $type ? 'navigation' : 'advanced' );
-		return admin_url( 'admin.php?page=studiocrest-' . $page ) . '#scst-content-editor';
+		return admin_url( 'admin.php?page=studiocrest-' . $page . ( 'advanced' === $page ? '&tab=client-guidance' : '' ) ) . '#scst-content-editor';
 	}
 
 	/**
@@ -79,7 +79,7 @@ trait SCST_Workspace_Editor {
 				),
 				$feedback['entity']
 			); }
-		echo '<section class="scst-workspace-editor" id="scst-content-editor"><h2>' . esc_html__( 'Client content', 'studiocrest' ) . '</h2><p>' . esc_html__( 'Content records are shared. Their audience determines which clients receive them; editing a role profile does not change an unrelated record.', 'studiocrest' ) . '</p>';
+		echo '<section class="scst-workspace-editor" id="scst-content-editor"' . ( 'advanced' === $page ? ' data-scst-category-section="client-guidance"' : '' ) . '><h2>' . esc_html__( 'Client content', 'studiocrest' ) . '</h2><p>' . esc_html__( 'Content records are shared. Their audience determines which clients receive them; editing a role profile does not change an unrelated record.', 'studiocrest' ) . '</p>';
 		if ( is_array( $feedback ) && ! empty( $feedback['error'] ) ) {
 			echo '<div class="notice notice-error scst-required-notice"><p>' . esc_html( $feedback['error'] ) . '</p></div>'; }
 		if ( is_array( $feedback ) && ! empty( $feedback['success'] ) ) {
@@ -88,6 +88,9 @@ trait SCST_Workspace_Editor {
 			echo '<h3>' . esc_html( $labels[ $type ] ) . '</h3><ul class="scst-content-list">';
 			foreach ( $this->scst_entities( $type ) as $entity ) {
 				$url = add_query_arg( 'scst_edit', $entity['id'], remove_query_arg( array( 'scst_edit', '_wpnonce' ) ) );
+				if ( 'advanced' === $page ) {
+					$url = add_query_arg( 'tab', 'client-guidance', $url );
+				}
 				echo '<li><a href="' . esc_url( wp_nonce_url( $url, 'scst_workspace_edit' ) . '#scst-content-editor' ) . '">' . esc_html( $entity['title'] ) . '</a> — ' . esc_html( $entity['enabled'] ? __( 'Enabled', 'studiocrest' ) : __( 'Disabled', 'studiocrest' ) ) . '</li>';
 			} echo '</ul>'; }
 		$entity             = $editing ? $editing : array(

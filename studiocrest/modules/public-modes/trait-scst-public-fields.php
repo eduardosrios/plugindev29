@@ -198,6 +198,17 @@ trait SCST_Public_Fields {
 				return new WP_Error( 'scst_public_color', __( 'Choose a solid hexadecimal color for the public page.', 'studiocrest' ), array( 'path' => 'global.' . $section . '.' . $color ) );
 			}
 		}
+		if ( 'public_mode' === $section && isset( $candidate['expires_at'] ) && is_string( $candidate['expires_at'] ) ) {
+			if ( '' === $candidate['expires_at'] ) {
+				$candidate['expires_at'] = null;
+			} else {
+				$expiry = DateTimeImmutable::createFromFormat( '!Y-m-d\TH:i', $candidate['expires_at'], wp_timezone() );
+				if ( false === $expiry || $expiry->format( 'Y-m-d\TH:i' ) !== $candidate['expires_at'] || 0 > $expiry->getTimestamp() ) {
+					return new WP_Error( 'scst_public_expiry', __( 'Choose a valid scheduled end in the WordPress site timezone, or clear it.', 'studiocrest' ), array( 'path' => 'global.public_mode.expires_at' ) );
+				}
+				$candidate['expires_at'] = $expiry->getTimestamp();
+			}
+		}
 		if ( 'public_mode' === $section && true === $candidate['enabled'] && isset( $candidate['expires_at'] ) && $candidate['expires_at'] <= time() ) {
 			$config  = $this->scst_repository->scst_get_config();
 			$current = $config['global']['public_mode'] ?? array();

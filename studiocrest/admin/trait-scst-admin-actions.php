@@ -634,6 +634,76 @@ trait SCST_Admin_Actions {
 	}
 
 	/**
+	 * Restores only the five native settings families from one bounded transport.
+	 *
+	 * @since 1.0.0
+	 * @param mixed $packed Optional JSON containing ordered native name/value pairs.
+	 * @param array $raw Native PHP-parsed settings families.
+	 * @param mixed $complete End-of-form completion marker.
+	 * @param bool  $raw_present Whether any raw settings family was submitted.
+	 * @return array|WP_Error Complete native families or an actionable rejection.
+	 */
+	private function scst_decode_settings_transport( $packed, array $raw, $complete, $raw_present ) {
+		$error = new WP_Error( 'scst_incomplete_request', __( 'This settings request is incomplete or too large. Nothing was saved. Reload the page and try again with JavaScript enabled. Reduce large custom content if needed.', 'studiocrest' ), array( 'path' => 'scst_payload' ) );
+		if ( '1' !== $complete ) {
+			return $error;
+		}
+		if ( null === $packed ) {
+			foreach ( $raw as $value ) {
+				if ( is_wp_error( $value ) ) {
+					return $value;
+				}
+			}
+			return $raw;
+		}
+		// Two MiB and 10,000 ordered controls accommodate this editor without unbounded parsing.
+		if ( $raw_present || ! is_string( $packed ) || strlen( $packed ) > 2097152 ) {
+			return $error;
+		}
+		try {
+			$pairs = json_decode( $packed, false, 4, JSON_THROW_ON_ERROR );
+		} catch ( JsonException $exception ) {
+			return $error;
+		}
+		if ( ! is_array( $pairs ) || ! array_is_list( $pairs ) || count( $pairs ) > 10000 ) {
+			return $error;
+		}
+		$result = array_fill_keys( array( 'scst_values', 'scst_inherit', 'scst_empty', 'scst_remove', 'scst_map_keys' ), array() );
+		foreach ( $pairs as $pair ) {
+			if ( ! is_array( $pair ) || array_keys( $pair ) !== array( 0, 1 ) || ! is_string( $pair[0] ) || ! is_string( $pair[1] ) || strlen( $pair[0] ) > 2048 || ! preg_match( '/^(scst_values|scst_inherit|scst_empty|scst_remove|scst_map_keys)((?:\[[a-zA-Z0-9_.?=&%+\/-]+\])+(?:\[\])?)$/D', $pair[0], $match ) ) {
+				return $error;
+			}
+			preg_match_all( '/\[([^\[\]]*)\]/', $match[2], $segments );
+			$segments = $segments[1];
+			if ( count( $segments ) > 32 ) {
+				return $error;
+			}
+			$cursor =& $result[ $match[1] ];
+			foreach ( $segments as $index => $segment ) {
+				$last = count( $segments ) - 1 === $index;
+				if ( ! is_array( $cursor ) ) {
+					return $error;
+				}
+				if ( '' === $segment ) {
+					$cursor[] = $pair[1];
+				} elseif ( $last ) {
+					if ( isset( $cursor[ $segment ] ) && is_array( $cursor[ $segment ] ) ) {
+						return $error;
+					}
+					$cursor[ $segment ] = $pair[1];
+				} else {
+					if ( ! array_key_exists( $segment, $cursor ) ) {
+						$cursor[ $segment ] = array();
+					}
+					$cursor =& $cursor[ $segment ];
+				}
+			}
+			unset( $cursor );
+		}
+		return $result;
+	}
+
+	/**
 	 * Saves only this page's submitted leaves with their original revision.
 	 *
 	 * @since 1.0.0
@@ -662,14 +732,26 @@ trait SCST_Admin_Actions {
 			'global'    => $patch,
 			'redirects' => $config['redirects'],
 		);
-		$values                       = $this->scst_post_array( 'scst_values' );
-		if ( is_wp_error( $values ) ) {
-			$this->scst_error = $values;
+		$raw                          = array();
+		$raw_present                  = false;
+		foreach ( array( 'scst_values', 'scst_inherit', 'scst_empty', 'scst_remove', 'scst_map_keys' ) as $name ) {
+			$raw[ $name ] = $this->scst_post_array( $name );
+			$raw_present  = $raw_present || filter_has_var( INPUT_POST, $name );
+		}
+		$transport = $this->scst_decode_settings_transport(
+			filter_input( INPUT_POST, 'scst_payload', FILTER_UNSAFE_RAW ),
+			$raw,
+			filter_input( INPUT_POST, 'scst_complete', FILTER_UNSAFE_RAW ),
+			$raw_present
+		);
+		if ( is_wp_error( $transport ) ) {
+			$this->scst_error = $transport;
 			return;
 		}
+		$values  = $transport['scst_values'];
 		$markers = array();
 		foreach ( array( 'inherit', 'empty', 'remove', 'map_keys' ) as $kind ) {
-			$markers[ $kind ] = $this->scst_post_array( 'scst_' . $kind );
+			$markers[ $kind ] = $transport[ 'scst_' . $kind ];
 		}
 		$result = $this->scst_prepare_submission( $values, $markers, $current, $this->scst_fields( $page, $scope['layer'] ), $scope['layer'] );
 		if ( is_wp_error( $result ) ) {

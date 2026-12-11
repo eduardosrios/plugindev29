@@ -13,27 +13,31 @@
     function copyPreview(event) {
         var form = event.currentTarget;
         var kind = form.querySelector('[name="scst_public_kind"]').value;
-        var prefix = 'scst_values[global][' + kind + ']';
+        var prefix = 'scst_values[global][' + kind + '][';
         var old = form.querySelectorAll('[data-scst-public-copy]');
-        var fields = document.querySelectorAll('[name^="' + prefix + '"]');
+        var source = document.querySelector('.scst-settings-form');
         var position;
-        var field;
-        var copy;
         for (position = 0; position < old.length; position += 1) {
             old[position].parentNode.removeChild(old[position]);
         }
-        for (position = 0; position < fields.length; position += 1) {
-            field = fields[position];
-            if (form.contains(field) || field.disabled || ((field.type === 'checkbox' || field.type === 'radio') && !field.checked)) {
-                continue;
+        if (!source) {
+            return;
+        }
+        if (window.tinymce && typeof window.tinymce.triggerSave === 'function') {
+            window.tinymce.triggerSave();
+        }
+        new FormData(source).forEach(function (value, name) {
+            var copy;
+            if (name.indexOf(prefix) !== 0 || typeof value !== 'string') {
+                return;
             }
             copy = document.createElement('input');
             copy.type = 'hidden';
-            copy.name = field.name;
-            copy.value = field.value;
+            copy.name = name;
+            copy.value = value;
             copy.setAttribute('data-scst-public-copy', 'true');
             form.appendChild(copy);
-        }
+        });
     }
     for (index = 0; index < forms.length; index += 1) {
         if (forms[index].getAttribute('data-scst-public-ready') !== 'true') {

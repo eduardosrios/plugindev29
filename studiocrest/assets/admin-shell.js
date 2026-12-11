@@ -205,6 +205,37 @@
         });
         subject.disabled = control.value === 'global'; subject.required = !subject.disabled;
     }
+    function restoreTransport(form) {
+        each(form.querySelectorAll('[data-scst-packed-control]'), function (control) {
+            control.disabled = false; control.removeAttribute('data-scst-packed-control');
+        });
+        each(form.querySelectorAll('[data-scst-packed-payload]'), function (control) { control.remove(); });
+        form.removeAttribute('data-scst-submitting'); form.removeAttribute('aria-busy');
+    }
+    function packSettings(form) {
+        var pairs = [], payload, input;
+        if (window.tinymce && typeof window.tinymce.triggerSave === 'function') { window.tinymce.triggerSave(); }
+        if (!form.reportValidity()) { return false; }
+        new FormData(form).forEach(function (value, name) {
+            if (/^scst_(values|inherit|empty|remove|map_keys)\[/.test(name)) {
+                if (typeof value !== 'string') { throw new Error('Unsupported settings value.'); }
+                pairs.push([name, value.replace(/\r\n|\r|\n/g, '\r\n')]);
+            }
+        });
+        payload = JSON.stringify(pairs);
+        if (pairs.length > 10000 || new Blob([payload]).size > 2097152) { throw new Error('Settings transport limit exceeded.'); }
+        input = document.createElement('input'); input.type = 'hidden'; input.name = 'scst_payload'; input.value = payload;
+        input.setAttribute('data-scst-packed-payload', '1'); form.appendChild(input);
+        each(form.elements, function (control) {
+            if (/^scst_(values|inherit|empty|remove|map_keys)\[/.test(control.name) && !control.matches(':disabled')) {
+                control.setAttribute('data-scst-packed-control', '1'); control.disabled = true;
+            }
+        });
+        return true;
+    }
+    window.addEventListener('pageshow', function () {
+        each(root.querySelectorAll('.scst-settings-form'), restoreTransport);
+    });
     function snapshot(form) {
         var values = [];
         new FormData(form).forEach(function (value, key) {
@@ -383,8 +414,17 @@
         }
         confirmedForm = null;
         if (form.matches('.scst-settings-form')) {
+            try {
+                if (!packSettings(form)) { event.preventDefault(); return; }
+            } catch (error) {
+                event.preventDefault(); restoreTransport(form);
+                status = form.querySelector('.scst-save-status');
+                if (status) { status.textContent = wp.i18n.__('Nothing was saved. Reload the page and try again. Reduce large custom content if needed.', 'studiocrest'); }
+                return;
+            }
             form.setAttribute('data-scst-submitting', '1'); form.setAttribute('aria-busy', 'true');
             status = form.querySelector('.scst-save-status'); if (status) { status.textContent = text('Saving…'); }
+            window.setTimeout(function () { if (event.defaultPrevented) { restoreTransport(form); } }, 0);
         }
     });
     if (dialog) {

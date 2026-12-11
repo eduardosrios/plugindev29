@@ -772,12 +772,16 @@ final class SCST_Schema {
 			return $this->scst_validate_media( $value, $definition, $path, $context );
 		}
 		if ( 'icon' === $type ) {
-			if ( ! is_array( $value ) || array_diff( array_keys( $value ), array( 'type', 'name', 'media' ) ) || ! in_array( $value['type'] ?? '', array( 'dashicon', 'media' ), true ) || ! is_string( $value['name'] ?? null ) || ! in_array( $value['name'], self::scst_get_dashicons(), true ) ) {
+			if ( ! is_array( $value ) || array_diff( array_keys( $value ), array( 'type', 'name', 'media' ) ) || ! in_array( $value['type'] ?? '', array( 'dashicon', 'media' ), true ) || ! is_string( $value['name'] ?? null ) || ( '' !== $value['name'] && ! in_array( $value['name'], self::scst_get_dashicons(), true ) ) ) {
 				return $this->scst_invalid( $path );
 			}
 			$media = $this->scst_validate_media( $value['media'] ?? null, array( 'mime_types' => array( 'image/png', 'image/jpeg', 'image/gif', 'image/webp' ) ), $path . '.media', $context );
 			if ( is_wp_error( $media ) ) {
 				return $media;
+			}
+			// An empty Dashicon and empty media preserve the registered icon; active media requires an image.
+			if ( ( 'dashicon' === $value['type'] && '' === $value['name'] && 0 !== $media['id'] ) || ( 'media' === $value['type'] && 0 === $media['id'] ) ) {
+				return $this->scst_invalid( $path );
 			}
 			$value['media'] = $media;
 			return $value;

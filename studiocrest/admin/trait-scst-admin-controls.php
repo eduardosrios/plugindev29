@@ -202,6 +202,7 @@ trait SCST_Admin_Controls {
 					is_string( $value ) ? $value : '',
 					$id,
 					array(
+						'wpautop'       => false,
 						'textarea_name' => $name,
 						'media_buttons' => false,
 						'textarea_rows' => 8,

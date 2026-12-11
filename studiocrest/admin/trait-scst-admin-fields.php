@@ -172,7 +172,7 @@ trait SCST_Admin_Fields {
 				)
 			);
 		}
-		echo '<div class="scst-save-row"><button type="submit" class="button button-primary">' . esc_html__( 'Save Changes', 'studiocrest' ) . '</button><span class="scst-save-status" aria-live="polite"></span></div></form>';
+		echo '<div class="scst-save-row"><button type="submit" class="button button-primary">' . esc_html__( 'Save Changes', 'studiocrest' ) . '</button><span class="scst-save-status" aria-live="polite"></span></div><input type="hidden" name="scst_complete" value="1"></form>';
 		if ( 'branding' === $page ) {
 			$appearance = $effective['appearance'] ?? array();
 			if ( isset( $patch['appearance'] ) ) {

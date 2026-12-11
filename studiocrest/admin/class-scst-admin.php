@@ -199,6 +199,7 @@ final class SCST_Admin {
 		if ( ! $this->scst_can_view() ) {
 			return; }
 		wp_enqueue_script( 'scst-admin-menu', SCST_URL . 'assets/admin-menu.js', array(), SCST_VERSION, true );
+		wp_add_inline_style( 'admin-menu', '#adminmenu #toplevel_page_studiocrest > a > .wp-menu-image > img{width:20px;height:20px;object-fit:contain;}' );
 		if ( '' === $this->scst_current_page() ) {
 			return;
 		}

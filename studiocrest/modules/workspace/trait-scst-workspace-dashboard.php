@@ -325,14 +325,20 @@ trait SCST_Workspace_Dashboard {
 			return; }
 		wp_enqueue_style( 'wp-mediaelement' );
 		wp_enqueue_script( 'wp-mediaelement' );
-		echo wp_kses_post(
+		$allowed_html           = wp_kses_allowed_html( 'post' );
+		$allowed_html['source'] = array(
+			'src'  => true,
+			'type' => true,
+		);
+		echo wp_kses(
 			wp_video_shortcode(
 				array(
 					'src'     => $url,
 					'poster'  => ( wp_get_attachment_url( $data['poster']['id'] ?? 0 ) ? wp_get_attachment_url( $data['poster']['id'] ?? 0 ) : '' ),
 					'preload' => 'none',
 				)
-			)
+			),
+			$allowed_html
 		);
 	}
 

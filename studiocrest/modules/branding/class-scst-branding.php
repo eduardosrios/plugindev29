@@ -965,6 +965,14 @@ final class SCST_Branding {
 			$css .= $s . ' #wpbody-content,' . $s . ' #wpfooter{color:' . $this->scst_color( $p, 'text', '#253247' ) . ';}';
 			$css .= $s . ' a{color:' . $this->scst_color( $p, 'link', '#1047dc' ) . ';}' . $s . ' a:hover{color:' . $this->scst_color( $p, 'link_hover', '#0d36a7' ) . ';}';
 			$css .= $s . ' .postbox,' . $s . ' .widefat,' . $s . ' .notice,' . $s . ' .stuffbox,' . $s . ' .media-modal-content{background:' . $this->scst_color( $p, 'surface', '#ffffff' ) . ';color:' . $this->scst_color( $p, 'text', '#253247' ) . ';border-color:' . $this->scst_color( $p, 'border', '#d9e0ec' ) . ';}';
+			if ( 'dark' === $mode ) {
+				$css .= $s . ' .welcome-panel .welcome-panel-column-container{background:' . $this->scst_color( $p, 'surface', '#1b2940' ) . ';color:' . $this->scst_color( $p, 'text', '#e5edf9' ) . ';border-color:' . $this->scst_color( $p, 'border', '#53647d' ) . ';}';
+				$css .= $s . '.index-php #screen-options-wrap{background:' . $this->scst_color( $p, 'surface', '#1b2940' ) . ';color:' . $this->scst_color( $p, 'text', '#e5edf9' ) . ';}';
+				$css .= $s . '.index-php #dashboard_activity #published-posts li,' . $s . '.index-php #dashboard_activity #latest-comments #the-comment-list .comment-meta{color:' . $this->scst_color( $p, 'muted', '#b6c4d9' ) . ';}';
+				$css .= $s . '.index-php #dashboard_activity #published-posts li:nth-child(odd){background:' . $this->scst_color( $p, 'body', '#121b2b' ) . ';}';
+				$css .= $s . '.index-php #dashboard_activity #latest-comments #the-comment-list .comment-item{background:' . $this->scst_color( $p, 'surface', '#1b2940' ) . ';color:' . $this->scst_color( $p, 'text', '#e5edf9' ) . ';}';
+				$css .= $s . '.index-php #dashboard_activity #published-posts h3,' . $s . '.index-php #dashboard_activity #latest-comments h3,' . $s . '.index-php #dashboard_quick_press .no-drafts p{color:' . $this->scst_color( $p, 'text', '#e5edf9' ) . ';}';
+			}
 			$css .= $s . ' h1,' . $s . ' h2,' . $s . ' h3,' . $s . ' .widefat td,' . $s . ' .widefat th,' . $s . ' .form-table th{color:' . $this->scst_color( $p, 'text', '#253247' ) . ';}';
 			$css .= $s . ' .description,' . $s . ' .subsubsub{color:' . $this->scst_color( $p, 'muted', '#566275' ) . ';}';
 			$css .= $s . ' #adminmenu,' . $s . ' #adminmenu .wp-submenu,' . $s . ' #adminmenuback,' . $s . ' #adminmenuwrap{background:' . $this->scst_color( $p, 'menu', '#17233b' ) . ';}';

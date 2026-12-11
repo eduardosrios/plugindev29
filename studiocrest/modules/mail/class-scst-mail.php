@@ -128,7 +128,8 @@ class SCST_Mail {
 		add_action( 'scst_render_mail_tools', array( $this, 'scst_render_tools' ) );
 		add_action( 'scst_render_mail_logs', array( $this, 'scst_render_logs' ) );
 		add_action( 'scst_admin_page_after', array( $this, 'scst_render_preview_panel' ), 10, 2 );
-		foreach ( array( 'test', 'preview', 'secrets', 'log_delete', 'log_export', 'notice_dismiss', 'status_clear' ) as $action ) {
+		add_action( 'admin_enqueue_scripts', array( $this, 'scst_enqueue_wrapper_editor' ) );
+		foreach ( array( 'test', 'preview', 'wrapper_reset', 'secrets', 'log_delete', 'log_export', 'notice_dismiss', 'status_clear' ) as $action ) {
 			add_action( 'admin_post_scst_mail_' . $action, array( $this, 'scst_action_' . $action ) );
 		}
 		add_action( 'admin_post_scst_mail_support', array( $this, 'scst_action_support' ) );
@@ -303,10 +304,11 @@ class SCST_Mail {
 			$template = '<!doctype html><html><body><table role="presentation" width="100%"><tr><td>'
 				. '<h1>{{site_name}}</h1><div>{{message}}</div><p>{{site_url}}</p></td></tr></table></body></html>';
 			if ( 'styled' === $wrapper['preset'] ) {
+				$colors   = $this->scst_wrapper_colors( $wrapper['primary_color'] ?? '' );
 				$template = '<!doctype html><html><body style="margin:0;background:#f3f5f9;color:#18212f;">'
 					. '<table role="presentation" width="100%"><tr><td style="padding:24px;">'
 					. '<table role="presentation" width="100%" style="max-width:640px;margin:auto;background:#ffffff;">'
-					. '<tr><td style="padding:24px;background:#1047dc;color:#ffffff;"><h1>{{site_name}}</h1></td></tr>'
+					. '<tr><td style="padding:24px;background:' . esc_attr( $colors['background'] ) . ';color:' . esc_attr( $colors['text'] ) . ';"><h1>{{site_name}}</h1></td></tr>'
 					. '<tr><td style="padding:24px;">{{message}}</td></tr>'
 					. '<tr><td style="padding:24px;">{{site_url}} · {{date}}</td></tr></table></td></tr></table></body></html>';
 			}
@@ -330,6 +332,30 @@ class SCST_Mail {
 		}
 		unset( $part );
 		return implode( $message, $parts );
+	}
+
+	/**
+	 * Resolves a solid header color and its more readable black/white text.
+	 *
+	 * @since 1.0.0
+	 * @param string $color Validated hex color or an intentional blank fallback.
+	 * @return array Strict background and foreground hex values.
+	 */
+	private function scst_wrapper_colors( $color ) {
+		$color = is_string( $color ) && preg_match( '/^#(?:[a-f0-9]{3}|[a-f0-9]{6})$/i', $color ) ? strtolower( $color ) : '#1047dc';
+		if ( 4 === strlen( $color ) ) {
+			$color = '#' . $color[1] . $color[1] . $color[2] . $color[2] . $color[3] . $color[3];
+		}
+		$luminance = 0.0;
+		foreach ( array( 0.2126, 0.7152, 0.0722 ) as $index => $weight ) {
+			$channel    = hexdec( substr( $color, 1 + 2 * $index, 2 ) ) / 255;
+			$linear     = 0.04045 >= $channel ? $channel / 12.92 : pow( ( $channel + 0.055 ) / 1.055, 2.4 );
+			$luminance += $weight * $linear;
+		}
+		return array(
+			'background' => $color,
+			'text'       => ( $luminance + 0.05 ) / 0.05 >= 1.05 / ( $luminance + 0.05 ) ? '#000000' : '#ffffff',
+		);
 	}
 
 	/**

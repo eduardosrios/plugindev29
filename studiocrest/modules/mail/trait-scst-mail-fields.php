@@ -32,10 +32,11 @@ trait SCST_Mail_Fields {
 				'reply_to_email'     => '',
 			),
 			'wrapper'   => array(
-				'enabled' => false,
-				'source'  => 'preset',
-				'preset'  => 'styled',
-				'html'    => '<div><h1>{{site_name}}</h1>{{message}}<p>{{site_url}}</p></div>',
+				'enabled'       => false,
+				'source'        => 'preset',
+				'preset'        => 'styled',
+				'primary_color' => '#1047dc',
+				'html'          => '<div><h1>{{site_name}}</h1>{{message}}<p>{{site_url}}</p></div>',
 			),
 			'transport' => array(
 				'enabled'    => false,
@@ -113,8 +114,8 @@ trait SCST_Mail_Fields {
 			);
 		}
 		$wrapper   = array(
-			'enabled' => $this->scst_mail_field( 'boolean', false, __( 'Wrap system emails', 'studiocrest' ), '', 'switch' ),
-			'source'  => $this->scst_mail_field(
+			'enabled'       => $this->scst_mail_field( 'boolean', false, __( 'Wrap system emails', 'studiocrest' ), '', 'switch' ),
+			'source'        => $this->scst_mail_field(
 				'enum',
 				'preset',
 				__( 'Wrapper source', 'studiocrest' ),
@@ -127,7 +128,7 @@ trait SCST_Mail_Fields {
 					),
 				)
 			),
-			'preset'  => $this->scst_mail_field(
+			'preset'        => $this->scst_mail_field(
 				'enum',
 				'styled',
 				__( 'Email template', 'studiocrest' ),
@@ -140,7 +141,14 @@ trait SCST_Mail_Fields {
 					),
 				)
 			),
-			'html'    => $this->scst_mail_field(
+			'primary_color' => $this->scst_mail_field(
+				'color',
+				$defaults['wrapper']['primary_color'],
+				__( 'Wrapper primary color', 'studiocrest' ),
+				__( 'Styled header only. Use a solid hex color; blank uses #1047DC. Plain and Custom HTML are unchanged.', 'studiocrest' ),
+				'text'
+			),
+			'html'          => $this->scst_mail_field(
 				'html',
 				$defaults['wrapper']['html'],
 				__( 'Custom wrapper', 'studiocrest' ),
@@ -387,6 +395,9 @@ trait SCST_Mail_Fields {
 				|| ( 465 === $transport['port'] ) !== ( 'implicit_tls' === $transport['encryption'] ) ) {
 				return new WP_Error( 'scst_mail_tls', __( 'Match port 465 to implicit TLS, or 587/2525 to STARTTLS.', 'studiocrest' ) );
 			}
+		}
+		if ( '' !== $mail['wrapper']['primary_color'] && ! preg_match( '/^#(?:[a-f0-9]{3}|[a-f0-9]{6})$/i', $mail['wrapper']['primary_color'] ) ) {
+			return new WP_Error( 'scst_mail_color', __( 'Use a solid hex wrapper color, or leave it blank for #1047DC.', 'studiocrest' ), array( 'path' => 'global.mail.wrapper.primary_color' ) );
 		}
 		if ( isset( $mail['wrapper'] ) && 'custom' === $mail['wrapper']['source'] ) {
 			$html = $mail['wrapper']['html'];

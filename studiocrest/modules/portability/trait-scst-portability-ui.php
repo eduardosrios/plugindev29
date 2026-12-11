@@ -184,7 +184,7 @@ trait SCST_Portability_UI {
 		check_admin_referer( 'scst_portability', 'scst_portability_nonce' );
 		if ( ! isset( $_FILES['scst_import_file'] ) || ! is_array( $_FILES['scst_import_file'] ) ) {
 			return $this->scst_error( __( 'Choose a JSON settings file.', 'studiocrest' ) ); }
-		$file = map_deep( wp_unslash( $_FILES['scst_import_file'] ), 'sanitize_text_field' );
+		$file = map_deep( $_FILES['scst_import_file'], 'sanitize_text_field' );
 		if ( (string) UPLOAD_ERR_OK !== ( $file['error'] ?? null ) || ! is_string( $file['tmp_name'] ?? null ) || ! is_string( $file['name'] ?? null ) || 'json' !== strtolower( pathinfo( $file['name'], PATHINFO_EXTENSION ) ) || ! is_uploaded_file( $file['tmp_name'] ) || self::SCST_MAX_BYTES < wp_filesize( $file['tmp_name'] ) ) {
 			return $this->scst_error( __( 'Upload one readable JSON file no larger than 2 MiB.', 'studiocrest' ) ); }
 		require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-base.php';

@@ -196,7 +196,8 @@ final class SCST_Branding {
 				return new WP_Error( 'scst_branding_schedule', __( 'Choose different start and end times for the daily dark-mode schedule.', 'studiocrest' ), array( 'path' => $section . '.schedule_end' ) );
 			}
 			foreach ( array( 'light', 'dark' ) as $palette_key ) {
-				$palette = $candidate[ $palette_key ] ?? array();
+				$palette           = $candidate[ $palette_key ] ?? array();
+				$palette['button'] = $this->scst_color( $palette, 'button', '#1047dc' );
 				foreach ( array( array( 'text', 'surface' ), array( 'muted', 'surface' ), array( 'link', 'surface' ), array( 'link_hover', 'surface' ), array( 'text', 'body' ), array( 'menu_text', 'menu' ), array( 'menu_text', 'menu_hover' ), array( 'menu_active', 'menu_current' ), array( 'bar_text', 'bar' ), array( 'bar_text', 'bar_hover' ), array( 'field_text', 'field' ), array( 'button_text', 'button' ), array( 'button_text', 'button_hover' ) ) as $pair ) {
 					if ( isset( $palette[ $pair[0] ], $palette[ $pair[1] ] ) && 4.5 > $this->scst_contrast( $palette[ $pair[0] ], $palette[ $pair[1] ] ) ) {
 						return new WP_Error( 'scst_branding_contrast', __( 'Choose foreground and background colors with at least 4.5:1 contrast.', 'studiocrest' ), array( 'path' => $section . '.' . $palette_key . '.' . $pair[0] ) );
@@ -961,8 +962,11 @@ final class SCST_Branding {
 		foreach ( array( 'light', 'dark' ) as $mode ) {
 			$p    = $appearance[ $mode ] ?? array();
 			$s    = 'body.scst-branded-admin.scst-appearance-' . $mode;
-			$css .= $s . '{background:' . $this->scst_color( $p, 'body', '#f6f7fa' ) . ';color:' . $this->scst_color( $p, 'text', '#253247' ) . ';}';
+			$css .= $s . '{background-color:' . $this->scst_color( $p, 'body', '#f6f7fa' ) . ';color:' . $this->scst_color( $p, 'text', '#253247' ) . ';}';
 			$css .= $s . ' #wpbody-content,' . $s . ' #wpfooter{color:' . $this->scst_color( $p, 'text', '#253247' ) . ';}';
+			if ( ! empty( $appearance['background']['gradient'] ) ) {
+				$css .= $s . ' #wpbody-content,' . $s . ' #wpfooter{background-color:' . $this->scst_color( $p, 'surface', '#ffffff' ) . ';}';
+			}
 			$css .= $s . ' a{color:' . $this->scst_color( $p, 'link', '#1047dc' ) . ';}' . $s . ' a:hover{color:' . $this->scst_color( $p, 'link_hover', '#0d36a7' ) . ';}';
 			$css .= $s . ' .postbox,' . $s . ' .widefat,' . $s . ' .notice,' . $s . ' .stuffbox,' . $s . ' .media-modal-content{background:' . $this->scst_color( $p, 'surface', '#ffffff' ) . ';color:' . $this->scst_color( $p, 'text', '#253247' ) . ';border-color:' . $this->scst_color( $p, 'border', '#d9e0ec' ) . ';}';
 			if ( 'dark' === $mode ) {

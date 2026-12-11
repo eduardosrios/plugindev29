@@ -15,6 +15,20 @@ defined( 'ABSPATH' ) || exit;
  */
 trait SCST_Mail_Admin {
 	/**
+	 * Loads the small tag insertion helper on its actual owned editor page.
+	 *
+	 * @since 1.0.0
+	 */
+	public function scst_enqueue_wrapper_editor() {
+		$screen = get_current_screen();
+		if ( ! $screen || 'toplevel_page_studiocrest' !== $screen->id || ! $this->scst_authorization->scst_can_manage( 'manage', get_current_user_id() ) ) {
+			return;
+		}
+		wp_enqueue_script( 'scst-mail', SCST_URL . 'assets/mail.js', array( 'wp-i18n', 'scst-admin-shell' ), SCST_VERSION, true );
+		wp_set_script_translations( 'scst-mail', 'studiocrest', SCST_PATH . 'languages' );
+	}
+
+	/**
 	 * Checks protected management before a sensitive operation.
 	 *
 	 * @since 1.0.0
@@ -257,9 +271,82 @@ trait SCST_Mail_Admin {
 		echo '<p>' . esc_html__( 'Preview uses saved wrapper settings and sample content. Save your changes first. It sends no email.', 'studiocrest' ) . '</p>';
 		echo '<p>' . esc_html__( 'Disabled wrapping leaves outgoing messages unchanged; the preview still shows the selected design.', 'studiocrest' ) . '</p>';
 		echo '<p>' . esc_html__( 'Available tags: {{message}}, {{site_name}}, {{site_url}}, {{sender_name}}, {{sender_email}}, {{date}}. Custom HTML requires {{message}} exactly once, as content rather than inside a tag or attribute.', 'studiocrest' ) . '</p>';
+		echo '<div class="scst-mail-tag-picker"><p><label for="scst-mail-tag">' . esc_html__( 'Wrapper tag', 'studiocrest' ) . '</label> <select id="scst-mail-tag" aria-describedby="scst-mail-tag-help">';
+		foreach ( array( '{{message}}', '{{site_name}}', '{{site_url}}', '{{sender_name}}', '{{sender_email}}', '{{date}}' ) as $tag ) {
+			echo '<option value="' . esc_attr( $tag ) . '">' . esc_html( $tag ) . '</option>';
+		}
+		echo '</select> <button type="button" class="button scst-mail-insert-tag" disabled>' . esc_html__( 'Insert tag', 'studiocrest' ) . '</button></p>';
+		echo '<p id="scst-mail-tag-help" class="description">' . esc_html__( 'In Global settings, select a position in Custom wrapper, then insert a tag. Save Changes to keep the edited HTML. Without JavaScript, type a listed tag directly.', 'studiocrest' ) . '</p><p class="scst-mail-tag-status" role="status" aria-live="polite"></p></div>';
 		$this->scst_mail_form_start( 'preview' );
 		submit_button( __( 'Preview saved wrapper', 'studiocrest' ), 'secondary' );
-		echo '</form></section>';
+		echo '</form>';
+		$this->scst_render_wrapper_reset();
+		echo '</section>';
+	}
+
+	/**
+	 * Presents an explicit global wrapper-only reset outside the settings form.
+	 *
+	 * @since 1.0.0
+	 */
+	private function scst_render_wrapper_reset() {
+		$result   = $this->scst_query_value( 'scst_wrapper_result' );
+		$feedback = array(
+			'reset'   => __( 'Saved global email wrapper reset to defaults. Wrapping is off. Other settings and credentials were retained. No email was sent.', 'studiocrest' ),
+			'stale'   => __( 'Settings changed in another request. The wrapper was not reset. Reload and review the saved wrapper before trying again.', 'studiocrest' ),
+			'invalid' => __( 'Confirm the wrapper-only reset using the current form. No settings were changed.', 'studiocrest' ),
+			'failed'  => __( 'The wrapper could not be reset. No settings were changed. Review the current settings before trying again.', 'studiocrest' ),
+		);
+		if ( isset( $feedback[ $result ] ) ) {
+			echo '<p class="notice ' . ( 'reset' === $result ? 'notice-success' : 'notice-error' ) . '" role="' . ( 'reset' === $result ? 'status' : 'alert' ) . '">' . esc_html( $feedback[ $result ] ) . '</p>';
+		}
+		$config = $this->scst_repository->scst_get_config();
+		echo '<h3>' . esc_html__( 'Reset saved global wrapper', 'studiocrest' ) . '</h3><p>' . esc_html__( 'Resets only the saved global wrapper, including its enabled state, source, template, primary color and custom HTML. Sender identity, delivery, history and credentials are retained. Unsaved changes on this page will be discarded.', 'studiocrest' ) . '</p>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" data-scst-confirm="' . esc_attr__( 'Reset only the saved global email wrapper to defaults and turn wrapping off? Sender identity, delivery, history and credentials will be retained. Unsaved changes on this page will be discarded.', 'studiocrest' ) . '">';
+		echo '<input type="hidden" name="action" value="scst_mail_wrapper_reset"><input type="hidden" name="scst_revision" value="' . esc_attr( (string) $config['revision'] ) . '">';
+		wp_nonce_field( 'scst_mail_wrapper_reset' );
+		echo '<p><label><input type="checkbox" name="scst_confirm_wrapper_reset" value="1" required> ' . esc_html__( 'Reset only the saved global email wrapper to defaults', 'studiocrest' ) . '</label></p>';
+		submit_button( __( 'Reset saved global wrapper', 'studiocrest' ), 'secondary' );
+		echo '</form>';
+	}
+
+	/**
+	 * Replaces only registered wrapper defaults through the normal settings CAS.
+	 *
+	 * @since 1.0.0
+	 * @param int $revision Exact revision displayed by the reset form.
+	 * @return array|WP_Error Committed document or unchanged-state rejection.
+	 */
+	private function scst_reset_wrapper( $revision ) {
+		$definitions = $this->scst_repository->scst_get_field_definitions();
+		$defaults    = $definitions['global.mail.wrapper']['default'] ?? null;
+		if ( ! is_array( $defaults ) ) {
+			return new WP_Error( 'scst_mail_defaults', __( 'The registered email wrapper defaults are unavailable.', 'studiocrest' ) );
+		}
+		$config                              = $this->scst_repository->scst_get_config();
+		$config['global']['mail']['wrapper'] = $defaults;
+		return $this->scst_repository->scst_save_settings( $config['global'], $config['redirects'], $revision );
+	}
+
+	/**
+	 * Handles the one confirmed wrapper-only action with normal edit authority.
+	 *
+	 * @since 1.0.0
+	 */
+	public function scst_action_wrapper_reset() {
+		if ( ! $this->scst_authorization->scst_can_manage( 'manage', get_current_user_id() ) ) {
+			wp_die( esc_html__( 'You cannot reset email settings.', 'studiocrest' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'scst_mail_wrapper_reset' );
+		$raw_revision = $this->scst_mail_post( 'scst_revision' );
+		$revision     = filter_var( $raw_revision, FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 0 ) ) );
+		$result       = 'invalid';
+		if ( 'POST' === filter_input( INPUT_SERVER, 'REQUEST_METHOD', FILTER_UNSAFE_RAW ) && '1' === $this->scst_mail_post( 'scst_confirm_wrapper_reset' ) && preg_match( '/^(?:0|[1-9][0-9]*)$/D', $raw_revision ) && false !== $revision ) {
+			$saved  = $this->scst_reset_wrapper( $revision );
+			$result = is_wp_error( $saved ) ? ( 'scst_revision_conflict' === $saved->get_error_code() ? 'stale' : 'failed' ) : 'reset';
+		}
+		wp_safe_redirect( add_query_arg( 'scst_wrapper_result', $result, admin_url( 'admin.php?page=studiocrest' ) ) );
+		exit;
 	}
 
 	/**

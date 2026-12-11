@@ -114,7 +114,7 @@
             }
             menuSample = sample.querySelector('.scst-preview-menu');
             contentSample = sample.querySelector('.scst-preview-content');
-            ['body', 'text', 'menu', 'menu_text', 'button', 'button_text'].forEach(function (name) {
+            ['body', 'surface', 'text', 'menu', 'menu_text', 'button', 'button_text'].forEach(function (name) {
                 var value = scstPreviewValue(mode + '.' + name, '');
                 if (/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(value)) {
                     colors[name] = value;
@@ -136,8 +136,12 @@
             gradientStart = scstPreviewValue('background.color', '');
             gradientEnd = scstPreviewValue('background.secondary', '');
             sample.style.backgroundImage = '';
+            contentSample.style.backgroundColor = '';
+            contentSample.style.backgroundClip = '';
             if (scstPreviewValue('background.gradient', false) && /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(gradientStart) && /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(gradientEnd)) {
                 sample.style.backgroundImage = 'linear-gradient(135deg,' + gradientStart + ',' + gradientEnd + ')';
+                if (colors.surface) { contentSample.style.backgroundColor = colors.surface; }
+                contentSample.style.backgroundClip = 'content-box';
             }
         }
         if (document.querySelector('.scst-branding-preview') && window.matchMedia) {

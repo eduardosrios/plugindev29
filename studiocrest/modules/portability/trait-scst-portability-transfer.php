@@ -423,6 +423,9 @@ trait SCST_Portability_Transfer {
 			if ( is_wp_error( $media ) ) {
 				return $media;
 			} $value['media'] = $media;
+			if ( $import && 'media' === ( $value['type'] ?? '' ) && 0 === $media['id'] ) {
+				$value['type'] = 'dashicon';
+			}
 			return $value;
 		}
 		if ( 'source' === $type ) {

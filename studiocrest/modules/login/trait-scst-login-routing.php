@@ -75,13 +75,47 @@ trait SCST_Login_Routing {
 		exit;
 	}
 	/**
+	 * Distinguishes native authentication flags from ordinary admin entry.
+	 *
+	 * @since 1.0.0
+	 * @return array Current special-request and ordinary-admin-entry flags.
+	 */
+	private function scst_login_request_context() {
+		$parts = array();
+		$args  = array();
+		if ( isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ) {
+			$parsed = wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) );
+			$parts  = is_array( $parsed ) ? $parsed : array();
+		}
+		if ( isset( $parts['query'] ) && is_string( $parts['query'] ) ) {
+			parse_str( $parts['query'], $args );
+		}
+		$special = false;
+		foreach ( array( 'reauth', 'interim-login' ) as $flag ) {
+			$post  = filter_input( INPUT_POST, $flag, FILTER_UNSAFE_RAW, FILTER_REQUIRE_SCALAR );
+			$value = null === $post ? ( isset( $args[ $flag ] ) ? $args[ $flag ] : null ) : $post;
+			if ( is_string( $value ) && ( 'interim-login' === $flag || ( '' !== $value && '0' !== $value ) ) ) {
+				$special = true;
+			}
+		}
+		$admin_path  = wp_parse_url( admin_url(), PHP_URL_PATH );
+		$admin_entry = is_admin() && isset( $_SERVER['REQUEST_METHOD'], $parts['path'] ) && 'GET' === $_SERVER['REQUEST_METHOD'] && is_string( $parts['path'] ) && is_string( $admin_path ) && 0 === strpos( trailingslashit( $parts['path'] ), $admin_path ) && ! $special && ! isset( $args['action'] );
+		return array(
+			'special'     => $special,
+			'has_action'  => isset( $args['action'] ),
+			'admin_entry' => $admin_entry,
+		);
+	}
+	/**
 	 * Prevents alternate direct entry while the custom route is enabled.
 	 *
 	 * @since 1.0.0
 	 */
 	public function scst_guard_original_route() {
+		global $action;
 		$settings = $this->scst_settings();
-		if ( ! $this->scst_dispatched && isset( $settings['routing']['enabled'] ) && true === $settings['routing']['enabled'] ) {
+		$context  = $this->scst_login_request_context();
+		if ( ! $this->scst_dispatched && isset( $settings['routing']['enabled'] ) && true === $settings['routing']['enabled'] && ! $context['special'] && ! ( is_string( $action ) && 'login' !== $action ) ) {
 			nocache_headers();
 			wp_die( esc_html__( 'This page is unavailable.', 'studiocrest' ), esc_html__( 'Page not found', 'studiocrest' ), array( 'response' => 404 ) );
 		}
@@ -137,12 +171,13 @@ trait SCST_Login_Routing {
 	 */
 	public function scst_filter_login_url( $url ) {
 		$settings = $this->scst_settings();
+		$context  = $this->scst_login_request_context();
 		$query    = wp_parse_url( $url, PHP_URL_QUERY );
 		$args     = array();
 		if ( is_string( $query ) ) {
 			parse_str( $query, $args );
 		}
-		if ( 'login_url' === current_filter() && ! is_user_logged_in() && isset( $settings['routing']['enabled'], $settings['routing']['logged_out_destination'], $args['redirect_to'] ) && true === $settings['routing']['enabled'] && is_string( $args['redirect_to'] ) && ! isset( $args['reauth'] ) && ! isset( $args['interim-login'] ) && ! isset( $args['action'] ) ) {
+		if ( 'login_url' === current_filter() && ! is_user_logged_in() && isset( $settings['routing']['enabled'], $settings['routing']['logged_out_destination'], $args['redirect_to'] ) && true === $settings['routing']['enabled'] && is_string( $args['redirect_to'] ) && ! $context['special'] && ! $context['has_action'] && ( ! isset( $args['reauth'] ) || $context['admin_entry'] ) && ! isset( $args['interim-login'] ) && ! isset( $args['action'] ) ) {
 			$target_path = wp_parse_url( $args['redirect_to'], PHP_URL_PATH );
 			$admin_path  = wp_parse_url( admin_url(), PHP_URL_PATH );
 			if ( is_string( $target_path ) && 0 === strpos( trailingslashit( $target_path ), $admin_path ) ) {

@@ -338,7 +338,7 @@ trait SCST_Login_Fields {
 		) as $key => $label ) {
 			$text[ $key ] = $this->scst_field( 'boolean', false, $label, 'text' );
 		}
-		$routing = array(
+		$routing                                = array(
 			'enabled'                => $this->scst_field(
 				'boolean',
 				false,
@@ -370,18 +370,17 @@ trait SCST_Login_Fields {
 				)
 			),
 		);
-		if ( get_option( 'users_can_register' ) ) {
-			$routing['registration_slug'] = $this->scst_field(
-				'string',
-				'',
-				__( 'Registration path', 'studiocrest' ),
-				'routing',
-				array(
-					'permission' => 'protected',
-					'max_length' => 80,
-				)
-			);
-		}
+		$routing['registration_slug']           = $this->scst_field(
+			'string',
+			'',
+			__( 'Registration path', 'studiocrest' ),
+			'routing',
+			array(
+				'permission' => 'protected',
+				'max_length' => 80,
+				'control'    => get_option( 'users_can_register' ) ? 'text' : 'none',
+			)
+		);
 		$definitions['global.login.brand']      = $this->scst_group( __( 'Login brand identity', 'studiocrest' ), 'brand', $brand );
 		$definitions['global.login.appearance'] = $this->scst_group( __( 'Login appearance', 'studiocrest' ), 'appearance', $appearance );
 		$definitions['global.login.text']       = $this->scst_group( __( 'Text and links', 'studiocrest' ), 'text', $text );
@@ -470,9 +469,6 @@ trait SCST_Login_Fields {
 			$registration = isset( $routing['registration_slug'] ) ? $routing['registration_slug'] : '';
 			if ( ! $this->scst_slug_available( $routing['login_slug'] ) || ( '' !== $registration && ( ! $this->scst_slug_available( $registration ) || $registration === $routing['login_slug'] ) ) ) {
 				return new WP_Error( 'scst_login_path', __( 'Choose distinct unused lowercase paths containing letters, numbers and hyphens.', 'studiocrest' ), array( 'path' => 'global.login.routing.login_slug' ) );
-			}
-			if ( '' !== $registration && ! get_option( 'users_can_register' ) && 'import' !== $context ) {
-				return new WP_Error( 'scst_login_registration', __( 'Enable WordPress registration before setting a registration path.', 'studiocrest' ), array( 'path' => 'global.login.routing.registration_slug' ) );
 			}
 			if ( '' !== $routing['logged_out_destination'] && '' === $this->scst_safe_destination( $routing['logged_out_destination'], null, true, $routing ) ) {
 				return new WP_Error( 'scst_login_destination', __( 'Choose a local public destination outside login and admin paths.', 'studiocrest' ), array( 'path' => 'global.login.routing.logged_out_destination' ) );

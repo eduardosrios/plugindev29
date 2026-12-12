@@ -127,7 +127,7 @@ trait SCST_Admin_Controls {
 	 * @param string $path Exact rendered native leaf/compound path.
 	 */
 	public function scst_render_control( array $definition, $value, $name, $path ) {
-		if ( ! $this->scst_control_allowed( $definition ) ) {
+		if ( ! $this->scst_control_allowed( $definition ) || 'none' === ( $definition['control'] ?? '' ) ) {
 			return;
 		}
 		$type = $definition['type'];

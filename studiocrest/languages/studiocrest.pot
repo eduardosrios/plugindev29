@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T04:47:33-03:00\n"
+"POT-Creation-Date: 2026-12-12T07:20:36-03:00\n"
 "Project-Id-Version: StudioCrest 1.0.0\n"
 "Report-Msgid-Bugs-To: https://codecanyon.net/user/webdesigntrade\n"
 "X-Domain: studiocrest\n"
@@ -475,8 +475,8 @@ msgid "Edit settings for"
 msgstr ""
 
 #: admin/trait-scst-admin-fields.php:32
-#: modules/login/trait-scst-login-fields.php:411
-#: modules/login/trait-scst-login-fields.php:425
+#: modules/login/trait-scst-login-fields.php:410
+#: modules/login/trait-scst-login-fields.php:424
 msgid "Everyone"
 msgstr ""
 
@@ -1222,7 +1222,7 @@ msgid "Rule name"
 msgstr ""
 
 #: modules/branding/class-scst-branding-fields.php:423
-#: modules/login/trait-scst-login-fields.php:400
+#: modules/login/trait-scst-login-fields.php:399
 msgid "Enable rule"
 msgstr ""
 
@@ -1775,94 +1775,90 @@ msgstr ""
 msgid "Optional local public destination. Empty uses the custom login form."
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:377
+#: modules/login/trait-scst-login-fields.php:376
 msgid "Registration path"
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:385
+#: modules/login/trait-scst-login-fields.php:384
 msgid "Login brand identity"
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:386
+#: modules/login/trait-scst-login-fields.php:385
 msgid "Login appearance"
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:387
+#: modules/login/trait-scst-login-fields.php:386
 msgid "Text and links"
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:388
+#: modules/login/trait-scst-login-fields.php:387
 msgid "Entry URL"
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:389
+#: modules/login/trait-scst-login-fields.php:388
 msgid "Choose a role"
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:390
+#: modules/login/trait-scst-login-fields.php:389
 msgid "Choose a capability"
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:399
+#: modules/login/trait-scst-login-fields.php:398
 msgid "Rule identity"
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:404
+#: modules/login/trait-scst-login-fields.php:403
 msgid "Match"
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:408
+#: modules/login/trait-scst-login-fields.php:407
 msgid "Individual user"
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:409
-#: modules/login/trait-scst-login-fields.php:423
+#: modules/login/trait-scst-login-fields.php:408
+#: modules/login/trait-scst-login-fields.php:422
 #: modules/workspace/trait-scst-workspace-tables.php:37
 msgid "Role"
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:410
-#: modules/login/trait-scst-login-fields.php:424
+#: modules/login/trait-scst-login-fields.php:409
+#: modules/login/trait-scst-login-fields.php:423
 msgid "Capability"
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:415
+#: modules/login/trait-scst-login-fields.php:414
 msgid "Local destination"
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:417
+#: modules/login/trait-scst-login-fields.php:416
 msgid "Redirect rule"
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:418
+#: modules/login/trait-scst-login-fields.php:417
 msgid "User ID"
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:431
+#: modules/login/trait-scst-login-fields.php:430
 msgid "Login redirects"
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:431
+#: modules/login/trait-scst-login-fields.php:430
 msgid "Logout redirects"
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:468
+#: modules/login/trait-scst-login-fields.php:467
 msgid "Set a pretty permalink structure in WordPress Settings > Permalinks before enabling a clean custom login path."
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:472
+#: modules/login/trait-scst-login-fields.php:471
 msgid "Choose distinct unused lowercase paths containing letters, numbers and hyphens."
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:475
-msgid "Enable WordPress registration before setting a registration path."
-msgstr ""
-
-#: modules/login/trait-scst-login-fields.php:478
+#: modules/login/trait-scst-login-fields.php:474
 msgid "Choose a local public destination outside login and admin paths."
 msgstr ""
 
-#: modules/login/trait-scst-login-fields.php:486
+#: modules/login/trait-scst-login-fields.php:482
 msgid "Each redirect needs a unique identity, an existing match and a safe local destination."
 msgstr ""
 
@@ -1942,11 +1938,11 @@ msgstr ""
 msgid "Invalid login action."
 msgstr ""
 
-#: modules/login/trait-scst-login-routing.php:86
+#: modules/login/trait-scst-login-routing.php:120
 msgid "This page is unavailable."
 msgstr ""
 
-#: modules/login/trait-scst-login-routing.php:86
+#: modules/login/trait-scst-login-routing.php:120
 msgid "Page not found"
 msgstr ""
 

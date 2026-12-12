@@ -391,7 +391,14 @@ trait SCST_Login_Routing {
 	 * @return string Permitted local destination.
 	 */
 	public function scst_login_redirect( $redirect, $requested, $user ) {
-		if ( array() === $this->scst_settings() || ! $user instanceof WP_User || ! $this->scst_has_redirect_rules( 'login' ) ) {
+		if ( array() === $this->scst_settings() || ! $this->scst_has_redirect_rules( 'login' ) ) {
+			return $redirect;
+		}
+		if ( ! $user instanceof WP_User ) {
+			// Keep an implicit native form return empty until the authenticated rules run.
+			if ( is_wp_error( $user ) && isset( $_SERVER['REQUEST_METHOD'] ) && 'GET' === $_SERVER['REQUEST_METHOD'] && '' === $requested && admin_url() === $redirect ) {
+				return '';
+			}
 			return $redirect;
 		}
 		$destination = $this->scst_safe_destination( $requested, $user );

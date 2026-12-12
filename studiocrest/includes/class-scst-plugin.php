@@ -113,7 +113,11 @@ final class SCST_Plugin {
 				}
 			}
 		}
-		$this->scst_repository->scst_get_schema()->scst_refresh_field_definitions();
+		if ( did_action( 'init' ) ) {
+			$this->scst_repository->scst_get_schema()->scst_refresh_field_definitions();
+		} else {
+			add_action( 'init', array( $this->scst_repository->scst_get_schema(), 'scst_refresh_field_definitions' ), 0 );
+		}
 		$this->scst_repository->scst_clear_cache();
 		$admin_file = SCST_PATH . 'admin/class-scst-admin.php';
 		if ( is_readable( $admin_file ) ) {

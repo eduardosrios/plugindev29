@@ -187,7 +187,11 @@ trait SCST_Workspace_Schema {
 		$widget_inventory = get_transient( 'scst_workspace_widget_inventory' );
 		$widget_choices   = array();
 		foreach ( is_array( $widget_inventory ) ? $widget_inventory : array() as $widget_id => $widget_row ) {
-			$widget_choices[ $widget_id ] = $widget_row['title']; }
+			if ( ! is_array( $widget_row ) || ! isset( $widget_row['title'] ) || ! is_string( $widget_row['title'] ) ) {
+				continue;
+			}
+			$widget_choices[ $widget_id ] = $widget_row['title'];
+		}
 		$order           = $this->scst_field(
 			'list',
 			array(),

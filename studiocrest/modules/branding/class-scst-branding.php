@@ -103,7 +103,7 @@ final class SCST_Branding {
 		add_filter( 'get_site_icon_url', array( $this, 'scst_favicon' ), 20 );
 		add_filter( 'login_headertext', array( $this, 'scst_login_text' ), 20 );
 		add_filter( 'login_headerurl', array( $this, 'scst_login_url' ), 20 );
-		add_action( 'admin_bar_menu', array( $this, 'scst_toolbar_identity' ), 999 );
+		add_action( 'admin_bar_menu', array( $this, 'scst_toolbar_identity' ), 10000 );
 		add_filter( 'the_generator', array( $this, 'scst_generator' ), 20 );
 		add_filter( 'widget_meta_poweredby', array( $this, 'scst_meta_credit' ), 20 );
 		add_filter( 'pre_get_avatar_data', array( $this, 'scst_avatar' ), 99, 2 );

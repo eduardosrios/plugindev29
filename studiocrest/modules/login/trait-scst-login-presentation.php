@@ -177,6 +177,10 @@ trait SCST_Login_Presentation {
 				'.scst-login-appearance #login a'       => array( 'color' => $a['link_color'] ),
 				'.scst-login-appearance #login a:hover' => array( 'color' => $a['link_hover_color'] ),
 			);
+			$selectors['.scst-login-appearance #login #nav,.scst-login-appearance #login #backtoblog,.scst-login-appearance #login .privacy-policy-page-link'] = array(
+				'background-color' => '' !== $a['form_color'] ? $a['form_color'] : '#fff',
+				'border-radius'    => $a['radius'] . 'px',
+			);
 			$selectors['.scst-login-appearance #login label'] = array( 'color' => $a['label_color'] );
 			foreach ( array( 'hover', 'focus', 'active' ) as $state ) {
 				$input_selector                                   = '.scst-login-appearance #login input.input:' . $state;

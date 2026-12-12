@@ -56,8 +56,8 @@ body.scst-login-appearance::before {
 .scst-login-appearance #login #backtoblog,
 .scst-login-appearance .privacy-policy-page-link {
     position: relative;
-    padding-left: 0;
-    padding-right: 0;
+    box-sizing: border-box;
+    padding: 12px 16px;
 }
 .scst-login-appearance #login form .submit {
     margin-bottom: 0;

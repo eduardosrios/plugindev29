@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-11T04:50:32-03:00\n"
+"POT-Creation-Date: 2026-12-12T04:47:33-03:00\n"
 "Project-Id-Version: StudioCrest 1.0.0\n"
 "Report-Msgid-Bugs-To: https://codecanyon.net/user/webdesigntrade\n"
 "X-Domain: studiocrest\n"
@@ -1874,67 +1874,67 @@ msgstr ""
 msgid "Resume background slideshow"
 msgstr ""
 
-#: modules/login/trait-scst-login-presentation.php:353
+#: modules/login/trait-scst-login-presentation.php:357
 msgid "Appearance fields updated. Save Changes to keep them."
 msgstr ""
 
-#: modules/login/trait-scst-login-presentation.php:356
+#: modules/login/trait-scst-login-presentation.php:360
 msgid "Preview login design"
 msgstr ""
 
-#: modules/login/trait-scst-login-presentation.php:356
+#: modules/login/trait-scst-login-presentation.php:360
 msgid "Preview uses the current design fields without saving or signing in. Apply template changes appearance fields only; Save Changes persists them."
 msgstr ""
 
-#: modules/login/trait-scst-login-presentation.php:359
+#: modules/login/trait-scst-login-presentation.php:363
 msgid "Preview current design"
 msgstr ""
 
-#: modules/login/trait-scst-login-presentation.php:359
+#: modules/login/trait-scst-login-presentation.php:363
 msgid "Apply template to appearance fields"
 msgstr ""
 
-#: modules/login/trait-scst-login-presentation.php:360
+#: modules/login/trait-scst-login-presentation.php:364
 msgid "Open saved login page"
 msgstr ""
 
-#: modules/login/trait-scst-login-presentation.php:361
+#: modules/login/trait-scst-login-presentation.php:365
 msgid "Recovery: set SCST_RECOVERY_MODE to true in wp-config.php to restore the original login route and disable custom effects without deleting settings."
 msgstr ""
 
-#: modules/login/trait-scst-login-presentation.php:370
+#: modules/login/trait-scst-login-presentation.php:374
 msgid "You cannot preview login settings."
 msgstr ""
 
-#: modules/login/trait-scst-login-presentation.php:374
+#: modules/login/trait-scst-login-presentation.php:378
 msgid "Login design fields are missing."
 msgstr ""
 
-#: modules/login/trait-scst-login-presentation.php:397
+#: modules/login/trait-scst-login-presentation.php:401
 msgid "Username or Email Address"
 msgstr ""
 
-#: modules/login/trait-scst-login-presentation.php:398
+#: modules/login/trait-scst-login-presentation.php:402
 msgid "Password"
 msgstr ""
 
-#: modules/login/trait-scst-login-presentation.php:399
+#: modules/login/trait-scst-login-presentation.php:403
 msgid "Remember Me"
 msgstr ""
 
-#: modules/login/trait-scst-login-presentation.php:400
+#: modules/login/trait-scst-login-presentation.php:404
 msgid "Log In"
 msgstr ""
 
-#: modules/login/trait-scst-login-presentation.php:405
+#: modules/login/trait-scst-login-presentation.php:409
 msgid "Login design preview"
 msgstr ""
 
-#: modules/login/trait-scst-login-presentation.php:407
+#: modules/login/trait-scst-login-presentation.php:411
 msgid "Preview only. Nothing is saved and this form cannot sign in."
 msgstr ""
 
-#: modules/login/trait-scst-login-presentation.php:411
+#: modules/login/trait-scst-login-presentation.php:415
 msgid "Lost your password?"
 msgstr ""
 

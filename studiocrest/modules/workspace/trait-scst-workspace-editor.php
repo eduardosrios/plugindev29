@@ -127,7 +127,20 @@ trait SCST_Workspace_Editor {
 		} else {
 			echo '<input type="hidden" name="scst_entity[type]" value="' . esc_attr( $entity['type'] ) . '">'; }
 		echo '<p><label for="scst-entity-title">' . esc_html__( 'Title', 'studiocrest' ) . '</label><input id="scst-entity-title" name="scst_entity[title]" type="text" required maxlength="190" value="' . esc_attr( $entity['title'] ) . '"></p><p><label for="scst-entity-slug">' . esc_html__( 'Stable slug', 'studiocrest' ) . '</label><input id="scst-entity-slug" name="scst_entity[slug]" type="text" maxlength="190" value="' . esc_attr( $entity['slug'] ) . '"' . ( $entity['id'] ? ' readonly' : '' ) . '></p><input type="hidden" name="scst_entity[enabled]" value="0"><label><input type="checkbox" name="scst_entity[enabled]" value="1"' . checked( $entity['enabled'], true, false ) . '> ' . esc_html__( 'Enable this content', 'studiocrest' ) . '</label>';
+		/**
+		 * Renders a native control from a trusted registered field definition.
+		 *
+		 * Callers supply trusted metadata, never request-provided field definitions.
+		 * The renderer emits markup; standalone controls default to global editing.
+		 *
+		 * @since 1.0.0
+		 * @param array  $definition Trusted field metadata and optional editing context.
+		 * @param mixed  $value      Current raw layer value or effective fallback.
+		 * @param string $name       Native form control name, including nested keys.
+		 * @param string $path       Exact canonical leaf or compound render path.
+		 */
 		do_action( 'scst_render_control', $this->scst_audience_field(), $entity['audience'], 'scst_entity[audience]', 'entities.' . $entity['type'] . '.audience' );
+		/** This action is documented in modules/workspace/trait-scst-workspace-editor.php. */
 		do_action( 'scst_render_control', $schemas[ $entity['type'] ], $entity['data'], 'scst_entity[data]', 'entities.' . $entity['type'] . '.data' );
 		echo '<p class="description">' . esc_html__( 'Supported placeholders: {site_name}, {site_url}, {admin_email}, {user_first_name}, {user_last_name}, {user_display_name}, {user_email}. Rich content is sanitized. Shortcodes and HTML widgets require a qualified agency manager.', 'studiocrest' ) . '</p><p><button class="button button-primary" type="submit" name="scst_operation" value="save">' . esc_html__( 'Save content', 'studiocrest' ) . '</button>';
 		if ( $entity['id'] ) {
@@ -218,7 +231,9 @@ trait SCST_Workspace_Editor {
 		$inventory = $this->scst_layout_inventory();
 		echo '<section class="scst-workspace-editor"><h2>' . esc_html__( 'Publish dashboard layout', 'studiocrest' ) . '</h2><p>' . esc_html__( 'Publish applies this arrangement to existing and new matching clients. Their saved personal arrangement remains intact and returns when enforcement is disabled.', 'studiocrest' ) . '</p><p><a href="' . esc_url( admin_url( 'index.php' ) ) . '">' . esc_html__( 'Open Dashboard to refresh widget discovery', 'studiocrest' ) . '</a></p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="scst_workspace_layout"><input type="hidden" name="scst_revision" value="' . absint( $config['revision'] ) . '">';
 		wp_nonce_field( 'scst_workspace_layout', 'scst_workspace_nonce' );
+		/** This action is documented in modules/workspace/trait-scst-workspace-editor.php. */
 		do_action( 'scst_render_control', $this->scst_field( 'boolean', false, __( 'Enforce this layout', 'studiocrest' ), 'switch' ), $layout['enabled'], 'scst_layout[enabled]', 'workspace.layout.enabled' );
+		/** This action is documented in modules/workspace/trait-scst-workspace-editor.php. */
 		do_action(
 			'scst_render_control',
 			$this->scst_field(
@@ -235,6 +250,7 @@ trait SCST_Workspace_Editor {
 			'scst_layout[columns]',
 			'workspace.layout.columns'
 		);
+		/** This action is documented in modules/workspace/trait-scst-workspace-editor.php. */
 		do_action( 'scst_render_control', $this->scst_audience_field(), $layout['audience'], 'scst_layout[audience]', 'workspace.layout.audience' );
 		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Widget', 'studiocrest' ) . '</th><th>' . esc_html__( 'Column', 'studiocrest' ) . '</th><th>' . esc_html__( 'Order', 'studiocrest' ) . '</th></tr></thead><tbody>';
 		foreach ( $inventory as $id => $widget ) {

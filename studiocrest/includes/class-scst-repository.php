@@ -551,7 +551,8 @@ final class SCST_Repository {
 			unset( $values[ $key ] );
 			update_option( 'scst_secrets', $values, false );
 		}
-		return true;
+		$values = get_option( 'scst_secrets', array() );
+		return ! is_array( $values ) || ! array_key_exists( $key, $values );
 	}
 
 	/**
@@ -767,7 +768,7 @@ final class SCST_Repository {
 	 * Removes only the exact private record and its local pointer.
 	 *
 	 * @since 1.0.0
-	 * @return true|WP_Error Whether owned storage was removed or access denied.
+	 * @return true|WP_Error Whether owned storage was removed or deletion failed.
 	 */
 	public function scst_delete_storage() {
 		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) && ! $this->scst_allowed( 'protected' ) ) {
@@ -776,9 +777,17 @@ final class SCST_Repository {
 		$pointer = get_option( 'scst_config', array() );
 		$id      = is_array( $pointer ) ? ( $pointer['post_id'] ?? 0 ) : 0;
 		if ( is_int( $id ) && 0 < $id && 1 === ( $pointer['schema_version'] ?? null ) && is_array( $this->scst_read_document() ) && 'scst_config' === get_post_type( $id ) ) {
-			wp_delete_post( $id, true );
+			$deleted = wp_delete_post( $id, true );
+			if ( ! $deleted || get_post( $id ) ) {
+				return new WP_Error( 'scst_storage_delete', __( 'The settings record could not be deleted. Retained settings require agency review.', 'studiocrest' ) );
+			}
 		}
 		delete_option( 'scst_config' );
+		$absent = new stdClass();
+		if ( get_option( 'scst_config', $absent ) !== $absent ) {
+			$this->scst_clear_cache();
+			return new WP_Error( 'scst_storage_delete', __( 'The settings pointer could not be deleted. Retained settings require agency review.', 'studiocrest' ) );
+		}
 		$this->scst_clear_cache();
 		return true;
 	}

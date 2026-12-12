@@ -354,7 +354,12 @@ final class SCST_Lifecycle {
 			foreach ( get_users( array( 'fields' => 'ID' ) ) as $user_id ) {
 				delete_transient( 'scst_workspace_editor_' . absint( $user_id ) );
 			}
-			$repository->scst_delete_storage();
+			$result = $repository->scst_delete_storage();
+			if ( is_wp_error( $result ) ) {
+				self::scst_release_artifact_guard( $token );
+				self::scst_lifecycle_failure( $result );
+				return;
+			}
 			foreach ( array( 'scst_protection', 'scst_secrets', 'scst_install_state' ) as $option ) {
 				delete_option( $option );
 			}

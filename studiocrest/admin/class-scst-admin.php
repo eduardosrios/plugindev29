@@ -256,6 +256,15 @@ final class SCST_Admin {
 		} else {
 			$this->scst_render_form( $page );
 		}
+		/**
+		 * Renders standalone module controls after the primary page content and form.
+		 *
+		 * Callbacks may emit their own forms here without nesting the primary form.
+		 *
+		 * @since 1.0.0
+		 * @param string $page    Current StudioCrest settings destination.
+		 * @param array  $context Render context; error contains WP_Error or null.
+		 */
 		do_action( 'scst_admin_page_after', $page, array( 'error' => $this->scst_error ) );
 		echo '</main><p class="scst-credit"><a href="https://www.flaticon.com/free-icon/shield_17281234" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Shield icon by afif fudin — Flaticon', 'studiocrest' ) . '</a></p>';
 		$this->scst_modal();

@@ -279,6 +279,15 @@ trait SCST_Workspace_Dashboard {
 				$this->scst_local_video( $data ); } elseif ( 'youtube' === $data['kind'] ) {
 					$this->scst_youtube( $widget ); } elseif ( 'feed' === $data['kind'] ) {
 					$this->scst_feed( $data ); } elseif ( 'support' === $data['kind'] ) {
+						/**
+						 * Filters the support form markup for an allowed saved dashboard widget.
+						 *
+						 * An empty result selects the explicit support-unavailable fallback.
+						 *
+						 * @since 1.0.0
+						 * @param string $html   Previous support markup, initially empty.
+						 * @param array  $widget Saved dashboard_widget entity with title, audience and data.
+						 */
 						$html = apply_filters( 'scst_workspace_support_widget_html', '', $widget );
 						if ( '' === $html ) {
 									echo '<p>' . esc_html__( 'Support is currently unavailable. Please contact your agency.', 'studiocrest' ) . '</p>';

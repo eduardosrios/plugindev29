@@ -133,6 +133,16 @@ trait SCST_Admin_Fields {
 		foreach ( $groups as $category => $group ) {
 			echo '<section class="scst-panel scst-category" id="scst-category-' . esc_attr( $category ) . '"' . ( 'advanced' === $page ? ' role="tabpanel" aria-labelledby="scst-tab-' . esc_attr( $category ) . '"' : '' ) . '>';
 			foreach ( $group as $path => $definition ) {
+				/**
+				 * Filters whether a module replaces this field's generic renderer.
+				 *
+				 * Return true to skip the generic control for this exact field.
+				 *
+				 * @since 1.0.0
+				 * @param bool   $custom Whether an earlier filter selected a custom renderer.
+				 * @param string $path   Canonical trusted field path.
+				 * @param string $page   Current StudioCrest settings destination.
+				 */
 				if ( apply_filters( 'scst_admin_field_is_custom', false, $path, $page ) ) {
 					continue;
 				}

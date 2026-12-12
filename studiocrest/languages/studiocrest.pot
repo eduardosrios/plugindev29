@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T07:20:36-03:00\n"
+"POT-Creation-Date: 2026-12-12T10:38:59-03:00\n"
 "Project-Id-Version: StudioCrest 1.0.0\n"
 "Report-Msgid-Bugs-To: https://codecanyon.net/user/webdesigntrade\n"
 "X-Domain: studiocrest\n"
@@ -40,13 +40,13 @@ msgid "Branding"
 msgstr ""
 
 #: admin/class-scst-admin.php:130
-#: admin/trait-scst-admin-fields.php:229
+#: admin/trait-scst-admin-fields.php:239
 #: modules/navigation/trait-scst-navigation-schema.php:317
 msgid "Navigation"
 msgstr ""
 
 #: admin/class-scst-admin.php:131
-#: admin/trait-scst-admin-fields.php:230
+#: admin/trait-scst-admin-fields.php:240
 msgid "Login"
 msgstr ""
 
@@ -90,7 +90,7 @@ msgid "You cannot manage these settings."
 msgstr ""
 
 #: admin/class-scst-admin.php:234
-#: admin/class-scst-admin.php:276
+#: admin/class-scst-admin.php:285
 msgid "Agency branding and client administration"
 msgstr ""
 
@@ -106,76 +106,76 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
-#: admin/class-scst-admin.php:260
+#: admin/class-scst-admin.php:269
 msgid "Shield icon by afif fudin — Flaticon"
 msgstr ""
 
-#: admin/class-scst-admin.php:313
+#: admin/class-scst-admin.php:322
 msgid "Apply your agency identity, simplify navigation and prepare a useful administration experience for your clients."
 msgstr ""
 
-#: admin/class-scst-admin.php:313
+#: admin/class-scst-admin.php:322
 msgid "Set up your client experience"
 msgstr ""
 
-#: admin/class-scst-admin.php:313
+#: admin/class-scst-admin.php:322
 msgid "Open Branding, choose your local logo and admin appearance, then select Save Changes."
 msgstr ""
 
-#: admin/class-scst-admin.php:313
+#: admin/class-scst-admin.php:322
 msgid "Use Navigation to rename, order and show destinations. Hiding a link and denying access are separate choices."
 msgstr ""
 
-#: admin/class-scst-admin.php:313
+#: admin/class-scst-admin.php:322
 msgid "Customize Login and preview it before saving. Keep the recovery instructions when changing the login entry URL."
 msgstr ""
 
-#: admin/class-scst-admin.php:313
+#: admin/class-scst-admin.php:322
 msgid "Prepare Dashboard content. Use Profiles for role settings or individual exceptions. Inherit removes an override; an empty value remains an explicit choice."
 msgstr ""
 
-#: admin/class-scst-admin.php:313
+#: admin/class-scst-admin.php:322
 msgid "Reuse settings"
 msgstr ""
 
-#: admin/class-scst-admin.php:313
+#: admin/class-scst-admin.php:322
 msgid "Use named presets for reusable snapshots. Export/Import transfers selected settings and owned content. Credentials and local authority stay on this site. Review media, source pages and named-user audiences on the receiving site."
 msgstr ""
 
-#: admin/class-scst-admin.php:313
+#: admin/class-scst-admin.php:322
 msgid "Advanced settings and tools"
 msgstr ""
 
-#: admin/class-scst-admin.php:313
+#: admin/class-scst-admin.php:322
 msgid "Advanced contains client guidance, custom code, email delivery, public pages and modules. Tools contains scoped actions and mail attempts. An accepted attempt does not confirm delivery to an inbox."
 msgstr ""
 
-#: admin/class-scst-admin.php:313
+#: admin/class-scst-admin.php:322
 msgid "Recover access"
 msgstr ""
 
-#: admin/class-scst-admin.php:313
+#: admin/class-scst-admin.php:322
 msgid "Keep at least one authorized agency manager. A server administrator can set SCST_RECOVERY_MODE to true in wp-config.php to bypass custom routes, restrictions and presentation while retaining data. Remove the constant after repair. Deactivation retains data; uninstall deletion is opt-in."
 msgstr ""
 
-#: admin/class-scst-admin.php:315
+#: admin/class-scst-admin.php:324
 msgid "Access Documentation"
 msgstr ""
 
-#: admin/class-scst-admin.php:326
+#: admin/class-scst-admin.php:335
 msgid "Confirm action"
 msgstr ""
 
-#: admin/class-scst-admin.php:326
+#: admin/class-scst-admin.php:335
 msgid "Close"
 msgstr ""
 
-#: admin/class-scst-admin.php:326
+#: admin/class-scst-admin.php:335
 #: assets/admin-shell.js:310
 msgid "Cancel"
 msgstr ""
 
-#: admin/class-scst-admin.php:326
+#: admin/class-scst-admin.php:335
 #: assets/admin-shell.js:309
 msgid "Confirm"
 msgstr ""
@@ -374,12 +374,12 @@ msgid "Inherit"
 msgstr ""
 
 #: admin/trait-scst-admin-controls.php:173
-#: admin/trait-scst-admin-fields.php:238
+#: admin/trait-scst-admin-fields.php:248
 msgid "On"
 msgstr ""
 
 #: admin/trait-scst-admin-controls.php:173
-#: admin/trait-scst-admin-fields.php:238
+#: admin/trait-scst-admin-fields.php:248
 msgid "Off"
 msgstr ""
 
@@ -515,58 +515,58 @@ msgid "Advanced categories"
 msgstr ""
 
 #: admin/trait-scst-admin-fields.php:129
-#: admin/trait-scst-admin-fields.php:201
-#: admin/trait-scst-admin-fields.php:202
+#: admin/trait-scst-admin-fields.php:211
+#: admin/trait-scst-admin-fields.php:212
 msgid "Modules & data"
 msgstr ""
 
-#: admin/trait-scst-admin-fields.php:175
+#: admin/trait-scst-admin-fields.php:185
 msgid "Save Changes"
 msgstr ""
 
-#: admin/trait-scst-admin-fields.php:196
+#: admin/trait-scst-admin-fields.php:206
 #: modules/workspace/trait-scst-workspace-schema.php:736
 msgid "Client guidance"
 msgstr ""
 
-#: admin/trait-scst-admin-fields.php:197
-#: admin/trait-scst-admin-fields.php:231
+#: admin/trait-scst-admin-fields.php:207
+#: admin/trait-scst-admin-fields.php:241
 msgid "Client workspace"
 msgstr ""
 
-#: admin/trait-scst-admin-fields.php:198
+#: admin/trait-scst-admin-fields.php:208
 #: modules/workspace/trait-scst-workspace-schema.php:169
 msgid "Custom code"
 msgstr ""
 
-#: admin/trait-scst-admin-fields.php:199
+#: admin/trait-scst-admin-fields.php:209
 #: modules/mail/trait-scst-mail-fields.php:259
 msgid "Email delivery"
 msgstr ""
 
-#: admin/trait-scst-admin-fields.php:200
-#: admin/trait-scst-admin-fields.php:233
+#: admin/trait-scst-admin-fields.php:210
+#: admin/trait-scst-admin-fields.php:243
 #: modules/branding/class-scst-branding-fields.php:442
 msgid "Public pages"
 msgstr ""
 
-#: admin/trait-scst-admin-fields.php:228
+#: admin/trait-scst-admin-fields.php:238
 msgid "Admin branding"
 msgstr ""
 
-#: admin/trait-scst-admin-fields.php:232
+#: admin/trait-scst-admin-fields.php:242
 msgid "Email branding and delivery"
 msgstr ""
 
-#: admin/trait-scst-admin-fields.php:234
+#: admin/trait-scst-admin-fields.php:244
 msgid "Presets and portability"
 msgstr ""
 
-#: admin/trait-scst-admin-fields.php:236
+#: admin/trait-scst-admin-fields.php:246
 msgid "Modules"
 msgstr ""
 
-#: admin/trait-scst-admin-fields.php:236
+#: admin/trait-scst-admin-fields.php:246
 msgid "Changes save immediately. Turn off a feature to stop its effects while keeping its saved settings."
 msgstr ""
 
@@ -668,20 +668,28 @@ msgstr ""
 msgid "Unknown private setting."
 msgstr ""
 
-#: includes/class-scst-repository.php:645
+#: includes/class-scst-repository.php:646
 msgid "Recovery files cannot be committed after StudioCrest has been deactivated."
 msgstr ""
 
-#: includes/class-scst-repository.php:670
+#: includes/class-scst-repository.php:671
 msgid "You are not allowed to change these settings."
 msgstr ""
 
-#: includes/class-scst-repository.php:719
+#: includes/class-scst-repository.php:720
 msgid "The existing settings pointer requires agency repair."
 msgstr ""
 
-#: includes/class-scst-repository.php:744
+#: includes/class-scst-repository.php:745
 msgid "The settings record could not be initialized."
+msgstr ""
+
+#: includes/class-scst-repository.php:782
+msgid "The settings record could not be deleted. Retained settings require agency review."
+msgstr ""
+
+#: includes/class-scst-repository.php:789
+msgid "The settings pointer could not be deleted. Retained settings require agency review."
 msgstr ""
 
 #: includes/class-scst-resolver.php:92
@@ -2265,7 +2273,7 @@ msgid "Status"
 msgstr ""
 
 #: modules/mail/trait-scst-mail-admin.php:450
-#: modules/workspace/trait-scst-workspace-editor.php:239
+#: modules/workspace/trait-scst-workspace-editor.php:255
 #: modules/workspace/trait-scst-workspace-schema.php:599
 #: modules/workspace/trait-scst-workspace-schema.php:715
 msgid "Order"
@@ -3952,35 +3960,35 @@ msgstr ""
 msgid "The selected Page needs its inactive page builder. Open the Page or choose another source."
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-dashboard.php:284
+#: modules/workspace/trait-scst-workspace-dashboard.php:293
 msgid "Support is currently unavailable. Please contact your agency."
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-dashboard.php:289
+#: modules/workspace/trait-scst-workspace-dashboard.php:298
 msgid "Dismiss widget"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-dashboard.php:324
+#: modules/workspace/trait-scst-workspace-dashboard.php:333
 msgid "This local video is unavailable."
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-dashboard.php:358
+#: modules/workspace/trait-scst-workspace-dashboard.php:367
 msgid "Load YouTube video"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-dashboard.php:358
+#: modules/workspace/trait-scst-workspace-dashboard.php:367
 msgid "Close player"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-dashboard.php:358
+#: modules/workspace/trait-scst-workspace-dashboard.php:367
 msgid "The external YouTube player loads only after your action."
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-dashboard.php:358
+#: modules/workspace/trait-scst-workspace-dashboard.php:367
 msgid "Open video on YouTube"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-dashboard.php:374
+#: modules/workspace/trait-scst-workspace-dashboard.php:383
 msgid "This feed is temporarily unavailable."
 msgstr ""
 
@@ -4034,124 +4042,124 @@ msgstr ""
 msgid "Enable this content"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:132
+#: modules/workspace/trait-scst-workspace-editor.php:145
 msgid "Supported placeholders: {site_name}, {site_url}, {admin_email}, {user_first_name}, {user_last_name}, {user_display_name}, {user_email}. Rich content is sanitized. Shortcodes and HTML widgets require a qualified agency manager."
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:132
+#: modules/workspace/trait-scst-workspace-editor.php:145
 msgid "Save content"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:134
+#: modules/workspace/trait-scst-workspace-editor.php:147
 msgid "Delete this owned content record? Its source Page and media will remain."
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:134
+#: modules/workspace/trait-scst-workspace-editor.php:147
 msgid "Delete content"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:134
+#: modules/workspace/trait-scst-workspace-editor.php:147
 msgid "Add another"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:147
-#: modules/workspace/trait-scst-workspace-editor.php:269
+#: modules/workspace/trait-scst-workspace-editor.php:160
+#: modules/workspace/trait-scst-workspace-editor.php:285
 msgid "Agency management is required."
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:158
+#: modules/workspace/trait-scst-workspace-editor.php:171
 msgid "This content identity does not match."
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:173
+#: modules/workspace/trait-scst-workspace-editor.php:186
 msgid "Provide a title of up to 190 characters."
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:175
+#: modules/workspace/trait-scst-workspace-editor.php:188
 msgid "This widget requires agency authority and unfiltered HTML permission."
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:178
+#: modules/workspace/trait-scst-workspace-editor.php:191
 msgid "Choose an existing content action."
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:188
+#: modules/workspace/trait-scst-workspace-editor.php:201
 msgid "Your changes were saved."
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:219
+#: modules/workspace/trait-scst-workspace-editor.php:232
 msgid "Publish dashboard layout"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:219
+#: modules/workspace/trait-scst-workspace-editor.php:232
 msgid "Publish applies this arrangement to existing and new matching clients. Their saved personal arrangement remains intact and returns when enforcement is disabled."
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:219
+#: modules/workspace/trait-scst-workspace-editor.php:232
 msgid "Open Dashboard to refresh widget discovery"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:221
+#: modules/workspace/trait-scst-workspace-editor.php:235
 msgid "Enforce this layout"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:227
+#: modules/workspace/trait-scst-workspace-editor.php:242
 msgid "Responsive columns"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:239
+#: modules/workspace/trait-scst-workspace-editor.php:255
 msgid "Widget"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:239
+#: modules/workspace/trait-scst-workspace-editor.php:255
 #: modules/workspace/trait-scst-workspace-schema.php:399
 #: modules/workspace/trait-scst-workspace-schema.php:400
 msgid "Column"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:250
+#: modules/workspace/trait-scst-workspace-editor.php:266
 #: modules/workspace/trait-scst-workspace-schema.php:571
 msgid "Widget column"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:252
+#: modules/workspace/trait-scst-workspace-editor.php:268
 #: modules/workspace/trait-scst-workspace-schema.php:575
 msgid "Main"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:253
+#: modules/workspace/trait-scst-workspace-editor.php:269
 #: modules/workspace/trait-scst-workspace-schema.php:576
 msgid "Side"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:254
+#: modules/workspace/trait-scst-workspace-editor.php:270
 #: modules/workspace/trait-scst-workspace-schema.php:577
 msgid "Third"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:255
+#: modules/workspace/trait-scst-workspace-editor.php:271
 #: modules/workspace/trait-scst-workspace-schema.php:578
 msgid "Fourth"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:258
+#: modules/workspace/trait-scst-workspace-editor.php:274
 #: modules/workspace/trait-scst-workspace-schema.php:194
 msgid "Widget order"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:259
+#: modules/workspace/trait-scst-workspace-editor.php:275
 msgid "Publish this dashboard layout to the selected client audience?"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:259
+#: modules/workspace/trait-scst-workspace-editor.php:275
 msgid "Publish layout"
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:280
+#: modules/workspace/trait-scst-workspace-editor.php:296
 msgid "The widget layout is invalid."
 msgstr ""
 
-#: modules/workspace/trait-scst-workspace-editor.php:289
+#: modules/workspace/trait-scst-workspace-editor.php:305
 msgid "Refresh the actual dashboard widgets before publishing this layout."
 msgstr ""
 

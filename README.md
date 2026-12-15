@@ -1,18 +1,18 @@
 # StudioCrest
 
-StudioCrest is a WordPress plugin in development for agencies that want a branded, simpler administration experience for their clients.
+StudioCrest is a WordPress plugin for agencies that want a branded, simpler administration experience for their clients.
 
 Its purpose is to bring agency identity, client navigation, login presentation and reusable configuration together in one product.
 
-## Development status
+## Features and compatibility
 
-The repository contains an executable development build with native configuration storage, protected agency management and the selected branding, navigation, login, dashboard, mail, public-page and portability modules. Their remaining integrated workflows and release validation are still in progress. Activation, native settings persistence and lifecycle behavior have focused evidence on PHP 8.3.35 and WordPress 7.1.5; this does not establish final feature acceptance.
+Version 1.0.0 includes agency branding, role profiles and individual overrides, navigation and access choices, native login presentation, client dashboard content, custom admin pages, contextual guidance, email branding, optional approved SMTP, public pages and selective settings portability.
 
-Focused core checks cover protected and delegated native saves, stale-revision rejection, two competing writers, explicit blank and inherited role/user values, authority locking, deactivation retention, idempotent activation and owned-lock release through the native fatal handler. The current development build passes the full WordPress coding standard and complete Plugin Check with reviewed custom-helper metadata. These checks do not establish every module workflow or final package acceptance.
+Agency management remains subject to current WordPress authority. Hiding a navigation link is separate from denying direct access. Module controls retain saved settings; deactivation retains data and uninstall deletion is opt-in. Server-controlled recovery is available through SCST_RECOVERY_MODE.
 
-Navigation editing now has bounded Sidebar menu and Admin bar collections with progressive scrollbar enhancement and native overflow fallback. Integrated interaction and responsive acceptance are still in progress.
+Minimum metadata is WordPress 7.1 and PHP 8.3. Current validation used WordPress 7.2 and PHP 8.3.35, including selected native and Elementor published-Page workflows. This does not establish every host, theme, builder or WordPress/PHP version combination. SMTP inbox delivery and YouTube provider playback require customer-side checks with the actual account, video and network; local capture and accepted-send status do not prove delivery.
 
-There is no published stable release or final installable package yet. Release-specific features and installation guidance will follow the tested product.
+Use the plugin's readme.txt, changelog.txt and documentation for installation, settings, privacy and recovery guidance.
 
 ## Author and support
 

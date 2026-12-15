@@ -2,9 +2,7 @@
 
 ## Current status
 
-StudioCrest is in development. There is no executable plugin or published release, and no supported release series is currently available.
-
-A release-specific support policy will be published with a release. No vulnerability-response deadline, security certification or bug-bounty program is promised.
+Version 1.0.0 is the current implementation. Identify the exact installed version or repository revision when reporting a concern. No vulnerability-response deadline, security certification or bug-bounty program is promised.
 
 ## Reporting a concern
 

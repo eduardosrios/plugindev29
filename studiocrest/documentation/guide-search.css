@@ -1,0 +1,97 @@
+/* StudioCrest local guide: adopted management tokens, native scrolling. */
+.scst-docs {
+    margin: 0;
+    color: #253247;
+    background: #f6f7fa;
+    font: 14px/1.5 system-ui, "Segoe UI", sans-serif;
+}
+.scst-docs * { box-sizing: border-box; }
+.scst-docs [hidden] { display: none; }
+.scst-docs a { color: #1047dc; text-decoration: underline; }
+.scst-docs a:hover { color: #0d36a7; }
+.scst-docs a:focus,
+.scst-docs button:focus,
+.scst-docs input:focus,
+.scst-docs nav:focus,
+.scst-docs [tabindex="-1"]:focus { outline: 3px solid #1047dc; outline-offset: 3px; }
+.scst-docs-skip {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 2;
+    padding: 12px 16px;
+    background: #ffffff;
+}
+.scst-docs-skip:focus { top: 12px; }
+.scst-docs-header { padding: 24px 32px; color: #ffffff; background: #1047dc; }
+.scst-docs-header p { margin: 8px 0 0; }
+.scst-docs-header .scst-docs-brand { margin: 0; font-weight: 600; }
+.scst-docs-header h1 { margin: 4px 0 0; color: #ffffff; font-size: 28px; line-height: 1.25; }
+.scst-docs-topnav { display: flex; flex-wrap: wrap; padding: 0 24px; border-bottom: 1px solid #d9dfea; background: #ffffff; }
+.scst-docs-topnav a { padding: 12px 8px 9px; border-bottom: 3px solid transparent; color: #17233b; text-decoration: none; }
+.scst-docs-topnav a[aria-current="location"] { border-bottom-color: #1047dc; color: #1047dc; }
+.scst-docs-layout { display: flex; max-width: 1180px; margin: 0 auto; padding: 24px; }
+.scst-docs-sidebar { flex: 0 0 216px; margin-right: 24px; }
+.scst-docs-sidebar nav { max-height: 70vh; overflow: auto; padding: 16px; border: 1px solid #d9dfea; border-radius: 4px; background: #ffffff; }
+/* The native region remains usable until both local SimpleBar assets are ready. */
+.scst-docs-sidebar nav[data-scst-docs-scrollbar="simplebar"] { overflow: hidden; }
+.scst-docs-sidebar nav .simplebar-content-wrapper { max-height: 70vh; }
+.scst-docs .simplebar-content-wrapper:focus { outline: 3px solid #1047dc; outline-offset: -3px; }
+.scst-docs-sidebar h2 { margin: 0 0 12px; color: #17233b; font-size: 18px; }
+.scst-docs-sidebar ul { margin: 0; padding: 0; list-style: none; }
+.scst-docs-sidebar li + li { margin-top: 4px; }
+.scst-docs-sidebar a { display: block; padding: 8px 4px; }
+.scst-docs-sidebar a[aria-current="location"] { color: #17233b; font-weight: 600; }
+.scst-docs-main { flex: 1 1 0%; min-width: 0; }
+.scst-docs-search,
+.scst-docs-results,
+.scst-docs-article { padding: 24px; border: 1px solid #d9dfea; border-radius: 4px; background: #ffffff; }
+.scst-docs-search,
+.scst-docs-results { margin-bottom: 16px; }
+.scst-docs-search label { display: block; color: #17233b; font-size: 18px; font-weight: 600; }
+.scst-docs-search p { margin: 8px 0 12px; color: #526079; }
+.scst-docs-search-row { display: flex; flex-wrap: wrap; margin: -4px; }
+.scst-docs-search input,
+.scst-docs-search button { margin: 4px; }
+.scst-docs-search input { flex: 1 1 220px; min-width: 0; padding: 10px 12px; border: 1px solid #526079; border-radius: 4px; color: #17233b; background: #ffffff; font: inherit; }
+.scst-docs button { min-height: 40px; padding: 8px 16px; border: 1px solid #1047dc; border-radius: 4px; color: #ffffff; background: #1047dc; font: inherit; cursor: pointer; }
+.scst-docs button:hover { border-color: #0d36a7; background: #0d36a7; }
+.scst-docs-search button[type="button"] { color: #1047dc; background: #ffffff; }
+.scst-docs-search button[type="button"]:hover { background: #f6f7fa; }
+.scst-docs-search #guide-search-status { margin-bottom: 0; color: #253247; }
+.scst-docs-results h2,
+.scst-docs-article h2 { margin: 0 0 12px; color: #17233b; font-size: 22px; line-height: 1.35; }
+.scst-docs-results ol { margin: 0; padding-left: 24px; }
+.scst-docs-results li + li { margin-top: 16px; }
+.scst-docs-results a { font-size: 16px; font-weight: 600; }
+.scst-docs-results p { margin: 4px 0 0; overflow-wrap: break-word; }
+.scst-docs-article section + section { margin-top: 32px; padding-top: 24px; border-top: 1px solid #d9dfea; }
+.scst-docs-article p { margin: 0 0 12px; }
+.scst-docs-article p:last-child { margin-bottom: 0; }
+.scst-docs-note { padding: 16px; border: 1px solid #d9dfea; background: #ffffff; }
+.scst-docs-footer { padding: 8px 24px 24px; color: #526079; text-align: center; }
+.scst-docs-contents-toggle { display: none; }
+@media screen and (max-width: 720px) {
+    .scst-docs-header { padding: 24px 16px; }
+    .scst-docs-topnav { padding: 0 8px; }
+    .scst-docs-layout { display: block; padding: 16px; }
+    .scst-docs-sidebar { margin: 0 0 16px; }
+    .scst-docs-sidebar nav,
+    .scst-docs-sidebar nav .simplebar-content-wrapper { max-height: none; }
+    .scst-docs-ready .scst-docs-contents-toggle { display: block; width: 100%; text-align: left; }
+    .scst-docs-ready [data-scst-docs-navigation][data-open="false"] { display: none; }
+    .scst-docs-ready [data-scst-docs-navigation][data-open="true"] { margin-top: 8px; }
+    .scst-docs-search,
+    .scst-docs-results,
+    .scst-docs-article { padding: 16px; }
+    .scst-docs-search input { flex-basis: 100%; width: 100%; }
+}
+
+/* Customer guide illustrations and long technical examples stay readable. */
+.scst-docs-article figure { margin: 16px 0; }
+.scst-docs-article img { display: block; max-width: 100%; height: auto; border: 1px solid #d9dfea; }
+.scst-docs-article figcaption { margin-top: 8px; color: #526079; font-size: 13px; }
+.scst-docs-article pre { max-width: 100%; overflow: auto; padding: 16px; background: #f6f7fa; }
+.scst-docs-article code { overflow-wrap: break-word; }
+.scst-docs-article table { width: 100%; border-collapse: collapse; }
+.scst-docs-article th, .scst-docs-article td { padding: 8px; border: 1px solid #d9dfea; text-align: left; vertical-align: top; }

@@ -1,6 +1,6 @@
 # Contributing to StudioCrest
 
-StudioCrest is in development. There is no executable plugin or released version yet.
+StudioCrest is a WordPress plugin for agency branding and role-appropriate client administration.
 
 ## Questions and bug reports
 

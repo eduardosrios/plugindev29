@@ -1,0 +1,100 @@
+StudioCrest changelog
+
+1.0.0
+Initial version
+
+AGENCY SETTINGS AND ACCESS
+- Added a dedicated StudioCrest menu and matching settings navigation for Branding, Navigation, Login, Dashboard, Profiles, Advanced, Tools, Export/Import, Instructions and Support.
+- Added typed settings, local media selection, previews, explicit save feedback and recoverable validation errors.
+- Added Global settings, sparse Role profiles and Individual overrides. Saved Role priority chooses one enabled matching role before individual overrides apply.
+- Added explicit Inherit and Override behavior, preserving deliberate blank text, false values and empty selections.
+- Added Agency access with designated eligible administrator managers and ordinary settings delegation by account or role. Protected changes preserve a remaining eligible manager and require current WordPress authority.
+- Kept core roles/capabilities independent from StudioCrest presentation, audience and management choices.
+- Added stale-revision and incomplete-submission rejection so an invalid or outdated proposal does not replace the saved configuration.
+
+BRANDING AND APPEARANCE
+- Added primary, dark, collapsed-menu and high-density admin logo choices with local media, dimensions, alternative text and safe fallbacks.
+- Added selectable admin/login browser icons and a local default-avatar fallback that preserves other applicable avatar integrations.
+- Added Standard and Compact starting appearance templates, light/dark palettes, gradients, local backgrounds, menu orientation and dimensions, submenu interaction and toolbar profile presentation.
+- Added Light, Dark, System preference and Scheduled appearance, including overnight site-timezone schedules, optional personal mode and enforced agency appearance.
+- Added system typography and locally bundled Inter, with configurable size and weight.
+- Added readable selected content-status row backgrounds and scoped translated-text replacements, including intentional empty Replacement text, domain/case/surface choices and optional link-label matching.
+- Added admin footer replacement and original, hidden or custom version presentation.
+- Added selected WordPress identity cleanup, toolbar greeting replacement and agency plugin identity without changing the technical plugin identity or repair access.
+
+NAVIGATION AND DIRECT ACCESS
+- Added sidebar and Admin bar editors for real destination labels, ordering, hierarchy, visibility, icons and supported custom links/separators.
+- Added independent Admin bar context choices, retaining relevant editor behavior and destination permissions.
+- Added menu search over visible permitted sidebar destinations, including matching children and their parents.
+- Separated Hide, Restrict access and Core access. Hidden navigation does not revoke direct access; a configured restriction denies its registered destination while WordPress authorization remains mandatory.
+- Preserved original destinations, usable hierarchy and protected management access through supported role/user presentation changes.
+
+LOGIN EXPERIENCE
+- Added Centered and Split layouts, local logo variants, color/image backgrounds, multiple-image presentation, typography, form styles, text and links on native login-related screens.
+- Added appearance preview without authentication or automatic saving, with native errors, recovery controls and form behavior retained.
+- Added an optional validated custom login entry path for supported native login, reset, registration and logout actions; authenticated administration stays at its normal destination.
+- Added safe login/logout redirect rules for individual users, roles, capabilities and defaults, preserving eligible explicit return destinations and rejecting unsafe or looping targets.
+- Added operator recovery through SCST_RECOVERY_MODE without deleting saved settings.
+
+DASHBOARD, CLIENT PAGES AND GUIDANCE
+- Added saved dashboard widgets for Text, HTML, Link and icon, Shortcode, Local video, YouTube video, Feed and Support request content.
+- Added supported user/site placeholders with contextual escaping. Privileged content remains subject to agency and WordPress permissions.
+- Added separate role/named-user Audience filters, widget placement, priority and dismissal choices.
+- Added explicit Publish layout for responsive dashboard columns and widget order across matching existing/new clients; disabling enforcement restores personal arrangement behavior.
+- Added actual widget discovery and selected existing-widget removal, including late-registered dashboard widgets.
+- Added Published dashboard content to supplement or replace widgets using selected published native or Elementor Page content, with its required assets, title/frame options and source-unavailable fallback.
+- Added Client admin pages with native rich content or published Page sources, stable slugs, permitted menu placement and direct capability/audience checks.
+- Added Client messages, Contextual tips, Help tabs and Help sidebar content for selected screens, with optional site-timezone expiry where offered.
+- Added selected dismissible notice cleanup and workspace-control visibility while retaining required warnings, security/update notices, errors and operational behavior.
+- Added selected core list-table columns/order, last-login display and role upload ceilings that cannot raise the server limit.
+- Added scoped Custom CSS and explicitly enabled Custom JavaScript for supported admin, login, toolbar and owned client-page surfaces. Literal code is retained; imported scripts stay inactive until separately enabled. No PHP execution feature is included.
+
+EMAIL BRANDING, SUPPORT AND TRANSPORT
+- Added independently enabled sender-name, sender-email and Reply-To overrides. Disabled overrides preserve caller identity; enabled invalid addresses are rejected.
+- Added Styled and Plain wrapper templates, safe Custom HTML, wrapper primary color and defined message/site/sender/date tags.
+- Required the Custom wrapper message tag exactly once in content, with unknown/invalid wrapper feedback.
+- Added Insert tag, Preview saved wrapper and an explicitly confirmed Reset saved global wrapper that turns wrapping off without clearing identity, transport, history or credentials.
+- Preserved actual message content and relevant mail state through supported wrapper and transport handling; preview sends no email.
+- Added optional SMTP mappings for Brevo, SendGrid, Mailgun and Mailchimp Transactional, supported encrypted port choices and Mailgun region selection.
+- Kept existing WordPress transport when SMTP is off. Enabled missing-provider setup refuses the unconfigured route and presents actionable setup status/warnings.
+- Added per-provider write-only SMTP credentials, explicit clearing and a real Send test email action using saved settings. A test does not save unsaved delivery choices.
+- Added Support request widgets with configurable contact/subject fields, recipient, validation, send-attempt feedback and optional acknowledgement.
+
+EMAIL ATTEMPT HISTORY
+- Added opt-in metadata-only attempt records with UTC date, sender, recipients, subject and truthful observed status.
+- Excluded bodies, attachments and credentials from stored attempt history.
+- Added keyword/address/date filters, sorting, pagination, selected-record deletion and matching-record CSV export.
+- Set the enabled-history retention default to 500 records, with explicit 0 Unlimited and oldest-record pruning for a finite cap. Logging is initially off; turning it off preserves existing records.
+- Kept accepted-send status distinct from confirmed recipient delivery. No inbox monitoring or provider-delivery guarantee is provided.
+
+PUBLIC PAGES AND OWNED FALLBACK FILES
+- Added mutually exclusive Maintenance HTTP 503 and Coming Soon HTTP 200 visitor presentation with local identity/backgrounds, text, support link and countdown options.
+- Added optional expiry in the WordPress site timezone, authorized agency-manager bypass and additional selected role bypass without granting core capabilities.
+- Added a self-contained branded database-error fallback with local embedded recovery images.
+- Added separate configuration/filesystem status and exact owned-file cleanup; existing foreign or modified database-error files are preserved as a conflict.
+
+PRESETS, PORTABILITY AND RESET
+- Added named Agency preset snapshots with selected groups and explicit global, role or individual targets. Later snapshot edits do not change previously applied settings.
+- Added selective JSON export and validate/review/apply import, with Merge selected groups and Replace selected groups behavior.
+- Validate selected content before applying; reject invalid selected payloads together and retain unrelated settings and local individual overrides.
+- Excluded SMTP secrets, agency authority, sessions, email logs and numeric individual-user bindings from portable files.
+- Kept media and published Page references local: uploads and third-party builder templates are not bundled by settings export.
+- Kept imported JavaScript and unresolved user-targeted content inactive until separately reviewed or rebound.
+- Added Reset selected configuration with explicit scope/confirmation and preserved credentials, managers, users, media, source Pages, individual overrides and email history.
+- Added idempotent missing disabled Demo presets, dashboard guidance widgets and admin guidance pages, preserving existing edits and avoiding automatic external sends or visitor publication.
+
+MODULES, DATA AND RECOVERY
+- Added independent controls for Admin branding, Navigation, Login, Client workspace, Email branding and delivery, Public pages, and Presets and portability.
+- Module switches stop the related effects while retaining saved configuration; their immediate-save feedback is separate from ordinary form saving.
+- Deactivation retains owned data and releases only verified owned operational files.
+- Uninstall retains data by default. Delete data on uninstall explicitly opts into cleanup of owned configuration/content, mail records, metadata, credentials, local authority and caches/files.
+- Preserve unrelated users, roles, uploaded media, source Pages and foreign/modified files during owned cleanup.
+- Added concise Instructions, full-guide access, author Support and retained third-party font/library/icon attribution.
+
+COMPATIBILITY AND EXTERNAL VALIDATION
+- Minimum metadata: WordPress 7.1 and PHP 8.3. Tested up to WordPress 7.2; actual release validation used PHP 8.3.35 and WordPress 7.2.
+- Added standard single-site, left-to-right workflows with WordPress translation infrastructure, accessible native controls, responsive settings and local asset fallbacks.
+- Checked selected native and Elementor published-Page content rather than claiming every builder, theme, host or version combination.
+- Verified genuine translated WordPress core login/admin presentation without claiming a bundled French StudioCrest translation.
+- Live SMTP inbox delivery remains dependent on the customer's provider/account/network setup and requires an actual received-message check. Local capture and send acceptance are not delivery proof.
+- The YouTube player loads only after the user's action; live provider playback remains a manual check with the selected video/network. Configured RSS/Atom feeds depend on their external endpoint and WordPress caching.

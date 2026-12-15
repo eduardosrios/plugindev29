@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudioCrest 1.0.0 — Customer guide</title>
+<link id="guide-scrollbar-css" rel="stylesheet" href="vendor/simplebar.css">
+<link rel="stylesheet" href="guide-search.css">
+<script src="vendor/simplebar.js" defer></script>
+<script src="guide-search.js" defer></script>
+<meta name="description" content="The offline StudioCrest customer guide: branding, navigation, client dashboards, profiles, email, portability and recovery.">
+</head>
+<body class="scst-docs">
+<a class="scst-docs-skip" href="#guide-content">Skip to guide content</a>
+<div data-scst-docs>
+<header class="scst-docs-header">
+<p class="scst-docs-brand">StudioCrest</p>
+<h1>Customer guide</h1>
+<p>Agency branding and client administration · Version 1.0.0</p>
+</header>
+<nav class="scst-docs-topnav" aria-label="Guide shortcuts"><a href="#guide-getting-started">Get started</a><a href="#guide-branding">Branding</a><a href="#guide-profiles">Profiles</a><a href="#guide-recovery">Recovery</a></nav>
+<div class="scst-docs-layout">
+<aside class="scst-docs-sidebar">
+<button class="scst-docs-contents-toggle" type="button" aria-expanded="false" aria-controls="guide-contents" data-scst-docs-toggle hidden>Guide contents</button>
+<nav id="guide-contents" aria-label="Guide contents" tabindex="0" data-scst-docs-navigation>
+<h2>In this guide</h2>
+<ul>
+  <li><a href="#guide-introduction">Welcome to StudioCrest</a></li>
+  <li><a href="#guide-requirements">Requirements and preparation</a></li>
+  <li><a href="#guide-installation">Install, update and deactivate</a></li>
+  <li><a href="#guide-getting-started">Get started with a client experience</a></li>
+  <li><a href="#guide-editing-scopes">Global settings, role profiles and individual overrides</a></li>
+  <li><a href="#guide-branding">Branding: agency identity</a></li>
+  <li><a href="#guide-appearance">Admin appearance and reusable design</a></li>
+  <li><a href="#guide-profiles">Profiles, agency presets and access</a></li>
+  <li><a href="#guide-navigation">Navigation: sidebar menus and admin bar</a></li>
+  <li><a href="#guide-dashboard">Dashboard widgets and layout</a></li>
+  <li><a href="#guide-login">Login identity, appearance and wording</a></li>
+  <li><a href="#guide-redirects">Login paths and redirects</a></li>
+  <li><a href="#guide-advanced">Advanced categories and module switches</a></li>
+  <li><a href="#guide-client-workspace">Client workspace controls and translated text</a></li>
+  <li><a href="#guide-custom-code">Custom CSS, JavaScript and placeholders</a></li>
+  <li><a href="#guide-system-email-branding">System-email branding and wrapper tags</a></li>
+  <li><a href="#guide-email-delivery">SMTP setup, credentials and test email</a></li>
+  <li><a href="#guide-email-logs">Email attempt history, filters and CSV</a></li>
+  <li><a href="#guide-public-pages">Temporary visitor pages and database-error fallback</a></li>
+  <li><a href="#guide-published-pages">Published Pages, Elementor and client admin pages</a></li>
+  <li><a href="#guide-help-training">Client guidance, training and support widgets</a></li>
+  <li><a href="#guide-demos">Disabled examples and safe experimentation</a></li>
+  <li><a href="#guide-tools">Tools and selected resets</a></li>
+  <li><a href="#guide-export-import">Export, validate and import settings</a></li>
+  <li><a href="#guide-instructions">Instructions and documentation access</a></li>
+  <li><a href="#guide-support">Support and useful problem reports</a></li>
+  <li><a href="#guide-privacy-data">Privacy, retention and uninstall</a></li>
+  <li><a href="#guide-recovery">Recover access without discarding settings</a></li>
+  <li><a href="#guide-troubleshooting">Troubleshooting by symptom</a></li>
+  <li><a href="#guide-tested-versions">Tested versions and optional-service checks</a></li>
+</ul>
+
+</nav>
+</aside>
+<main id="guide-content" class="scst-docs-main" tabindex="-1">
+<form class="scst-docs-search" role="search" aria-label="Search this guide" data-scst-docs-search hidden>
+<label for="guide-query">Search this guide</label>
+<p id="guide-search-help">Search headings and guide text. Use Enter to focus the first result. Escape clears the search.</p>
+<div class="scst-docs-search-row">
+<input id="guide-query" name="q" type="search" autocomplete="off" maxlength="180" aria-describedby="guide-search-help guide-search-status">
+<button type="submit">Search</button>
+<button type="button" data-scst-docs-clear>Clear</button>
+</div>
+<p id="guide-search-status" role="status" aria-live="polite" aria-atomic="true">Enter words to search the guide.</p>
+</form>
+<noscript><p class="scst-docs-note">Search is unavailable without JavaScript. Use the contents links or your browser’s Find command. All guide text remains below.</p></noscript>
+<section class="scst-docs-results" aria-labelledby="guide-results-title" data-scst-docs-results hidden>
+<h2 id="guide-results-title">Search results</h2>
+<ol data-scst-docs-result-list></ol>
+</section>
+<div class="scst-docs-article">
+<section data-scst-docs-section>
+  <h2 id="guide-introduction" data-scst-docs-heading tabindex="-1">Welcome to StudioCrest</h2>
+  <div data-scst-docs-body>
+    <p>StudioCrest helps an agency give clients a branded, useful WordPress administration experience. Set the agency identity, simplify navigation, prepare a focused dashboard and adapt login screens. Reuse saved choices through role profiles and named presets while keeping WordPress permissions in charge.</p>
+    <p>This guide follows the settings destinations: Branding, Navigation, Login, Dashboard, Profiles, Advanced, Tools, Export/Import, Instructions and Support. The same destinations appear in the plugin's sidebar submenu and horizontal settings navigation. If your agency changes the plugin's display identity, look for its chosen menu label.</p>
+    <p>Start with a small global configuration, review it as a client, then add role or individual exceptions. Visitor pages, login policy and protected operations deserve a separate review because they can affect more than the account currently being edited.</p>
+    <p>The guide is included with the plugin and can be opened locally. Use its contents links to move between chapters. Search matches words in headings and chapter text; enter a few distinctive words such as <em>SMTP credentials</em> or <em>role priority</em>.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-requirements" data-scst-docs-heading tabindex="-1">Requirements and preparation</h2>
+  <div data-scst-docs-body>
+    <p>StudioCrest 1.0.0 declares WordPress 7.1 or later and PHP 8.3 as its minimum requirements. The documented acceptance environment used WordPress 7.2 and PHP 8.3.35. This is a standard single-site WordPress plugin for a left-to-right interface. See <a href="#guide-tested-versions">Tested versions and optional services</a> for the distinction between requirements and observed compatibility.</p>
+    <ul>
+      <li>Use an administrator account with authority to install plugins and manage the site's settings. Keep at least one eligible agency manager.</li>
+      <li>Back up the database and site files before installation, updates, imports or broad configuration changes.</li>
+      <li>Prepare locally uploaded logos, browser icons, background images and videos. A settings export carries references to media, not the media files.</li>
+      <li>Use published, non-password-protected Pages on this site for dashboard or client-page sources. Elementor is optional and is needed when a selected Page depends on it.</li>
+      <li>Enable pretty permalinks before configuring a custom login path. Keep server-level access available for recovery.</li>
+      <li>For optional SMTP delivery, obtain an eligible provider account, its SMTP credentials and an authorized sender. Saving plugin settings cannot complete provider-side setup.</li>
+    </ul>
+    <p>StudioCrest does not replace the WordPress role system, a backup service or a mail provider. A simpler menu changes what clients see; it does not grant permissions they do not already have.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-installation" data-scst-docs-heading tabindex="-1">Install, update and deactivate</h2>
+  <div data-scst-docs-body>
+    <h3>Install the plugin</h3>
+    <ol>
+      <li>Sign in to WordPress as an authorized administrator. Open <strong>Plugins → Add Plugin → Upload Plugin</strong>.</li>
+      <li>Select the StudioCrest plugin ZIP, choose <strong>Install Now</strong>, then activate the plugin.</li>
+      <li>Open <strong>StudioCrest → Branding</strong>. Review the initial settings before enabling optional appearance, login, mail or visitor features.</li>
+      <li>Open <strong>Profiles</strong> and check <strong>Agency access</strong>. Confirm that the administrator who will maintain the site is an agency manager.</li>
+    </ol>
+    <p>If installing through a hosting file manager, extract the plugin so that its main plugin file is inside one <code>studiocrest</code> directory in WordPress's plugins directory. Avoid an extra enclosing archive directory. Activate it from the WordPress Plugins screen.</p>
+    <h3>Update an existing installation</h3>
+    <p>Back up the site and export the settings you may need to restore. Install the replacement plugin ZIP through the WordPress upload workflow and confirm replacement of the installed version when prompted. Keep the existing installation's data; do not delete the plugin merely to update its files. Review the changelog, then check the client dashboard, login route and any enabled public pages after updating. Also check optional SMTP and builder-dependent content in their real environment.</p>
+    <h3>Temporarily stop StudioCrest</h3>
+    <p>Deactivate StudioCrest from Plugins to stop its normal effects. Deactivation retains saved data and attempts to remove its verified owned database-error interception files. If publication is busy or a file has changed, resolve the reported file status instead of deleting unknown files. Uninstall retention is a separate choice described in <a href="#guide-privacy-data">Privacy, retention and uninstall</a>.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-getting-started" data-scst-docs-heading tabindex="-1">Get started with a client experience</h2>
+  <div data-scst-docs-body>
+    <ol>
+      <li>In <strong>Branding</strong>, leave <strong>Edit settings for</strong> set to <strong>Everyone</strong>. Enable the admin logo, select local images and set useful alternative text. Choose <strong>Save Changes</strong>.</li>
+      <li>In <strong>Admin appearance</strong>, start with a restrained palette and readable contrast. Enable only the presentation choices you want to apply.</li>
+      <li>In <strong>Navigation</strong>, rename and order the destinations clients use. Decide explicitly whether an unwanted item should be hidden or restricted.</li>
+      <li>In <strong>Dashboard</strong>, add a welcome message or a useful dashboard widget. Choose an audience and use <strong>Save content</strong> for each content record.</li>
+      <li>In <strong>Login</strong>, prepare the brand identity and appearance. Preview before saving. Leave the entry URL unchanged until you have saved recovery instructions.</li>
+      <li>Use <strong>Profiles</strong> to enable an appropriate role profile and set priority. Add individual exceptions only where needed.</li>
+      <li>Review the result using an account with the client's real role. A manager's protected access can intentionally differ from a client's view.</li>
+      <li>Save a named agency preset or export the selected finished configuration for reuse.</li>
+    </ol>
+    <p>Most settings use <strong>Save Changes</strong>. Content, profile priority, agency access, credentials and layout publication have their own buttons. Saving the page's settings does not submit another panel's separate form. If a form reports that settings changed, reload and review the newer values before trying again.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-editing-scopes" data-scst-docs-heading tabindex="-1">Global settings, role profiles and individual overrides</h2>
+  <div data-scst-docs-body>
+    <p>The <strong>Edit settings for</strong> selector offers <strong>Everyone</strong>, <strong>A role</strong> and <strong>An individual</strong>. For the latter two, choose the <strong>Role or account</strong> and select <strong>Edit</strong>. The form displays the controls supported by that scope.</p>
+    <table>
+      <thead><tr><th scope="col">Layer</th><th scope="col">How it contributes</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Global settings</th><td>The site's base configuration. Global policies include pre-login and visitor-facing behavior.</td></tr>
+        <tr><th scope="row">Role profile</th><td>The first enabled matching role in the saved Role priority supplies its explicit overrides. Other matching role profiles are not combined.</td></tr>
+        <tr><th scope="row">Individual override</th><td>Supported explicit choices for one existing account apply after the selected role profile.</td></tr>
+      </tbody>
+    </table>
+    <p>These are sparse overrides. Choose <strong>Inherit</strong> to remove a field's override and use the earlier layer. Choose <strong>Override</strong> to save its value at the current layer. An unchecked option, an empty optional text value or an empty list can be a deliberate override; it is not the same as inheriting. Ordered lists are replaced as complete lists.</p>
+    <h3>Audience is a separate filter</h3>
+    <p>Shared content records and some features have an <strong>Audience</strong>. With neither roles nor users selected, the audience includes all otherwise permitted accounts. Multiple selected roles match any of those roles; multiple users match any selected user. When both selectors have values, the account must match both. Audience selection does not change WordPress capabilities or role-profile priority.</p>
+    <p>Content records are shared. Editing a role profile does not create a separate copy of a dashboard widget or client page. Set the record's own audience to control who receives it. Imported records that require local users remain inactive until their user selection is resolved on this site.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-branding" data-scst-docs-heading tabindex="-1">Branding: agency identity</h2>
+  <div data-scst-docs-body>
+    <figure>
+      <img src="images/branding-settings.png" alt="StudioCrest Branding settings with agency identity controls and the settings navigation." width="1240" height="840">
+      <figcaption>The sidebar and horizontal navigation lead to the same settings destinations. Check the scope choice before editing agency identity controls.</figcaption>
+    </figure>
+    <h3>Logo and browser icon</h3>
+    <p>Open <strong>Branding → Agency identity</strong>. Under <strong>Admin logo</strong>, select <strong>Enable admin logo</strong>, then choose the <strong>Primary logo</strong>. Add a <strong>Dark appearance logo</strong> for a dark palette, a <strong>Collapsed menu logo</strong> for the narrow sidebar and a <strong>High-density primary logo</strong> when needed. Set <strong>Logo alternative text</strong>, <strong>Logo link</strong>, <strong>Logo width</strong> and <strong>Logo height</strong>, then save.</p>
+    <p>Under <strong>Browser icon</strong>, enable the feature and choose <strong>Browser icon image</strong>. <strong>Use in admin</strong> and <strong>Use on login screens</strong> control its destinations independently. Browser icon caching may require a fresh tab to display a changed image.</p>
+    <h3>Footer, WordPress identity and avatars</h3>
+    <p><strong>Replace admin footer</strong> enables your <strong>Footer content</strong>. <strong>Version display</strong> offers <strong>Keep original</strong>, <strong>Hide</strong> and <strong>Custom text</strong>; the last uses <strong>Version text</strong>. The WordPress identity controls can hide the toolbar logo, use site identity on login, replace the toolbar greeting, remove generator output and remove meta widget attribution. An empty custom <strong>Greeting text</strong> deliberately leaves only the display name.</p>
+    <p><strong>Use local default avatar</strong> selects a <strong>Default avatar image</strong> for WordPress's default-avatar behavior. A separate integration that supplies its own avatar can continue to display that image.</p>
+    <h3>Plugin identity</h3>
+    <p>A protected agency manager can enable <strong>Enable agency plugin identity</strong> and set <strong>Plugin name</strong>, <strong>Menu label</strong>, <strong>Plugin description</strong>, <strong>Agency plugin logo</strong>, <strong>Plugin menu icon</strong>, <strong>Author name</strong>, <strong>Plugin website</strong> and <strong>Author website</strong>. <strong>Hide original plugin row links</strong> adjusts the Plugins row. <strong>Hide identity configuration from clients</strong> conceals the management shell from clients while preserving manager repair access.</p>
+    <p>Keep the chosen menu label in your client handover. Display branding does not change the permissions an account needs to manage protected settings.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-appearance" data-scst-docs-heading tabindex="-1">Admin appearance and reusable design</h2>
+  <div data-scst-docs-body>
+    <p>In <strong>Branding → Admin appearance</strong>, turn on <strong>Enable admin appearance</strong>. <strong>Starting template</strong> provides <strong>Standard</strong> and <strong>Compact</strong> starting points. Choose <strong>Apply Standard template to this form</strong> or <strong>Apply Compact template to this form</strong> to replace the form's appearance values. Applying updates the form; choose <strong>Save Changes</strong> to persist it.</p>
+    <p><strong>Appearance mode</strong> offers <strong>Light</strong>, <strong>Dark</strong>, <strong>System preference</strong> and <strong>Scheduled</strong>. Scheduled mode uses <strong>Dark mode starts</strong> and <strong>Dark mode ends</strong> in the WordPress site timezone, including an overnight range. <strong>Enforce agency appearance</strong> controls agency enforcement; <strong>Allow personal appearance mode</strong> permits a supported personal choice when agency enforcement does not take precedence.</p>
+    <p>Configure <strong>Light palette</strong> and <strong>Dark palette</strong> separately. They cover work areas, panels, text, links, borders, sidebar and toolbar states, inputs, primary buttons and focus outlines. Check both normal and interactive states. A legible focus outline matters when a client uses the keyboard.</p>
+    <p><strong>Admin background</strong> supports solid or gradient colors and a <strong>Local background image</strong>, with size and position controls. <strong>Menu layout</strong> provides <strong>Vertical</strong> or <strong>Horizontal</strong> orientation, initial collapse, expanded width and <strong>Hover or keyboard focus</strong> or <strong>Click to expand</strong> submenu interaction. Toolbar profile avatar and name are separately configurable.</p>
+    <p><strong>Local typography</strong> offers the system font or locally bundled Inter, a base text size and weight. <strong>Content status backgrounds</strong> can color Draft, Pending, Published, Scheduled, Private and Trash rows. Color should supplement the existing status text, so clients can still identify content without relying on color alone.</p>
+    <p>After saving, review common WordPress screens and a client account's narrow-screen view. Store a finished design as an <a href="#guide-profiles">agency preset</a> when it will be reused.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-profiles" data-scst-docs-heading tabindex="-1">Profiles, agency presets and access</h2>
+  <div data-scst-docs-body>
+    <h3>Enable and order role profiles</h3>
+    <p>Open <strong>Profiles → Role priority</strong>. Select <strong>Profile enabled</strong> for the roles whose saved overrides should apply. Drag roles or use <strong>Move up</strong> and <strong>Move down</strong>, then choose <strong>Save profile state and priority</strong>. The first enabled matching profile wins for an account with multiple roles. <strong>Remove profile</strong> removes that StudioCrest profile and its overrides after confirmation; it leaves the WordPress role and capabilities intact.</p>
+    <h3>Save and apply agency presets</h3>
+    <ol>
+      <li>Save the desired global configuration first. In <strong>Agency presets</strong>, enter a <strong>Preset name</strong> and select the settings groups to capture.</li>
+      <li>Select <strong>Save current settings as preset</strong>. A preset is a copied snapshot of saved settings.</li>
+      <li>For a saved preset, choose the groups and an <strong>Apply to</strong> target: <strong>Global settings</strong>, a <strong>Role profile</strong> or an <strong>Individual override</strong>. Choose <strong>Apply preset</strong> and confirm.</li>
+    </ol>
+    <p>Only supported client settings can be applied to role or individual targets. Global policies and owned content require Global settings. Applying does not enable a disabled role profile. Scripts remain inactive until separately enabled. <strong>Update snapshot from current settings</strong> replaces the saved snapshot without changing previous targets; <strong>Delete preset</strong> removes only the named preset.</p>
+    <h3>Maintain agency access</h3>
+    <p>In <strong>Agency access</strong>, select eligible existing administrators under <strong>Agency managers</strong>. At least one eligible manager must remain. <strong>Settings delegate accounts</strong> and <strong>Settings delegate roles</strong> allow ordinary settings work without giving away protected manager operations. These assignments do not create WordPress roles or grant core capabilities.</p>
+    <p>Choose <strong>Save agency access</strong>. Access removals have a separate <strong>Confirm these access removals</strong> review followed by <strong>Confirm agency access</strong>. Confirm only the intended accounts and roles. Removing your own assignment can end your access if another eligible manager remains. Keep the <a href="#guide-recovery">server recovery instructions</a> available to the site operator.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-navigation" data-scst-docs-heading tabindex="-1">Navigation: sidebar menus and admin bar</h2>
+  <div data-scst-docs-body>
+    <p>Open <strong>Navigation</strong> in the intended scope. Existing menu items are discovered after their original permission checks. A destination supplied by another plugin may appear only while that plugin and its screen are available.</p>
+    <table>
+      <thead><tr><th scope="col">Visibility and access</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Keep original</th><td>Retains the item's original behavior.</td></tr>
+        <tr><th scope="row">Show when permitted</th><td>Shows the item when WordPress permits the account to use it.</td></tr>
+        <tr><th scope="row">Hide link only</th><td>Hides the menu link. A permitted account can still open its direct URL.</td></tr>
+        <tr><th scope="row">Hide and restrict access</th><td>Hides the link and restricts the exact registered administration page for the affected account.</td></tr>
+      </tbody>
+    </table>
+    <p>Expand a row to edit its <strong>Label</strong>, <strong>Parent</strong>, <strong>Position</strong> and <strong>Icon</strong>. Drag it or use <strong>Move up</strong> and <strong>Move down</strong>. A sidebar child needs a top-level parent; it cannot become its own ancestor. <strong>Reset order</strong> restores registered positions in the current scope. Choose <strong>Save Changes</strong> to apply edits.</p>
+    <p><strong>Add custom sidebar item</strong> creates a <strong>Link</strong> or <strong>Separator</strong>. A link needs a label and <strong>Destination URL</strong>; choose its audience, icon and <strong>Open link</strong> behavior. <strong>Duplicate subtree</strong> copies a custom group. <strong>Delete</strong> marks an item for deletion; <strong>Undo</strong> reverses that pending choice before saving. Separators cannot contain children.</p>
+    <p><strong>Enable menu search</strong> searches the current account's permitted menu labels and children. Under <strong>Admin bar</strong>, choose whether to hide it on the frontend, apply its appearance there or keep the original bar in editors. Registered items support visibility, target and mobile choices. <strong>Add custom admin bar link</strong> creates an audience-filtered link with <strong>Show on mobile</strong>.</p>
+    <p>Labels and links support <code>{site_name}</code> and <code>{site_url}</code>. A custom URL is a destination, not a permission grant. Protected management pages remain available for repair. If an imported item requires local users, select its local users and save before expecting it to appear.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-dashboard" data-scst-docs-heading tabindex="-1">Dashboard widgets and layout</h2>
+  <div data-scst-docs-body>
+    <p>In <strong>Dashboard</strong>, enable and enter a <strong>Welcome message</strong> for a simple introduction. <strong>Hide existing widgets</strong> selects existing dashboard widgets to remove from the affected client view. Open the WordPress Dashboard once to discover the current widget inventory before choosing or publishing a layout.</p>
+    <h3>Create a dashboard widget</h3>
+    <ol>
+      <li>Go to <strong>Client content → Dashboard widgets</strong>. Enter a <strong>Title</strong> and a <strong>Stable slug</strong>. The saved slug is fixed, so choose a meaningful name.</li>
+      <li>Choose <strong>Widget type</strong>: Text, HTML, Link and icon, Shortcode, Local video, YouTube video, Feed or Support request.</li>
+      <li>Fill in the fields for that type, set the audience and select <strong>Enable this content</strong> when ready.</li>
+      <li>Set options such as <strong>Tooltip</strong>, <strong>Allow dismissing this widget</strong>, <strong>Widget column</strong>, <strong>Priority</strong> and <strong>Order</strong>, then choose <strong>Save content</strong>.</li>
+    </ol>
+    <p>Text provides plain content; HTML provides sanitized rich content. Link and icon adds a destination and link label. Shortcode uses <strong>Trusted shortcode</strong> and requires a qualified agency manager with unfiltered-content authority. For training and support types, see <a href="#guide-help-training">Client guidance, training and support widgets</a>.</p>
+    <p>Open an existing title to edit it. <strong>Add another</strong> starts another record. <strong>Delete content</strong> removes the owned record after confirmation while leaving its source Page and media intact.</p>
+    <h3>Publish a layout deliberately</h3>
+    <p>Under <strong>Publish dashboard layout</strong>, use <strong>Open Dashboard to refresh widget discovery</strong> if the inventory is stale. Set <strong>Enforce this layout</strong>, <strong>Responsive columns</strong>, the audience, and each widget's <strong>Column</strong> and <strong>Order</strong>. Choose <strong>Publish layout</strong> and confirm. This is separate from saving widget content.</p>
+    <p>A published arrangement applies to existing and new matching clients. Their saved personal arrangement remains intact and returns when enforcement is disabled. Published Page content can supplement or replace dashboard widgets while available, as described in <a href="#guide-published-pages">Published Pages and Elementor</a>.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-login" data-scst-docs-heading tabindex="-1">Login identity, appearance and wording</h2>
+  <div data-scst-docs-body>
+    <p>Login settings are global because visitors have not yet signed in. Open <strong>Login</strong>. Under <strong>Login brand identity</strong>, enable <strong>Customize login logo</strong>. Choose <strong>Logo type</strong> as <strong>Image</strong> or <strong>Text</strong>, supply its image or text, then set the high-density image, alternative text, link and dimensions as needed.</p>
+    <p>Under <strong>Login appearance</strong>, enable <strong>Customize login appearance</strong>. <strong>Starting template</strong> offers Standard and Compact. <strong>Apply template</strong> replaces login appearance values only; selecting a template alone does not apply it. Choose <strong>Centered</strong> or <strong>Split</strong> layout and the system font or Inter.</p>
+    <p>The Form controls set position, text size, width, padding, field spacing, border width, corner radius and shadow. Background modes are <strong>Color</strong>, <strong>Single image</strong>, <strong>Slideshow</strong> and <strong>Random image</strong>. Select local background images, size, position, crop behavior, slideshow interval and overlay opacity. Check form, field, button, error, link and focus colors against the chosen background.</p>
+    <p>Under <strong>Text and links</strong>, enable <strong>Customize login text</strong> to change the introduction and labels for sign-in, lost-password and registration forms. Blank wording retains WordPress's original wording. <strong>Additional error guidance</strong> supplements the error message. Hiding a registration link does not enable WordPress registration; that is a separate core setting.</p>
+    <p><strong>Hide Remember Me</strong>, <strong>Remember Me checked by default</strong>, <strong>Hide registration link</strong> and <strong>Hide Back to site link</strong> control those individual choices. Preview the result, then choose <strong>Save Changes</strong>. Verify sign-in, lost-password and any enabled registration flow before handing the site to clients. Custom login paths and redirects have their own operational considerations in the next chapter.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-redirects" data-scst-docs-heading tabindex="-1">Login paths and redirects</h2>
+  <div data-scst-docs-body>
+    <h3>Change the entry URL</h3>
+    <p>An agency manager can enable <strong>Use a custom login path</strong> under <strong>Entry URL</strong>. First enable pretty permalinks in <strong>Settings → Permalinks</strong>. Enter a unique unused <strong>Login path</strong> using lowercase letters, numbers and hyphens. If WordPress registration is enabled, the <strong>Registration path</strong> must be distinct and unused.</p>
+    <p><strong>Logged-out admin destination</strong> can direct logged-out administration requests to a local public destination; leave it blank to use the custom form. Save the new URL before enabling the change. Keep a working manager session open and verify the new entry in a separate signed-out browser context. A custom path changes routing; it does not replace authentication or account permissions.</p>
+    <h3>Choose post-login and logout destinations</h3>
+    <p><strong>Login redirects</strong> and <strong>Logout redirects</strong> use enabled rules with a match type of <strong>Individual user</strong>, <strong>Role</strong>, <strong>Capability</strong> or <strong>Everyone</strong>, plus a <strong>Local destination</strong>. Select the matching account, role or capability where applicable.</p>
+    <p>A permitted explicit return URL takes priority. Otherwise matching individual rules precede role rules; role rules use saved Role priority. Capability rules and default rules follow their saved rule order. A destination cannot grant administration access the account lacks. Logout destinations must be safe local public destinations rather than external URLs or routes that loop back through login or administration.</p>
+    <p>Review both the matching and nonmatching account paths after saving. If a rule fails validation, correct the destination rather than substituting an external address. If access is lost, the server operator can enable <a href="#guide-recovery">recovery mode</a> and repair the saved configuration without deleting it.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-advanced" data-scst-docs-heading tabindex="-1">Advanced categories and module switches</h2>
+  <div data-scst-docs-body>
+    <p><strong>Advanced</strong> groups settings into <strong>Client guidance</strong>, <strong>Client workspace</strong>, <strong>Custom code</strong>, <strong>Email delivery</strong>, <strong>Public pages</strong> and <strong>Modules &amp; data</strong>. The category tabs change the visible category without reloading the page. Choose the relevant scope before editing supported client settings.</p>
+    <p><strong>Modules &amp; data → Modules</strong> lists <strong>Admin branding</strong>, <strong>Navigation</strong>, <strong>Login</strong>, <strong>Client workspace</strong>, <strong>Email branding and delivery</strong>, <strong>Public pages</strong> and <strong>Presets and portability</strong>. Their On/Off switches save immediately. A disabled module retains its settings and stops its effects; re-enable it when those saved choices should apply again.</p>
+    <p>Module state is separate from the enable switches within a feature. A saved logo, widget or SMTP choice cannot take effect while its owning module is off. Protected changes remain manager operations even when an ordinary settings delegate can edit other controls.</p>
+    <p><strong>Delete data on uninstall</strong> is an explicit data-retention decision, not a general save or reset action. Read <a href="#guide-privacy-data">Privacy, retention and uninstall</a> before enabling it. Use <strong>Tools</strong> for a selected reset and <strong>Export/Import</strong> for a reviewed transfer rather than using uninstall as a configuration tool.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-client-workspace" data-scst-docs-heading tabindex="-1">Client workspace controls and translated text</h2>
+  <div data-scst-docs-body>
+    <h3>Uploads and list-table information</h3>
+    <p>In <strong>Advanced → Client workspace</strong>, <strong>Role upload ceiling</strong> can set an <strong>Upload limit</strong> in megabytes for affected accounts. It can lower the available maximum; it cannot raise WordPress's or the server's upload limit. A requested ceiling above the actual server limit is rejected.</p>
+    <p><strong>Core list-table columns</strong> configures supported Posts, Pages, Comments, Users, and Categories and tags tables. Enable useful optional information such as thumbnails, IDs, parent IDs, URL paths or last-login information where available. Use <strong>Hide optional columns</strong> and <strong>Column order</strong> to simplify a table. Essential selection and identifying columns remain available.</p>
+    <h3>Replace a translated text string</h3>
+    <p><strong>Translated text replacements</strong> creates literal text rules. Give each rule a <strong>Rule name</strong>, select <strong>Enable rule</strong>, enter <strong>Find translated text</strong> and <strong>Replacement text</strong>, then optionally narrow it with <strong>Text domain, optional</strong>. Choose whether to <strong>Match letter case</strong> and whether to apply on <strong>Admin</strong>, <strong>Public pages</strong> or <strong>Admin and public pages</strong>.</p>
+    <p>A blank replacement deliberately hides the matching text. <strong>Include link labels</strong> extends the rule to supported link labels. Start with a specific string and domain so a common word does not change unrelated interface text. These are literal replacements, not regular expressions or executable templates. Save and inspect the actual destination and account scope where the text appears.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-custom-code" data-scst-docs-heading tabindex="-1">Custom CSS, JavaScript and placeholders</h2>
+  <div data-scst-docs-body>
+    <p><strong>Advanced → Custom code</strong> provides separate groups for <strong>Admin screens</strong>, <strong>Login screens</strong>, the <strong>Logged-in frontend toolbar</strong> and <strong>Client page code</strong>. Each has independent <strong>Enable CSS</strong>/<strong>Custom CSS</strong> and <strong>Enable JavaScript</strong>/<strong>Custom JavaScript</strong> choices. Login snippets are global. Client-page snippets target the stable slug of an existing owned client page.</p>
+    <p>Use code only from a trusted author. JavaScript and trusted-content operations require the appropriate protected manager and unfiltered-content authority. Imported JavaScript remains inactive until it has been reviewed and explicitly enabled. These fields do not execute PHP.</p>
+    <p>Toolbar CSS is intentionally confined: use <code>#wpadminbar</code> and its descendant selectors. At-rules and selectors that escape to siblings are not accepted. Keep broader site styling in the site's normal theme or stylesheet workflow. If a snippet disrupts administration, disable its enable switch or use recovery mode to repair it.</p>
+    <h3>Supported content placeholders</h3>
+    <p>Supported client-content fields accept <code>{site_name}</code>, <code>{site_url}</code>, <code>{admin_email}</code>, <code>{user_first_name}</code>, <code>{user_last_name}</code>, <code>{user_display_name}</code> and <code>{user_email}</code>. User values refer to the account receiving the content. Navigation labels and URLs use only <code>{site_name}</code> and <code>{site_url}</code>. Unknown tokens are not evaluated as expressions.</p>
+    <p>Email wrappers use a different double-brace tag set. Do not substitute client-content placeholders for the <a href="#guide-system-email-branding">email wrapper tags</a>.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-system-email-branding" data-scst-docs-heading tabindex="-1">System-email branding and wrapper tags</h2>
+  <div data-scst-docs-body>
+    <p>In <strong>Branding → Email identity</strong> and <strong>Email wrapper</strong>, sender and wrapper settings control system-email presentation separately from transport. Enable <strong>Override sender name</strong> or <strong>Override sender address</strong> only when you intend to replace that header, then enter <strong>Sender name</strong> or <strong>Sender email</strong>. <strong>Override Reply-To</strong> uses <strong>Reply-To name</strong> and <strong>Reply-To email</strong>. A disabled override preserves the original sender's value.</p>
+    <p><strong>Wrap system emails</strong> applies a wrapper. <strong>Wrapper source</strong> offers <strong>Template</strong> or <strong>Custom HTML</strong>. Templates are <strong>Styled</strong> and <strong>Plain</strong>. <strong>Wrapper primary color</strong> changes the Styled header; it does not recolor Plain or your Custom HTML. A blank primary color uses the default blue.</p>
+    <table>
+      <thead><tr><th scope="col">Wrapper tag</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>{{message}}</code></th><td>The original email content. Include this exactly once in Custom HTML, as content rather than inside a tag attribute.</td></tr>
+        <tr><th scope="row"><code>{{site_name}}</code></th><td>The WordPress site name.</td></tr>
+        <tr><th scope="row"><code>{{site_url}}</code></th><td>The site URL.</td></tr>
+        <tr><th scope="row"><code>{{sender_name}}</code></th><td>The sender name for the message.</td></tr>
+        <tr><th scope="row"><code>{{sender_email}}</code></th><td>The sender email for the message.</td></tr>
+        <tr><th scope="row"><code>{{date}}</code></th><td>The wrapper's date value.</td></tr>
+      </tbody>
+    </table>
+    <p>In <strong>Email wrapper preview</strong>, choose a <strong>Wrapper tag</strong>, place the caret in the global <strong>Custom wrapper</strong> field and choose <strong>Insert tag</strong>. You can also type the tag directly. Choose <strong>Save Changes</strong> to persist it. <strong>Preview saved wrapper</strong> uses saved settings with sample content; it neither sends mail nor saves unsaved edits. It can preview a design while wrapping is disabled.</p>
+    <p>To return only the saved global wrapper to defaults, select <strong>Reset only the saved global email wrapper to defaults</strong> and choose <strong>Reset saved global wrapper</strong>. Confirm the reset. Wrapping returns to off; sender identity, delivery settings, credentials and history remain. Unsaved changes on that page are discarded.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-email-delivery" data-scst-docs-heading tabindex="-1">SMTP setup, credentials and test email</h2>
+  <div data-scst-docs-body>
+    <p><strong>Use approved SMTP delivery</strong> is optional. With it off, WordPress keeps its existing transport. The supported <strong>Email provider</strong> choices are <strong>Brevo</strong>, <strong>SendGrid</strong>, <strong>Mailgun</strong> and <strong>Mailchimp Transactional</strong>. There is no arbitrary SMTP-host field.</p>
+    <ol>
+      <li>Complete the provider's account setup and authorize the sender or sending domain. Obtain SMTP credentials for that provider.</li>
+      <li>In <strong>Tools → Email delivery tools → SMTP credentials</strong>, choose <strong>Provider</strong>. Enter <strong>SMTP login</strong> and <strong>SMTP key or password</strong>, then select <strong>Update SMTP credentials</strong>.</li>
+      <li>In <strong>Advanced → Email delivery</strong>, choose the active provider. Set <strong>SMTP port</strong> and <strong>Encryption</strong>: 587 or 2525 with STARTTLS, or 465 with Implicit TLS. For Mailgun, select the correct <strong>Mailgun region</strong>; AU requires an eligible provider contract.</li>
+      <li>Enable SMTP delivery when setup is ready and choose <strong>Save Changes</strong>.</li>
+      <li>In Tools, enter a <strong>Test recipient</strong> under <strong>Send a test email</strong>, then choose <strong>Send test email</strong>. Inspect the recipient's actual inbox and spam folder and, when needed, the provider's delivery records.</li>
+    </ol>
+    <p>The credentials form's Provider selector chooses which provider's secret to edit; it does not change the active delivery provider. Blank credential fields preserve stored values. To remove them, select <strong>Clear both stored credentials for the selected provider instead of saving</strong>. Credentials are write-only in the form and excluded from exports.</p>
+    <p>SendGrid uses <code>apikey</code> as its SMTP login. Use a Brevo SMTP key, Mailgun domain SMTP credentials or the appropriate Mailchimp Transactional login and Transactional API key. Follow the selected provider's current account instructions for verification and service restrictions.</p>
+    <p>The setup warning explains that provider credentials and account setup are required. Saving credentials or a successful send attempt does not confirm inbox delivery. <strong>Dismiss this setup warning</strong> dismisses the notice; it does not complete setup or certify delivery. <strong>Clear test status</strong> clears the displayed test result while preserving history.</p>
+    <p>A test uses saved identity, wrapper and delivery settings. WordPress accepting a message for sending is an attempt result, not proof that a remote provider delivered it. Confirm hosting access to the chosen SMTP port, provider authorization, sender verification and the actual recipient outcome before relying on delivery. If setup is unavailable, leave optional SMTP delivery off and retain the site's existing transport.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-email-logs" data-scst-docs-heading tabindex="-1">Email attempt history, filters and CSV</h2>
+  <div data-scst-docs-body>
+    <p>Enable <strong>Store email attempt metadata</strong> in Advanced → Email delivery when history is needed. Logging is off by default. <strong>Retained attempts</strong> defaults to 500; <code>0</code> means Unlimited. A finite cap removes the oldest owned attempt records as retention is enforced. Unlimited history can make filtering and export slower.</p>
+    <p><strong>Tools → Email attempt history</strong> lists attempt metadata including UTC date, sender, recipients, subject and observed status. It does not store message bodies, attachments or SMTP credentials. Turning logging off stops new records while leaving existing history available until removed.</p>
+    <ol>
+      <li>Use <strong>Subject keyword</strong>, <strong>Sender email</strong>, <strong>Recipient email</strong>, <strong>From date (UTC)</strong> and <strong>To date (UTC)</strong> to narrow the list.</li>
+      <li>Choose <strong>Sort by</strong> Date, Sender, Recipient, Subject or Status, plus ascending or descending <strong>Order</strong>. Select <strong>Filter history</strong>. <strong>Reset filters</strong> restores the unfiltered view.</li>
+      <li>Use the pagination controls for the 20-record pages. Select <strong>Export matching records as CSV</strong> to download the metadata matching the current filters.</li>
+      <li>To delete records, check only the intended rows, confirm <strong>Permanently delete the selected attempt records</strong>, then choose <strong>Delete selected records</strong>.</li>
+    </ol>
+    <p>Deletion is permanent for the selected owned records; filtering alone deletes nothing. Protect a CSV download because recipient addresses and subjects may contain personal information. A successful attempt status is not a delivery receipt, bounce report or inbox confirmation. The history does not provide message replay.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-public-pages" data-scst-docs-heading tabindex="-1">Temporary visitor pages and database-error fallback</h2>
+  <div data-scst-docs-body>
+    <h3>Maintenance or Coming Soon</h3>
+    <p>In <strong>Advanced → Public pages → Temporary site mode</strong>, configure <strong>Page title</strong>, <strong>Message</strong>, local logo and background, colors and an optional support link. Choose <strong>Preview temporary visitor page</strong> to inspect the proposed form design without saving it, enabling site mode or changing operational files.</p>
+    <p>Enable <strong>Show temporary visitor page</strong> and choose one <strong>Site mode</strong>: <strong>Maintenance — HTTP 503</strong> or <strong>Coming Soon — HTTP 200</strong>. An optional future <strong>Scheduled end</strong> uses the WordPress site timezone. After expiry, ordinary output resumes without requiring a cron run. <strong>Show countdown</strong> adds the countdown where applicable.</p>
+    <p>Agency managers bypass the temporary page. <strong>Additional roles that bypass</strong> extends that access to selected roles. Save, then verify the signed-out visitor view separately from the manager view. Review or purge any existing full-page cache, which can respond before WordPress applies the mode. These are presentation modes, not a guarantee that private content, files or other site endpoints are access-controlled.</p>
+    <h3>Database-error design</h3>
+    <p><strong>Publish branded database-error fallback</strong> prepares a self-contained error page for an actual database outage. Set its title, message, local assets, colors and support link. Use <strong>Preview database-error design</strong> first. Preview does not simulate an outage or install the fallback.</p>
+    <p>Save as an agency manager and read the recovery-file status. A successful installed status means the files match the saved design and serve HTTP 500 during a database failure. Local raster recovery images must be no larger than 1 MiB each and are embedded so the design does not depend on remote images or a working database.</p>
+    <p>Saved settings and published-file status are separate. Existing foreign or changed database-error files are preserved rather than overwritten. If status reports a conflict, interrupted publication or cleanup problem, have the site operator inspect it before retrying. Do not delete another component's error file. Disable the feature and save to remove verified owned artifacts. The fallback presents an outage; it cannot repair database connectivity.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-published-pages" data-scst-docs-heading tabindex="-1">Published Pages, Elementor and client admin pages</h2>
+  <div data-scst-docs-body>
+    <h3>Use a Page on the Dashboard</h3>
+    <p>Create and publish a normal WordPress Page on this site, using the native editor or Elementor as appropriate. It must remain published and must not be password-protected. In <strong>Dashboard → Published dashboard content</strong>, enable the feature, select the <strong>Published Page</strong>, set its audience, frame height, content margin, title and notices choices, then save.</p>
+    <p><strong>Dashboard content</strong> offers <strong>Supplement widgets</strong> and <strong>Replace widgets while the Page is available</strong>. The Page is displayed through its actual same-site frontend, so its theme and active builder determine its presentation. A replacement waits for an available Page; normal dashboard content remains available when the source fails. <strong>Open the source Page</strong> gives clients a direct alternative to the embedded view.</p>
+    <h3>Create an owned client destination</h3>
+    <p>Open <strong>Navigation → Client content → Client admin pages</strong>. Enter Title, Stable slug and audience, then choose <strong>Page content</strong> as <strong>Rich content</strong> or <strong>Published Page</strong>. Fill in Content or select the source Page. Choose <strong>Menu location</strong>, <strong>Menu label</strong>, icon and position, and the <strong>Required WordPress capability</strong>: Read, Edit posts, Edit pages or Manage settings. Set Show title, Content margin and Show notices, then enable and <strong>Save content</strong>.</p>
+    <p><strong>Own top-level link</strong> is useful when clients cannot enter an agency settings parent. A submenu also requires the existing parent's core permission. Client pages cannot be parents of one another. Audience and core permissions apply to direct URLs as well as visible links.</p>
+    <h3>Handle a missing source or builder</h3>
+    <p>If a selected Page is deleted, unpublished, password-protected or no longer local, StudioCrest reports that it is unavailable. If an Elementor-authored Page needs its inactive builder, the interface explains the dependency and provides a source link where available. Restore the required builder, choose an available native Page or switch to rich content. Do not expect StudioCrest to reconstruct a builder layout.</p>
+    <p>Exports do not bundle Page content, Elementor templates or uploaded assets. On another site, select appropriate local Pages and media after transfer. Verify the actual published Page, embedded view and permitted client account before relying on the integration.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-help-training" data-scst-docs-heading tabindex="-1">Client guidance, training and support widgets</h2>
+  <div data-scst-docs-body>
+    <h3>Messages, tips and Help tabs</h3>
+    <p>In <strong>Advanced → Client guidance → Client content</strong>, choose <strong>Content type</strong> as <strong>Client messages</strong>, <strong>Contextual tips</strong> or <strong>Help tabs</strong>. Enter the title and content, select an audience and supported <strong>Screens</strong>, set <strong>Order</strong> and an optional <strong>Expiry in site timezone</strong>, then enable and <strong>Save content</strong>. Messages offer Information, Success or Warning style.</p>
+    <p>The Contextual Help settings control Help presentation and its optional sidebar. Workspace visibility choices can hide supported Help or Screen Options controls for the selected audience and screens. <strong>Notice cleanup</strong> targets selected dismissible information, success or update notices. Required errors, security warnings and operational actions remain visible.</p>
+    <h3>Video and feed widgets</h3>
+    <p>For a <strong>Local video</strong> dashboard widget, choose local video media and an optional poster. The browser must support the media format. For <strong>YouTube video</strong>, enter the video's 11-character <strong>YouTube video ID</strong>. The external player loads only after the client selects <strong>Load YouTube video</strong>; <strong>Close player</strong> removes the player, and <strong>Open video on YouTube</strong> provides a separate destination.</p>
+    <p>YouTube playback depends on the video's availability, network access, browser policy and the external service. Test the real video in the client's environment. A configured widget or preview does not prove remote playback. A Feed widget uses a <strong>Feed URL</strong>, an <strong>Items</strong> limit and optional <strong>Show summaries</strong>; an unreachable feed needs its own URL or service correction.</p>
+    <h3>Support request widget</h3>
+    <p>A <strong>Support request</strong> widget sends to <strong>Recipient email</strong>, or the site administrator email when blank. Choose whether to show and require name, email and subject; a required field must also be visible. Set <strong>Success feedback</strong> and <strong>Failure feedback</strong>. To enable an acknowledgement, select <strong>Send acknowledgement</strong> and provide its subject and message.</p>
+    <p>Save the widget and submit a deliberate request from a permitted client account to verify its actual recipient and acknowledgement behavior. A successful submission means WordPress accepted the attempt; verify recipient delivery separately. The widget's support destination is configured by your agency and is distinct from StudioCrest's Support navigation link.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-demos" data-scst-docs-heading tabindex="-1">Disabled examples and safe experimentation</h2>
+  <div data-scst-docs-body>
+    <p>StudioCrest includes disabled examples so you can inspect a preset, dashboard guidance or client page before using it. In <strong>Tools → Disabled examples</strong>, choose <strong>Add missing disabled examples</strong>. This adds two Demo presets, two dashboard guidance widgets and two admin guidance pages when missing while preserving existing examples and edits.</p>
+    <p>Every example starts disabled. Adding examples does not send external messages or publish visitor-facing content. Review their settings and replace sample wording before enabling an individual record. Use the record's audience to limit its first use.</p>
+    <p>Demo preset appearance is disabled. Applying a demo snapshot copies selected values to the explicit target; review and enable the desired appearance separately. Repeatedly adding missing examples does not reset edited examples. Use ordinary content deletion or preset deletion if a specific example is no longer wanted.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-tools" data-scst-docs-heading tabindex="-1">Tools and selected resets</h2>
+  <div data-scst-docs-body>
+    <p><strong>Tools</strong> contains actions rather than another general settings page: selected configuration resets, disabled examples, SMTP credentials, test email and email attempt history. Each panel has its own submission and protected operations require agency management authority.</p>
+    <ol>
+      <li>In <strong>Reset selected configuration</strong>, check only the configuration groups or owned content you intend to reset.</li>
+      <li>Choose <strong>Download selected settings first</strong> if you need a portable copy. Keep a full site backup for files and data that settings exports do not contain.</li>
+      <li>Choose <strong>Reset selected configuration</strong> and confirm the exact scope.</li>
+      <li>Review the resulting settings and client view before enabling replacement behavior.</li>
+    </ol>
+    <p>A selected reset does not delete source Pages, uploads, users, SMTP credentials, agency managers, individual overrides or email logs. It is distinct from deleting selected attempt records and from uninstall deletion. If a form has expired or a configuration has changed, reload and review its current values; do not assume an old confirmation still represents the current site.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-export-import" data-scst-docs-heading tabindex="-1">Export, validate and import settings</h2>
+  <div data-scst-docs-body>
+    <h3>Export a portable selection</h3>
+    <p>Open <strong>Export/Import → Export settings and content</strong>. Under <strong>Settings and content to include</strong>, select the groups and owned content needed, then choose <strong>Download selected settings</strong>. Store the JSON securely.</p>
+    <p>An export excludes SMTP credentials, manager authority, sessions, logs and numeric individual-user bindings. It carries local media and published Page references, not the underlying uploads, Pages or builder templates. It is a configuration transfer, not a full site backup.</p>
+    <h3>Review before applying</h3>
+    <ol>
+      <li>Under <strong>Import settings and content</strong>, select a <strong>JSON settings file</strong> no larger than 2 MiB.</li>
+      <li>Select the groups to include and choose <strong>Import behavior</strong>: <strong>Merge selected groups</strong> or <strong>Replace selected groups</strong>.</li>
+      <li>Choose <strong>Validate and review</strong>. Validation saves nothing. Review the listed effects, content additions and updates, and warnings for login routing, visitor pages or module changes.</li>
+      <li>Choose <strong>Apply reviewed import</strong> and confirm only after the selected effects are correct.</li>
+      <li>Review local media, published source Pages and named-user audiences. Re-select local references where needed, and review imported code before explicitly enabling JavaScript.</li>
+    </ol>
+    <p>Merge updates selected objects and owned records. Replace resets only the selected portable groups or content types before applying their incoming content. Owned content is matched by type and stable slug. Ordered lists are applied as complete lists rather than blended entry by entry.</p>
+    <p>Target credentials, local authority and individual overrides remain local. Imported user-targeted items that cannot be resolved remain inactive until local users are selected and saved. An enabled visitor mode or login route in a reviewed import can change the site's behavior after apply, so keep repair access available. If validation rejects any selected data, fix the file or selection and validate again before applying.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-instructions" data-scst-docs-heading tabindex="-1">Instructions and documentation access</h2>
+  <div data-scst-docs-body>
+    <p><strong>Instructions</strong> is the in-admin quick reference. It summarizes setup, reusable settings, advanced features and recovery. Use it when you need a reminder while working in the site. <strong>Access Documentation</strong> opens the bundled guide when available.</p>
+    <p>The blue settings header's <strong>Docs</strong> button opens the guide in a separate tab. Keep the guide's local asset folders with its HTML when copying it for offline use. Contents links and the full chapter text remain usable without a network service; external provider and support destinations still require their respective services.</p>
+    <p>For a client handover, identify the actual agency menu label, the client's available destinations and the configured support contact. Explain only the controls that account can use. Manager-only configuration, SMTP secrets and server recovery access should stay with the responsible site operator.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-support" data-scst-docs-heading tabindex="-1">Support and useful problem reports</h2>
+  <div data-scst-docs-body>
+    <p>Use <strong>Support</strong> in the settings navigation or blue header to open the author's CodeCanyon profile in a separate tab. For agency-specific client requests, use the contact your agency supplies or its configured Support request dashboard widget.</p>
+    <p>A useful report states the StudioCrest, WordPress and PHP versions; the affected screen; whether the account is a manager, delegate or client; the selected scope; the exact action; and what happened instead. Include a cropped screenshot and the exact visible error when helpful. Describe whether an optional builder, SMTP provider or custom snippet is involved.</p>
+    <p>Remove passwords, API keys, SMTP credentials, authentication cookies and personal information from reports. Share an export only after reviewing its contents; configuration text and contact details can still be sensitive even though secrets and logs are excluded. For an inbox problem, include the attempt's time and status and the provider's relevant delivery result without disclosing credentials.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-privacy-data" data-scst-docs-heading tabindex="-1">Privacy, retention and uninstall</h2>
+  <div data-scst-docs-body>
+    <p>StudioCrest stores configuration, role profiles, individual overrides, agency access assignments, reusable presets and owned client-content records on the site. Locally selected media and source Pages remain WordPress content. SMTP credentials are stored separately from portable configuration and are not returned in editable secret fields or exported.</p>
+    <p>Email attempt logging is optional and off by default. When enabled, retained metadata includes addresses, subjects, dates and attempt status, which can be personal information. Set a retention cap appropriate to the site's needs, delete selected records when justified and protect CSV downloads. Disabling logging does not erase existing history.</p>
+    <p>Local fonts and selected local assets do not require a remote font service. Optional YouTube video contacts its external player after the user requests it. Feed content and SMTP delivery depend on the configured external destination or provider. Document those optional services in your site's own privacy information as appropriate.</p>
+    <h3>Deactivation and deletion differ</h3>
+    <p>Deactivation retains StudioCrest data. <strong>Advanced → Modules &amp; data → Delete data on uninstall</strong> is off by default. Leave it off if you want to preserve configuration for reinstallation. If you explicitly enable it and then delete the plugin through WordPress, uninstall removes StudioCrest-owned data subject to its ownership checks.</p>
+    <p>Back up before opting into removal. Selected resets, owned-content deletion and opt-in uninstall retain source Pages, uploads and WordPress users. Database-error artifact cleanup preserves files that are foreign or no longer match recorded ownership. If cleanup is blocked, inspect the reported conflict rather than forcing deletion. A settings export alone cannot restore secrets, histories, local account assignments or missing media.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-recovery" data-scst-docs-heading tabindex="-1">Recover access without discarding settings</h2>
+  <div data-scst-docs-body>
+    <p>Keep at least one eligible agency manager and a working server-level recovery method. Before changing a login path, restriction, redirect or custom code, keep a manager session open and save the original access details.</p>
+    <p>If custom routing or presentation prevents repair, a server administrator can edit the site's <code>wp-config.php</code> and add this definition before WordPress is loaded:</p>
+    <pre><code>define( 'SCST_RECOVERY_MODE', true );</code></pre>
+    <ol>
+      <li>Use a server file manager or other authorized server access. If the constant already exists, edit its value rather than adding a duplicate.</li>
+      <li>Open the ordinary WordPress login entry and sign in with a valid administrator account. Recovery mode does not supply credentials or bypass WordPress authentication.</li>
+      <li>Repair the custom login path, redirect, restriction, code or agency access assignment that caused the problem. Saved StudioCrest data remains available.</li>
+      <li>Remove the temporary recovery definition or set it to false after repair. Recheck ordinary manager and client access.</li>
+    </ol>
+    <p>Recovery mode bypasses StudioCrest's custom routes, restrictions and presentation while retaining data. It is not a database repair tool. If the database itself is unavailable, restore its service or connection configuration; the branded database-error page only presents the failure. If publication or cleanup reports an interrupted guard, have the site operator inspect that specific operation before retrying.</p>
+    <p>Deactivation is another way to stop normal plugin effects while retaining settings, provided its owned-file cleanup can complete. Avoid uninstalling with data removal enabled as an access-repair shortcut.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-troubleshooting" data-scst-docs-heading tabindex="-1">Troubleshooting by symptom</h2>
+  <div data-scst-docs-body>
+    <table>
+      <thead><tr><th scope="col">Symptom</th><th scope="col">What to check</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A saved appearance is absent</th><td>Check its module, feature enable switch, selected editing scope, enabled role profile and Role priority. An individual override or enforced appearance can change the result. Review using the affected account.</td></tr>
+        <tr><th scope="row">An empty value still overrides the global value</th><td>Choose Inherit for that field and save. Clearing a value while leaving Override selected is an explicit empty choice.</td></tr>
+        <tr><th scope="row">A client cannot open a menu destination</th><td>Distinguish Hide link only from Hide and restrict access. Check the account's WordPress capability, the registered destination and any parent permission. A custom link does not grant access.</td></tr>
+        <tr><th scope="row">A newly installed menu item is missing from the editor</th><td>Open a relevant administration screen with its owning plugin active, then reload Navigation. Items that have not been registered cannot be reliably configured as existing destinations.</td></tr>
+        <tr><th scope="row">A dashboard widget or message is absent</th><td>Check Enable this content, its audience, selected Screens, expiry and the owning module. If both roles and users are selected, the account must match both. A dismissible widget may have been dismissed by that account.</td></tr>
+        <tr><th scope="row">A published Page cannot load</th><td>Confirm that it is a published, local, non-password-protected Page. Check the builder required by that Page, its direct frontend output and whether site policy permits embedding. Use Open the source Page or choose another source.</td></tr>
+        <tr><th scope="row">A custom login path does not work</th><td>Check pretty permalinks, path uniqueness and saved route settings. Use the stored new URL. If repair access is lost, have the server operator enable recovery mode.</td></tr>
+        <tr><th scope="row">A test email is accepted but not received</th><td>Acceptance is not inbox delivery. Verify the recipient and spam folder, saved sender identity, provider authorization and sender verification, provider logs and outbound SMTP access from the host.</td></tr>
+        <tr><th scope="row">The SMTP setup warning remains</th><td>Check the selected active provider and its separate credentials. Dismissing the notice does not establish delivery. Complete real provider setup and verify the recipient outcome.</td></tr>
+        <tr><th scope="row">History contains no new attempts</th><td>Check Store email attempt metadata and the mail module. Existing records remain when logging is off. Review active filters and UTC dates before assuming a record is missing.</td></tr>
+        <tr><th scope="row">A temporary visitor page is invisible to you</th><td>Managers bypass it. Check the signed-out visitor view, Additional roles that bypass, scheduled end, module state and the feature switch.</td></tr>
+        <tr><th scope="row">Database-error settings saved but files do not match</th><td>Read the separate recovery-file status. Resolve file permissions, foreign or changed files, or an interrupted publication with the site operator. Never replace another component's files blindly.</td></tr>
+        <tr><th scope="row">A form expired or settings changed</th><td>Reload and review the latest values, then submit the intended action again. Separate panels have separate saves; an old form must not overwrite newer accepted settings.</td></tr>
+        <tr><th scope="row">An import leaves users, media or scripts inactive</th><td>Review local references and user audiences, then rebind where needed. Review JavaScript and enable it explicitly. Exported references are not bundled site content.</td></tr>
+      </tbody>
+    </table>
+    <p>For unresolved behavior, record the smallest reproducible action and the affected account's scope before contacting support. Preserve the current settings and backups rather than repeatedly importing, resetting or deleting data to diagnose an unrelated problem.</p>
+  </div>
+</section>
+
+<section data-scst-docs-section>
+  <h2 id="guide-tested-versions" data-scst-docs-heading tabindex="-1">Tested versions and optional-service checks</h2>
+  <div data-scst-docs-body>
+    <p>This guide describes StudioCrest 1.0.0. The plugin header requires WordPress 7.1 or later and PHP 8.3. The accepted functional environment used WordPress 7.2 with PHP 8.3.35. These statements do not establish a broad compatibility matrix for every WordPress release, hosting stack, theme, builder or plugin combination.</p>
+    <p>The supported customer environment is one standard single-site WordPress installation with a left-to-right interface. Optional Elementor-authored Page use depends on the required builder being present and the selected Page being usable. A missing builder has a safe, explicit fallback; it does not turn the Page into native content.</p>
+    <h3>Complete these checks for your deployment</h3>
+    <ul>
+      <li>Review the real manager and client screens, the signed-out login flow and any enabled registration or redirect paths after installation or update.</li>
+      <li>Verify the selected native or Elementor Page in its actual frontend and embedded client destination, including its source link and unavailable-source behavior.</li>
+      <li>For SMTP, complete provider-side setup and verify a deliberate test in the recipient's real mailbox. Local validation, credential storage and accepted attempts do not prove live inbox delivery.</li>
+      <li>For YouTube or another external feed destination, verify availability, network access and actual playback or returned content in the intended browser. Configuration alone is not provider playback evidence.</li>
+      <li>For enabled visitor modes, check the signed-out output and scheduled end. For database-error branding, verify the reported installed-file status and keep an operator recovery method.</li>
+    </ul>
+    <p>Keep the results with the site's operating notes. Optional external services can remain disabled until their prerequisites are available; the rest of the configured client administration experience can still be used.</p>
+  </div>
+</section>
+
+</div>
+</main>
+</div>
+<footer class="scst-docs-footer">StudioCrest 1.0.0 · Eduardo Silveira Rios, webdesigntrade. <a href="https://codecanyon.net/user/webdesigntrade" target="_blank" rel="noopener noreferrer">Product support</a>.<br>
+Third-party notices: <a href="vendor/SimpleBar-LICENSE.txt">SimpleBar license</a> · <a href="vendor/Lodash-LICENSE.txt">Lodash license</a>.</footer>
+</div>
+</body>
+</html>

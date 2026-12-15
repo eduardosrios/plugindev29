@@ -34,7 +34,7 @@
 .scst-docs-sidebar { flex: 0 0 216px; margin-right: 24px; }
 .scst-docs-sidebar nav { max-height: 70vh; overflow: auto; padding: 16px; border: 1px solid #d9dfea; border-radius: 4px; background: #ffffff; }
 /* The native region remains usable until both local SimpleBar assets are ready. */
-.scst-docs-sidebar nav[data-scst-docs-scrollbar="simplebar"] { overflow: hidden; }
+/* Keep the host overflow measurable by SimpleBar; its inner wrapper owns scrolling. */
 .scst-docs-sidebar nav .simplebar-content-wrapper { max-height: 70vh; }
 .scst-docs .simplebar-content-wrapper:focus { outline: 3px solid #1047dc; outline-offset: -3px; }
 .scst-docs-sidebar h2 { margin: 0 0 12px; color: #17233b; font-size: 18px; }

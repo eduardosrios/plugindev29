@@ -19,9 +19,17 @@
         var original = Array.prototype.slice.call(navigation.childNodes);
         var originalClass = navigation.getAttribute('class');
         var originalStyle = navigation.getAttribute('style');
-        var scrollbar;
+        var scrollbar, probe, styled;
         navigation.setAttribute('data-scst-docs-scrollbar', 'native');
         if (typeof window.SimpleBar !== 'function' || !stylesheet || !stylesheet.sheet) { return; }
+        // A failed local stylesheet may still expose an unreadable sheet object.
+        probe = document.createElement('div');
+        probe.className = 'simplebar-wrapper';
+        probe.setAttribute('aria-hidden', 'true');
+        navigation.appendChild(probe);
+        styled = window.getComputedStyle(probe).overflow === 'hidden';
+        navigation.removeChild(probe);
+        if (!styled) { return; }
         try {
             scrollbar = new window.SimpleBar(navigation, { ariaLabel: 'Guide contents', tabIndex: 0, autoHide: true });
             navigation.setAttribute('data-scst-docs-scrollbar', 'simplebar');
